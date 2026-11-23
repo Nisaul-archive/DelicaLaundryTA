@@ -11,23 +11,60 @@ Public Class FrmOrder
     ' FORM LOAD
     ' ==========================================
 
-    Private Sub FrmOrder_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
+
+
+    Private Sub FrmOrder_Load(
+    sender As Object,
+    e As EventArgs
+) Handles MyBase.Load
+
+        ' Hak akses Owner dan Staff Laundry
+        If Not Sesi.CanAccessOrder() Then
+
+            MessageBox.Show(
+            "Form Transaksi Pesanan hanya dapat diakses oleh Owner dan Staff Laundry.",
+            "Akses Ditolak",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Warning
+        )
+
+            Me.Close()
+            Return
+
+        End If
 
         Try
-            SetupDetailTable()
+
+            ' Inisialisasi komponen Designer
             SetupForm()
 
+            ' Inisialisasi DataGridView detail layanan
+            SetupDetailTable()
+
+            ' Memuat data dari database
             LoadCustomers()
             LoadPetugas()
             LoadServices()
 
+            ' Membuat nomor pesanan dan membersihkan form
             ResetOrder()
 
         Catch ex As Exception
-            TampilkanError("Gagal membuka Form Transaksi Pesanan", ex)
+
+            MessageBox.Show(
+            "Gagal memuat Form Pesanan: " & ex.Message,
+            "Kesalahan",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Error
+        )
+
         End Try
 
     End Sub
+
+
+
 
     ' ==========================================
     ' PENGATURAN DATAGRIDVIEW
@@ -129,72 +166,105 @@ Public Class FrmOrder
     ' MENGAMBIL DATA PELANGGAN
     ' ==========================================
 
+
+
     Private Sub LoadCustomers()
 
-        Using conn As MySqlConnection = GetConnection()
-
-            conn.Open()
+        Try
 
             Dim sql As String =
-                "SELECT customer_id, customer_name " &
-                "FROM customers ORDER BY customer_name"
+            "SELECT customer_id, " &
+            "CONCAT(customer_name, ' - ', phone) AS display_name " &
+            "FROM customers " &
+            "ORDER BY customer_name"
 
-            Using cmd As New MySqlCommand(sql, conn)
+            Dim dt As DataTable =
+            DbDelica.GetTable(sql)
 
-                Using da As New MySqlDataAdapter(cmd)
+            cmbCustomer.DataSource = Nothing
+            cmbCustomer.DataSource = dt
+            cmbCustomer.DisplayMember = "display_name"
+            cmbCustomer.ValueMember = "customer_id"
+            cmbCustomer.SelectedIndex = -1
 
-                    Dim dt As New DataTable()
-                    da.Fill(dt)
+            cmbCustomer.Enabled = True
 
-                    cmbCustomer.DataSource = dt
-                    cmbCustomer.DisplayMember = "customer_name"
-                    cmbCustomer.ValueMember = "customer_id"
-                    cmbCustomer.SelectedIndex = -1
+        Catch ex As Exception
 
-                End Using
+            MessageBox.Show(
+            "Gagal memuat pelanggan: " & ex.Message,
+            "Kesalahan",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Error
+        )
 
-            End Using
-
-        End Using
+        End Try
 
     End Sub
+
+
 
     ' ==========================================
     ' MENGAMBIL DATA PETUGAS
     ' ==========================================
 
+
+
     Private Sub LoadPetugas()
 
-        Using conn As MySqlConnection = GetConnection()
-
-            conn.Open()
+        Try
 
             Dim sql As String =
-                "SELECT user_id, full_name " &
-                "FROM users " &
-                "WHERE role IN ('Owner','Staff Laundry') " &
-                "AND is_active = 1 " &
-                "ORDER BY full_name"
+            "SELECT user_id, full_name " &
+            "FROM users " &
+            "WHERE user_id = @id " &
+            "AND is_active = 1 " &
+            "AND role IN ('Owner', 'Staff Laundry')"
 
-            Using cmd As New MySqlCommand(sql, conn)
+            Dim pars As New Dictionary(Of String, Object) From {
+            {"@id", Sesi.UserID}
+        }
 
-                Using da As New MySqlDataAdapter(cmd)
+            Dim dt As DataTable =
+            DbDelica.GetTable(sql, pars)
 
-                    Dim dt As New DataTable()
-                    da.Fill(dt)
+            cmbStaff.DataSource = Nothing
+            cmbStaff.DataSource = dt
+            cmbStaff.DisplayMember = "full_name"
+            cmbStaff.ValueMember = "user_id"
 
-                    cmbStaff.DataSource = dt
-                    cmbStaff.DisplayMember = "full_name"
-                    cmbStaff.ValueMember = "user_id"
-                    cmbStaff.SelectedIndex = -1
+            If dt.Rows.Count > 0 Then
 
-                End Using
+                cmbStaff.SelectedValue = Sesi.UserID
+                cmbStaff.Enabled = False
 
-            End Using
+            Else
 
-        End Using
+                cmbStaff.Enabled = False
+
+                MessageBox.Show(
+                "Akun yang sedang login tidak memiliki hak untuk membuat pesanan.",
+                "Akses Ditolak",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning
+            )
+
+            End If
+
+        Catch ex As Exception
+
+            MessageBox.Show(
+            "Gagal memuat petugas: " & ex.Message,
+            "Kesalahan",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Error
+        )
+
+        End Try
 
     End Sub
+
+
 
     ' ==========================================
     ' MENGAMBIL DATA LAYANAN
@@ -249,6 +319,61 @@ Public Class FrmOrder
         End Try
 
     End Sub
+
+
+    Private Sub LoadOrders()
+
+        Try
+
+            Dim sql As String =
+            "SELECT " &
+            "o.order_id, " &
+            "o.order_no AS `No Pesanan`, " &
+            "c.customer_name AS `Nama Pelanggan`, " &
+            "c.phone AS `Nomor Telepon`, " &
+            "s.service_name AS `Layanan Utama`, " &
+            "o.order_date AS `Tanggal Pesanan`, " &
+            "o.final_total AS `Total Tagihan`, " &
+            "o.order_status AS `Status Pesanan`, " &
+            "o.payment_status AS `Status Pembayaran` " &
+            "FROM orders o " &
+            "INNER JOIN customers c ON c.customer_id = o.customer_id " &
+            "INNER JOIN services s ON s.service_id = o.service_id " &
+            "ORDER BY o.order_id DESC"
+
+            Dim dt As DataTable = DbDelica.GetTable(sql)
+
+            dgvOrderDetail.DataSource = dt
+
+            dgvOrderDetail.ReadOnly = True
+            dgvOrderDetail.AllowUserToAddRows = False
+            dgvOrderDetail.AllowUserToDeleteRows = False
+            dgvOrderDetail.SelectionMode =
+            DataGridViewSelectionMode.FullRowSelect
+
+            dgvOrderDetail.MultiSelect = False
+            dgvOrderDetail.AutoSizeColumnsMode =
+            DataGridViewAutoSizeColumnsMode.Fill
+
+            dgvOrderDetail.RowHeadersVisible = False
+
+            If dgvOrderDetail.Columns.Contains("order_id") Then
+                dgvOrderDetail.Columns("order_id").Visible = False
+            End If
+
+        Catch ex As Exception
+
+            MessageBox.Show(
+            "Gagal memuat daftar pesanan: " & ex.Message,
+            "Kesalahan",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Error
+        )
+
+        End Try
+
+    End Sub
+
 
 
     ' ==========================================
@@ -598,10 +723,9 @@ Public Class FrmOrder
                             ).Value = primaryServiceId
 
                             cmd.Parameters.Add(
-                                "@staff",
-                                MySqlDbType.Int32
-                            ).Value =
-                                Convert.ToInt32(cmbStaff.SelectedValue)
+    "@staff",
+    MySqlDbType.Int32
+).Value = Sesi.UserID
 
                             cmd.Parameters.Add(
                                 "@orderDate",
@@ -809,6 +933,8 @@ Public Class FrmOrder
 
     End Sub
 
+
+
     Private Sub ResetOrder()
 
         BuatNomorPesanan()
@@ -818,14 +944,13 @@ Public Class FrmOrder
         cmbCustomer.SelectedIndex = -1
         cmbService.SelectedIndex = -1
         cmbOrderStatus.SelectedItem = "Diterima"
-        cmbStaff.SelectedIndex = -1
 
-        ' Mengatur staff sesuai akun yang login
+        ' Petugas mengikuti akun yang login
+        If cmbStaff.DataSource IsNot Nothing Then
 
-        Try
             cmbStaff.SelectedValue = Sesi.UserID
-        Catch
-        End Try
+
+        End If
 
         txtPricingType.Clear()
         txtUnitPrice.Clear()
@@ -836,14 +961,18 @@ Public Class FrmOrder
 
         chkExpress.Checked = False
 
-        detailTable.Rows.Clear()
+        If detailTable IsNot Nothing Then
+            detailTable.Rows.Clear()
+        End If
 
         lblGrandTotal.Text =
-            0D.ToString("C0", New CultureInfo("id-ID"))
+        0D.ToString("C0", New CultureInfo("id-ID"))
 
         dgvOrderDetail.ClearSelection()
 
     End Sub
+
+
 
     ' ==========================================
     ' MENAMPILKAN PESAN ERROR

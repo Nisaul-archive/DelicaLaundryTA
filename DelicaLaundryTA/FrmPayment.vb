@@ -1,27 +1,45 @@
-﻿Imports System.Data
-Imports System.Globalization
+﻿
 Imports MySqlConnector
+Imports System.Data
+Imports System.Globalization
+Imports System.Drawing
+Imports System.Collections.Generic
+Imports System.Windows.Forms
 
 Public Class FrmPayment
 
     ' ==========================================
-    ' VARIABEL FORM
+    ' 1. DEKLARASI KOMPONEN
     ' ==========================================
 
-    Private selectedPaymentId As Integer = 0
-    Private selectedOrderId As Long = 0
+    Private cboOrder As New ComboBox()
+    Private txtCustomer As New TextBox()
+    Private dtPayment As New DateTimePicker()
 
-    Private selectedPaymentAmount As Decimal = 0D
-    Private currentOrderTotal As Decimal = 0D
-    Private currentOrderPaid As Decimal = 0D
+    Private cboMethod As New ComboBox()
+    Private numAmount As New NumericUpDown()
 
-    Private isLoading As Boolean = False
+    Private txtBill As New TextBox()
+    Private txtPaid As New TextBox()
+    Private lblStatus As New Label()
 
-    Private ReadOnly idCulture As New CultureInfo("id-ID")
+    Private txtSearch As New TextBox()
+    Private dgvPayments As New DataGridView()
 
+    Private btnSave As New Button()
+    Private btnEdit As New Button()
+    Private btnDelete As New Button()
+    Private btnReset As New Button()
+    Private btnSearch As New Button()
+
+    Private currentPaymentID As Integer = 0
+    Private currentOrderID As Long = 0
+
+    Private ReadOnly idCulture As CultureInfo =
+        CultureInfo.GetCultureInfo("id-ID")
 
     ' ==========================================
-    ' 1. FORM LOAD
+    ' 2. FORM LOAD
     ' ==========================================
 
     Private Sub FrmPayment_Load(
@@ -29,533 +47,452 @@ Public Class FrmPayment
         e As EventArgs
     ) Handles MyBase.Load
 
-        isLoading = True
+        If Not Sesi.CanAccessPayment() Then
 
-        ' Textbox hanya untuk menampilkan data
-        txtPaymentID.ReadOnly = True
-        txtCustomerName.ReadOnly = True
-        txtGrandTotal.ReadOnly = True
-        txtTotalPaid.ReadOnly = True
+            MessageBox.Show(
+                "Form Pembayaran hanya dapat diakses oleh Owner dan Staff Laundry.",
+                "Akses Ditolak",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning
+            )
 
-        ' Pengaturan nominal pembayaran
-        numPaymentAmount.Minimum = 0D
-        numPaymentAmount.Maximum = 1000000000D
-        numPaymentAmount.DecimalPlaces = 0
-        numPaymentAmount.ThousandsSeparator = True
-        numPaymentAmount.Increment = 1000D
+            Me.Close()
+            Return
 
-        ' Metode pembayaran
-        cmbPaymentMethod.Items.Clear()
-        cmbPaymentMethod.Items.Add("Cash")
-        cmbPaymentMethod.Items.Add("Transfer")
-        cmbPaymentMethod.Items.Add("QRIS")
-
-        dtpPaymentDate.Value = DateTime.Today
-
-        ' Pengaturan tabel
-        dgvPayment.AutoGenerateColumns = True
-        dgvPayment.ReadOnly = True
-        dgvPayment.AllowUserToAddRows = False
-        dgvPayment.SelectionMode =
-            DataGridViewSelectionMode.FullRowSelect
-        dgvPayment.MultiSelect = False
-
-        dgvPayment.AutoSizeColumnsMode =
-            DataGridViewAutoSizeColumnsMode.Fill
-
-        btnUpdateCustomer.Enabled = False
-        btnDeleteCustomer.Enabled = False
-
-        isLoading = False
-
-        LoadOrders()
-        LoadPayments()
-        ResetPayment()
-
-    End Sub
-
-
-    ' ==========================================
-    ' 2. FORMAT RUPIAH
-    ' ==========================================
-
-    Private Function FormatRupiah(
-        nominal As Decimal
-    ) As String
-
-        Return nominal.ToString("C0", idCulture)
-
-    End Function
-
-
-    ' ==========================================
-    ' 3. ID PEMBAYARAN OTOMATIS
-    ' ==========================================
-
-    Private Sub GeneratePaymentID()
+        End If
 
         Try
-            Using conn As MySqlConnection = DbDelica.GetConnection()
 
-                conn.Open()
-
-                Dim sql As String =
-                    "SELECT COALESCE(MAX(payment_id),0)+1 " &
-                    "FROM payments"
-
-                Using cmd As New MySqlCommand(sql, conn)
-
-                    Dim nextID As Long =
-                        Convert.ToInt64(cmd.ExecuteScalar())
-
-                    txtPaymentID.Text =
-                        "PAY-" & nextID.ToString("D3")
-
-                End Using
-
-            End Using
+            BuildUI()
+            LoadOrders()
+            LoadPayments()
+            ResetForm()
 
         Catch ex As Exception
 
-            txtPaymentID.Clear()
-
             MessageBox.Show(
-                "Gagal membuat ID pembayaran: " & ex.Message,
-                "Kesalahan")
+                "Gagal membuka Form Pembayaran: " & ex.Message,
+                "Kesalahan",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error
+            )
 
         End Try
 
     End Sub
 
+    ' ==========================================
+    ' 3. MEMBUAT DESAIN FORM
+    ' ==========================================
+
+    Private Sub BuildUI()
+
+        Me.Text = "Delica Laundry - Transaksi Pembayaran"
+        Me.Size = New Size(1150, 780)
+        Me.StartPosition = FormStartPosition.CenterScreen
+        Me.BackColor = Color.FromArgb(194, 229, 248)
+
+        Dim header As New Label With {
+            .Text = "TRANSAKSI PEMBAYARAN",
+            .Dock = DockStyle.Top,
+            .Height = 55,
+            .TextAlign = ContentAlignment.MiddleCenter,
+            .Font = New Font("Segoe UI", 18, FontStyle.Bold),
+            .BackColor = Color.FromArgb(52, 115, 190),
+            .ForeColor = Color.White
+        }
+
+        Me.Controls.Add(header)
+
+        Dim panel As New Panel With {
+            .Location = New Point(15, 70),
+            .Size = New Size(1100, 660),
+            .BackColor = Color.White,
+            .Anchor = AnchorStyles.Top Or
+                      AnchorStyles.Bottom Or
+                      AnchorStyles.Left Or
+                      AnchorStyles.Right
+        }
+
+        Me.Controls.Add(panel)
+
+        Dim group As New Label With {
+            .Text = "Form Data Pembayaran",
+            .Location = New Point(10, 10),
+            .Size = New Size(1070, 35),
+            .BackColor = Color.FromArgb(215, 222, 228),
+            .ForeColor = Color.Gray,
+            .Font = New Font("Segoe UI", 11)
+        }
+
+        panel.Controls.Add(group)
+
+        ' ID PEMBAYARAN
+
+        AddLabel(panel, "ID Pembayaran", 15, 60)
+
+        txtPaymentID.SetBounds(180, 55, 240, 30)
+        txtPaymentID.ReadOnly = True
+        panel.Controls.Add(txtPaymentID)
+
+        ' TOTAL TAGIHAN
+
+        AddLabel(panel, "Total Tagihan", 600, 60)
+
+        txtBill.SetBounds(770, 55, 240, 30)
+        txtBill.ReadOnly = True
+        panel.Controls.Add(txtBill)
+
+        ' NOMOR PESANAN
+
+        AddLabel(panel, "No. Pesanan", 15, 105)
+
+        cboOrder.SetBounds(180, 100, 240, 30)
+        cboOrder.DropDownStyle = ComboBoxStyle.DropDownList
+        panel.Controls.Add(cboOrder)
+
+        ' TOTAL DIBAYAR
+
+        AddLabel(panel, "Total Dibayar", 600, 105)
+
+        txtPaid.SetBounds(770, 100, 240, 30)
+        txtPaid.ReadOnly = True
+        panel.Controls.Add(txtPaid)
+
+        ' NAMA PELANGGAN
+
+        AddLabel(panel, "Nama Pelanggan", 15, 150)
+
+        txtCustomer.SetBounds(180, 145, 240, 30)
+        txtCustomer.ReadOnly = True
+        panel.Controls.Add(txtCustomer)
+
+        ' NOMINAL PEMBAYARAN
+
+        AddLabel(panel, "Nominal Pembayaran", 600, 150)
+
+        numAmount.SetBounds(770, 145, 240, 30)
+        numAmount.Maximum = 1000000000D
+        numAmount.Minimum = 0D
+        numAmount.DecimalPlaces = 2
+        numAmount.ThousandsSeparator = True
+        panel.Controls.Add(numAmount)
+
+        ' TANGGAL PEMBAYARAN
+
+        AddLabel(panel, "Tanggal Bayar", 15, 195)
+
+        dtPayment.SetBounds(180, 190, 240, 30)
+        dtPayment.Format = DateTimePickerFormat.Custom
+        dtPayment.CustomFormat = "dd/MM/yyyy HH:mm"
+        panel.Controls.Add(dtPayment)
+
+        ' STATUS PEMBAYARAN
+
+        AddLabel(panel, "Status Pembayaran", 600, 195)
+
+        lblStatus.SetBounds(770, 190, 180, 32)
+        lblStatus.TextAlign = ContentAlignment.MiddleCenter
+        lblStatus.BackColor = Color.LightSalmon
+        lblStatus.Font = New Font(
+            "Segoe UI", 10, FontStyle.Bold
+        )
+
+        panel.Controls.Add(lblStatus)
+
+        ' METODE PEMBAYARAN
+
+        AddLabel(panel, "Metode Pembayaran", 15, 240)
+
+        cboMethod.SetBounds(180, 235, 240, 30)
+        cboMethod.DropDownStyle = ComboBoxStyle.DropDownList
+
+        cboMethod.Items.AddRange({
+            "Cash",
+            "Transfer",
+            "QRIS"
+        })
+
+        panel.Controls.Add(cboMethod)
+
+        ' TOMBOL SIMPAN
+
+        btnSave.Text = "Simpan"
+        btnSave.BackColor = Color.Chartreuse
+        btnSave.SetBounds(200, 285, 135, 40)
+
+        panel.Controls.Add(btnSave)
+
+        AddHandler btnSave.Click, AddressOf SavePayment
+
+        ' TOMBOL EDIT
+
+        btnEdit.Text = "Edit"
+        btnEdit.BackColor = Color.DodgerBlue
+        btnEdit.ForeColor = Color.White
+        btnEdit.SetBounds(350, 285, 135, 40)
+
+        panel.Controls.Add(btnEdit)
+
+        AddHandler btnEdit.Click, AddressOf EditPayment
+
+        ' TOMBOL HAPUS
+
+        btnDelete.Text = "Hapus"
+        btnDelete.BackColor = Color.Red
+        btnDelete.ForeColor = Color.White
+        btnDelete.SetBounds(500, 285, 135, 40)
+
+        panel.Controls.Add(btnDelete)
+
+        AddHandler btnDelete.Click, AddressOf DeletePayment
+
+        ' TOMBOL RESET
+
+        btnReset.Text = "Reset"
+        btnReset.SetBounds(650, 285, 135, 40)
+
+        panel.Controls.Add(btnReset)
+
+        AddHandler btnReset.Click,
+            Sub(s, ev)
+                ResetForm()
+            End Sub
+
+        ' PANEL PENCARIAN
+
+        Dim searchPanel As New Panel With {
+            .Location = New Point(10, 340),
+            .Size = New Size(1070, 45),
+            .BackColor = Color.FromArgb(91, 145, 224)
+        }
+
+        panel.Controls.Add(searchPanel)
+
+        AddLabel(searchPanel, "Cari Pelanggan", 10, 5)
+
+        txtSearch.SetBounds(125, 7, 550, 30)
+        txtSearch.Font = New Font("Segoe UI", 10)
+        txtSearch.ForeColor = Color.Gray
+
+        searchPanel.Controls.Add(txtSearch)
+
+        btnSearch.Text = "Cari"
+        btnSearch.SetBounds(690, 7, 100, 30)
+        btnSearch.BackColor = Color.Chartreuse
+
+        searchPanel.Controls.Add(btnSearch)
+
+        AddHandler btnSearch.Click, AddressOf SearchPayments
+
+        AddHandler txtSearch.KeyDown,
+            Sub(s, ev)
+
+                If ev.KeyCode = Keys.Enter Then
+
+                    SearchPayments(Nothing, EventArgs.Empty)
+                    ev.SuppressKeyPress = True
+
+                End If
+
+            End Sub
+
+        ' TABEL RIWAYAT PEMBAYARAN
+
+        dgvPayments.SetBounds(10, 395, 1070, 225)
+
+        dgvPayments.ReadOnly = True
+        dgvPayments.AllowUserToAddRows = False
+        dgvPayments.AllowUserToDeleteRows = False
+
+        dgvPayments.SelectionMode =
+            DataGridViewSelectionMode.FullRowSelect
+
+        dgvPayments.MultiSelect = False
+
+        dgvPayments.AutoSizeColumnsMode =
+            DataGridViewAutoSizeColumnsMode.Fill
+
+        dgvPayments.RowHeadersVisible = False
+
+        panel.Controls.Add(dgvPayments)
+
+        AddHandler dgvPayments.CellClick, AddressOf SelectPayment
+
+        AddHandler cboOrder.SelectedIndexChanged,
+            AddressOf OrderChanged
+
+    End Sub
 
     ' ==========================================
-    ' 4. LOAD NOMOR PESANAN
+    ' 4. MEMBUAT LABEL
+    ' ==========================================
+
+    Private Sub AddLabel(
+        parent As Control,
+        caption As String,
+        x As Integer,
+        y As Integer
+    )
+
+        parent.Controls.Add(
+            New Label With {
+                .Text = caption,
+                .Location = New Point(x, y + 5),
+                .AutoSize = True,
+                .Font = New Font("Segoe UI", 9)
+            }
+        )
+
+    End Sub
+
+    ' ==========================================
+    ' 5. MEMUAT DATA PESANAN
     ' ==========================================
 
     Private Sub LoadOrders()
 
         Try
 
-            isLoading = True
+            Dim sql As String =
+                "SELECT o.order_id, o.order_no, " &
+                "c.customer_name, o.final_total " &
+                "FROM orders o " &
+                "INNER JOIN customers c " &
+                "ON c.customer_id = o.customer_id " &
+                "WHERE o.order_status <> 'Dibatalkan' " &
+                "ORDER BY o.order_id DESC"
 
-            Using conn As MySqlConnection =
-                DbDelica.GetConnection()
+            Dim dt As DataTable =
+                DbDelica.GetTable(sql)
 
-                conn.Open()
+            cboOrder.DataSource = Nothing
+            cboOrder.DataSource = dt
 
-                Dim sql As String =
-                    "SELECT o.order_id, o.order_no " &
-                    "FROM orders o " &
-                    "WHERE o.order_status <> 'Dibatalkan' " &
-                    "ORDER BY o.order_date DESC"
+            cboOrder.DisplayMember = "order_no"
+            cboOrder.ValueMember = "order_id"
 
-                Using da As New MySqlDataAdapter(sql, conn)
-
-                    Dim dt As New DataTable()
-
-                    da.Fill(dt)
-
-                    cmbOrderNo.DataSource = Nothing
-
-                    cmbOrderNo.DisplayMember = "order_no"
-                    cmbOrderNo.ValueMember = "order_id"
-
-                    cmbOrderNo.DataSource = dt
-                    cmbOrderNo.SelectedIndex = -1
-
-                End Using
-
-            End Using
+            cboOrder.SelectedIndex = -1
 
         Catch ex As Exception
 
             MessageBox.Show(
-                "Gagal memuat nomor pesanan: " & ex.Message,
-                "Kesalahan")
-
-        Finally
-
-            isLoading = False
+                "Gagal memuat pesanan: " & ex.Message,
+                "Kesalahan",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error
+            )
 
         End Try
 
     End Sub
 
-
     ' ==========================================
-    ' 5. PILIH NOMOR PESANAN
+    ' 6. PERUBAHAN PESANAN
     ' ==========================================
 
-    Private Sub cmbOrderNo_SelectedIndexChanged(
+    Private Sub OrderChanged(
         sender As Object,
         e As EventArgs
-    ) Handles cmbOrderNo.SelectedIndexChanged
+    )
 
-        If isLoading Then Return
-        If cmbOrderNo.SelectedIndex < 0 Then Return
+        If cboOrder.SelectedItem Is Nothing Then Return
 
-        Dim row As DataRowView =
-            TryCast(cmbOrderNo.SelectedItem, DataRowView)
-
-        If row Is Nothing Then Return
-
-        selectedOrderId =
-            Convert.ToInt64(row("order_id"))
-
-        selectedPaymentAmount = 0D
-
-        LoadOrderInformation(selectedOrderId)
-
-        UpdatePaymentPreview()
-
-    End Sub
-
-
-    ' ==========================================
-    ' 6. LOAD INFORMASI PESANAN
-    ' ==========================================
-
-    Private Sub LoadOrderInformation(orderID As Long)
+        If Not TypeOf cboOrder.SelectedItem Is DataRowView Then
+            Return
+        End If
 
         Try
 
-            Using conn As MySqlConnection =
-                DbDelica.GetConnection()
+            Dim row As DataRowView =
+                CType(cboOrder.SelectedItem, DataRowView)
 
-                conn.Open()
+            currentOrderID = CLng(row("order_id"))
 
-                Dim sql As String =
-                    "SELECT o.final_total, " &
-                    "c.customer_name, " &
-                    "COALESCE((" &
-                    "SELECT SUM(p.amount) " &
-                    "FROM payments p " &
-                    "WHERE p.order_id=o.order_id" &
-                    "),0) AS total_paid " &
-                    "FROM orders o " &
-                    "INNER JOIN customers c " &
-                    "ON o.customer_id=c.customer_id " &
-                    "WHERE o.order_id=@id"
+            txtCustomer.Text =
+                row("customer_name").ToString()
 
-                Using cmd As New MySqlCommand(sql, conn)
+            txtBill.Text =
+                CDec(row("final_total")).ToString("N0", idCulture)
 
-                    cmd.Parameters.AddWithValue("@id", orderID)
-
-                    Using dr As MySqlDataReader =
-                        cmd.ExecuteReader()
-
-                        If dr.Read() Then
-
-                            currentOrderTotal =
-                                Convert.ToDecimal(dr("final_total"))
-
-                            currentOrderPaid =
-                                Convert.ToDecimal(dr("total_paid"))
-
-                            txtCustomerName.Text =
-                                dr("customer_name").ToString()
-
-                            txtGrandTotal.Text =
-                                FormatRupiah(currentOrderTotal)
-
-                        End If
-
-                    End Using
-
-                End Using
-
-            End Using
+            LoadPaymentSummary(currentOrderID)
 
         Catch ex As Exception
 
             MessageBox.Show(
-                "Gagal memuat informasi pesanan: " &
-                ex.Message,
-                "Kesalahan")
+                "Gagal memilih pesanan: " & ex.Message
+            )
 
         End Try
 
     End Sub
 
-
     ' ==========================================
-    ' 7. HITUNG TOTAL DIBAYAR DAN STATUS
-    ' ==========================================
-
-    Private Sub UpdatePaymentPreview()
-
-        If selectedOrderId <= 0 Then
-
-            txtTotalPaid.Clear()
-            lblPaymentStatusValue.Text = "Belum Dibayar"
-
-            Return
-
-        End If
-
-        ' Mengurangi pembayaran yang sedang diedit
-        Dim paidBefore As Decimal =
-            currentOrderPaid - selectedPaymentAmount
-
-        Dim projectedPaid As Decimal =
-            paidBefore + numPaymentAmount.Value
-
-        If projectedPaid < 0D Then
-            projectedPaid = 0D
-        End If
-
-        txtTotalPaid.Text =
-            FormatRupiah(projectedPaid)
-
-        If projectedPaid <= 0D Then
-
-            lblPaymentStatusValue.Text = "Belum Dibayar"
-
-        ElseIf projectedPaid < currentOrderTotal Then
-
-            lblPaymentStatusValue.Text = "Sebagian"
-
-        Else
-
-            lblPaymentStatusValue.Text = "Lunas"
-
-        End If
-
-    End Sub
-
-
-    ' ==========================================
-    ' 8. EVENT NOMINAL PEMBAYARAN
+    ' 7. RINGKASAN PEMBAYARAN
     ' ==========================================
 
-    Private Sub numPaymentAmount_ValueChanged(
-        sender As Object,
-        e As EventArgs
-    ) Handles numPaymentAmount.ValueChanged
-
-        If isLoading Then Return
-
-        UpdatePaymentPreview()
-
-    End Sub
-
-
-    ' ==========================================
-    ' 9. VALIDASI PEMBAYARAN
-    ' ==========================================
-
-    Private Function ValidatePayment() As Boolean
-
-        If cmbOrderNo.SelectedIndex < 0 Then
-
-            MessageBox.Show(
-                "Silakan pilih nomor pesanan.",
-                "Peringatan")
-
-            cmbOrderNo.Focus()
-            Return False
-
-        End If
-
-        If cmbPaymentMethod.SelectedIndex < 0 Then
-
-            MessageBox.Show(
-                "Silakan pilih metode pembayaran.",
-                "Peringatan")
-
-            cmbPaymentMethod.Focus()
-            Return False
-
-        End If
-
-        If numPaymentAmount.Value <= 0D Then
-
-            MessageBox.Show(
-                "Nominal pembayaran harus lebih dari nol.",
-                "Peringatan")
-
-            numPaymentAmount.Focus()
-            Return False
-
-        End If
-
-        If currentOrderTotal <= 0D Then
-
-            MessageBox.Show(
-                "Total tagihan tidak valid.",
-                "Peringatan")
-
-            Return False
-
-        End If
-
-        If Sesi.UserID <= 0 Then
-
-            MessageBox.Show(
-                "Sesi pengguna tidak ditemukan. Silakan login kembali.",
-                "Peringatan")
-
-            Return False
-
-        End If
-
-        Dim paidBefore As Decimal =
-            currentOrderPaid - selectedPaymentAmount
-
-        Dim remaining As Decimal =
-            currentOrderTotal - paidBefore
-
-        If numPaymentAmount.Value > remaining Then
-
-            MessageBox.Show(
-                "Nominal pembayaran melebihi sisa tagihan " &
-                FormatRupiah(Math.Max(0D, remaining)),
-                "Peringatan")
-
-            numPaymentAmount.Focus()
-            Return False
-
-        End If
-
-        Return True
-
-    End Function
-
-
-    ' ==========================================
-    ' 10. VALIDASI SALDO DI DATABASE
-    ' ==========================================
-
-    Private Sub ValidateDatabaseBalance(
-        conn As MySqlConnection,
-        trans As MySqlTransaction,
-        orderID As Long,
-        amount As Decimal,
-        Optional excludePaymentID As Integer = 0
-    )
-
-        Dim totalTagihan As Decimal
-        Dim totalBayar As Decimal
-
-        ' Mengunci baris pesanan selama transaksi
-        Dim sqlOrder As String =
-            "SELECT final_total FROM orders " &
-            "WHERE order_id=@id FOR UPDATE"
-
-        Using cmd As New MySqlCommand(
-            sqlOrder, conn, trans)
-
-            cmd.Parameters.AddWithValue("@id", orderID)
-
-            Dim result As Object = cmd.ExecuteScalar()
-
-            If result Is Nothing OrElse result Is DBNull.Value Then
-                Throw New Exception("Pesanan tidak ditemukan.")
-            End If
-
-            totalTagihan = Convert.ToDecimal(result)
-
-        End Using
-
-        Dim sqlPaid As String =
-            "SELECT COALESCE(SUM(amount),0) " &
-            "FROM payments " &
-            "WHERE order_id=@id " &
-            "AND payment_id<>@paymentID"
-
-        Using cmd As New MySqlCommand(
-            sqlPaid, conn, trans)
-
-            cmd.Parameters.AddWithValue("@id", orderID)
-
-            cmd.Parameters.AddWithValue(
-                "@paymentID", excludePaymentID)
-
-            totalBayar =
-                Convert.ToDecimal(cmd.ExecuteScalar())
-
-        End Using
-
-        If amount > totalTagihan - totalBayar Then
-
-            Throw New Exception(
-                "Pembayaran melebihi sisa tagihan. " &
-                "Sisa saat ini: " &
-                FormatRupiah(
-                    Math.Max(0D, totalTagihan - totalBayar)))
-
-        End If
-
-    End Sub
-
-
-    ' ==========================================
-    ' 11. UPDATE STATUS PESANAN
-    ' ==========================================
-
-    Private Sub UpdateOrderPaymentStatus(
-        conn As MySqlConnection,
-        trans As MySqlTransaction,
-        orderID As Long
-    )
-
-        Dim totalTagihan As Decimal
-        Dim totalBayar As Decimal
+    Private Sub LoadPaymentSummary(orderID As Long)
 
         Dim sql As String =
             "SELECT o.final_total, " &
-            "COALESCE((" &
-            "SELECT SUM(p.amount) " &
-            "FROM payments p " &
-            "WHERE p.order_id=o.order_id" &
-            "),0) AS total_paid " &
+            "IFNULL(SUM(p.amount),0) AS total_paid " &
             "FROM orders o " &
-            "WHERE o.order_id=@id"
+            "LEFT JOIN payments p ON p.order_id = o.order_id " &
+            "WHERE o.order_id = @id " &
+            "GROUP BY o.order_id, o.final_total"
 
-        Using cmd As New MySqlCommand(sql, conn, trans)
+        Dim pars As New Dictionary(Of String, Object) From {
+            {"@id", orderID}
+        }
 
-            cmd.Parameters.AddWithValue("@id", orderID)
+        Dim dt As DataTable =
+            DbDelica.GetTable(sql, pars)
 
-            Using dr As MySqlDataReader = cmd.ExecuteReader()
+        If dt.Rows.Count = 0 Then Return
 
-                If Not dr.Read() Then
-                    Throw New Exception("Pesanan tidak ditemukan.")
-                End If
+        Dim bill As Decimal =
+            CDec(dt.Rows(0)("final_total"))
 
-                totalTagihan =
-                    Convert.ToDecimal(dr("final_total"))
+        Dim paid As Decimal =
+            CDec(dt.Rows(0)("total_paid"))
 
-                totalBayar =
-                    Convert.ToDecimal(dr("total_paid"))
+        txtBill.Text = bill.ToString("N0", idCulture)
+        txtPaid.Text = paid.ToString("N0", idCulture)
 
-            End Using
+        If paid >= bill Then
 
-        End Using
-
-        Dim status As String
-
-        If totalBayar <= 0D Then
-
-            status = "Belum Dibayar"
-
-        ElseIf totalBayar < totalTagihan Then
-
-            status = "Sebagian"
+            lblStatus.Text = "Lunas"
+            lblStatus.BackColor = Color.LightGreen
 
         Else
 
-            status = "Lunas"
+            lblStatus.Text = "Belum Dibayar"
+            lblStatus.BackColor = Color.LightSalmon
 
         End If
 
-        Dim sqlUpdate As String =
-            "UPDATE orders SET payment_status=@status " &
-            "WHERE order_id=@id"
+    End Sub
 
-        Using cmd As New MySqlCommand(
-            sqlUpdate, conn, trans)
+    ' ==========================================
+    ' 8. MEMPERBARUI STATUS PEMBAYARAN
+    ' ==========================================
 
-            cmd.Parameters.AddWithValue("@status", status)
+    Private Sub RefreshOrderPaymentStatus(
+        conn As MySqlConnection,
+        tr As MySqlTransaction,
+        orderID As Long
+    )
+
+        Dim sql As String =
+            "UPDATE orders SET payment_status = " &
+            "CASE WHEN IFNULL((" &
+            "SELECT SUM(amount) FROM payments " &
+            "WHERE order_id = @id),0) >= final_total " &
+            "THEN 'Lunas' ELSE 'Belum Dibayar' END " &
+            "WHERE order_id = @id"
+
+        Using cmd As New MySqlCommand(sql, conn, tr)
+
             cmd.Parameters.AddWithValue("@id", orderID)
 
             cmd.ExecuteNonQuery()
@@ -564,87 +501,137 @@ Public Class FrmPayment
 
     End Sub
 
-
     ' ==========================================
-    ' 12. TOMBOL SIMPAN
+    ' 9. SIMPAN PEMBAYARAN
     ' ==========================================
 
-    Private Sub btnSaveCustomer_Click(
+    Private Sub SavePayment(
         sender As Object,
         e As EventArgs
-    ) Handles btnSaveCustomer.Click
+    )
 
-        If selectedPaymentId <> 0 Then
+        If Sesi.UserID <= 0 Then
+
+            MessageBox.Show("Silakan login terlebih dahulu.")
+            Return
+
+        End If
+
+        If cboOrder.SelectedValue Is Nothing Then
+
+            MessageBox.Show("Pilih nomor pesanan.")
+            Return
+
+        End If
+
+        If numAmount.Value <= 0 Then
 
             MessageBox.Show(
-                "Klik Reset sebelum menambahkan pembayaran baru.",
-                "Informasi")
+                "Nominal pembayaran harus lebih dari nol."
+            )
 
             Return
 
         End If
 
-        If Not ValidatePayment() Then Return
+        If cboMethod.SelectedIndex < 0 Then
 
-        Dim orderID As Long = selectedOrderId
+            MessageBox.Show("Pilih metode pembayaran.")
+            Return
+
+        End If
 
         Try
+
+            Dim orderID As Long =
+                Convert.ToInt64(cboOrder.SelectedValue)
 
             Using conn As MySqlConnection =
                 DbDelica.GetConnection()
 
                 conn.Open()
 
-                Using trans As MySqlTransaction =
+                Using tr As MySqlTransaction =
                     conn.BeginTransaction()
 
-                    Try
+                    Dim bill As Decimal
+                    Dim paid As Decimal
 
-                        ValidateDatabaseBalance(
-                            conn,
-                            trans,
-                            orderID,
-                            numPaymentAmount.Value)
+                    ' Ambil tagihan dan kunci pesanan
+                    Using cmd As New MySqlCommand(
+                        "SELECT final_total FROM orders " &
+                        "WHERE order_id = @id FOR UPDATE",
+                        conn, tr)
 
-                        Dim sql As String =
-                            "INSERT INTO payments " &
-                            "(order_id, recorded_by, payment_date, " &
-                            "amount, payment_method) " &
-                            "VALUES (@order, @user, @date, @amount, @method)"
+                        cmd.Parameters.AddWithValue("@id", orderID)
 
-                        Using cmd As New MySqlCommand(
-                            sql, conn, trans)
+                        Dim result = cmd.ExecuteScalar()
 
-                            cmd.Parameters.AddWithValue(
-                                "@order", orderID)
+                        If result Is Nothing OrElse
+                           result Is DBNull.Value Then
 
-                            cmd.Parameters.AddWithValue(
-                                "@user", Sesi.UserID)
+                            Throw New Exception(
+                                "Pesanan tidak ditemukan."
+                            )
 
-                            cmd.Parameters.AddWithValue(
-                                "@date", dtpPaymentDate.Value)
+                        End If
 
-                            cmd.Parameters.AddWithValue(
-                                "@amount", numPaymentAmount.Value)
+                        bill = CDec(result)
 
-                            cmd.Parameters.AddWithValue(
-                                "@method", cmbPaymentMethod.Text)
+                    End Using
 
-                            cmd.ExecuteNonQuery()
+                    ' Hitung pembayaran sebelumnya
+                    Using cmd As New MySqlCommand(
+                        "SELECT IFNULL(SUM(amount),0) " &
+                        "FROM payments WHERE order_id = @id",
+                        conn, tr)
 
-                        End Using
+                        cmd.Parameters.AddWithValue("@id", orderID)
 
-                        UpdateOrderPaymentStatus(
-                            conn, trans, orderID)
+                        paid = CDec(cmd.ExecuteScalar())
 
-                        trans.Commit()
+                    End Using
 
-                    Catch
+                    Dim remaining As Decimal = bill - paid
 
-                        trans.Rollback()
-                        Throw
+                    If remaining <= 0 Then
 
-                    End Try
+                        Throw New Exception(
+                            "Pesanan sudah lunas."
+                        )
+
+                    End If
+
+                    If numAmount.Value > remaining Then
+
+                        Throw New Exception(
+                            "Nominal pembayaran melebihi sisa tagihan Rp " &
+                            remaining.ToString("N0", idCulture)
+                        )
+
+                    End If
+
+                    ' Simpan pembayaran
+                    Dim sql As String =
+                        "INSERT INTO payments " &
+                        "(order_id, recorded_by, payment_date, amount, payment_method) " &
+                        "VALUES (@order, @user, @date, @amount, @method)"
+
+                    Using cmd As New MySqlCommand(sql, conn, tr)
+
+                        cmd.Parameters.AddWithValue("@order", orderID)
+                        cmd.Parameters.AddWithValue("@user", Sesi.UserID)
+                        cmd.Parameters.AddWithValue("@date", dtPayment.Value)
+                        cmd.Parameters.AddWithValue("@amount", numAmount.Value)
+                        cmd.Parameters.AddWithValue("@method", cboMethod.Text)
+
+                        cmd.ExecuteNonQuery()
+
+                    End Using
+
+                    RefreshOrderPaymentStatus(conn, tr, orderID)
+
+                    tr.Commit()
 
                 End Using
 
@@ -654,11 +641,12 @@ Public Class FrmPayment
                 "Pembayaran berhasil disimpan.",
                 "Berhasil",
                 MessageBoxButtons.OK,
-                MessageBoxIcon.Information)
+                MessageBoxIcon.Information
+            )
 
             LoadPayments()
             LoadOrders()
-            ResetPayment()
+            ResetForm()
 
         Catch ex As Exception
 
@@ -666,15 +654,15 @@ Public Class FrmPayment
                 "Gagal menyimpan pembayaran: " & ex.Message,
                 "Kesalahan",
                 MessageBoxButtons.OK,
-                MessageBoxIcon.Error)
+                MessageBoxIcon.Error
+            )
 
         End Try
 
     End Sub
 
-
     ' ==========================================
-    ' 13. LOAD DATA PEMBAYARAN
+    ' 10. MEMUAT RIWAYAT PEMBAYARAN
     ' ==========================================
 
     Private Sub LoadPayments(
@@ -683,194 +671,156 @@ Public Class FrmPayment
 
         Try
 
-            Using conn As MySqlConnection =
-                DbDelica.GetConnection()
+            Dim sql As String =
+                "SELECT p.payment_id, " &
+                "CONCAT('PAY-',LPAD(p.payment_id,3,'0')) AS `ID Pembayaran`, " &
+                "o.order_no AS `No Pesanan`, " &
+                "c.customer_name AS Pelanggan, " &
+                "c.phone AS Telepon, " &
+                "p.payment_date AS `Tanggal Bayar`, " &
+                "p.amount AS Nominal, " &
+                "p.payment_method AS Metode, " &
+                "u.full_name AS `Dicatat Oleh` " &
+                "FROM payments p " &
+                "INNER JOIN orders o ON o.order_id = p.order_id " &
+                "INNER JOIN customers c ON c.customer_id = o.customer_id " &
+                "INNER JOIN users u ON u.user_id = p.recorded_by " &
+                "WHERE (@key = '' OR " &
+                "o.order_no LIKE @search OR " &
+                "c.customer_name LIKE @search OR " &
+                "c.phone LIKE @search OR " &
+                "CAST(p.payment_id AS CHAR) LIKE @search) " &
+                "ORDER BY p.payment_id DESC"
 
-                conn.Open()
+            Dim pars As New Dictionary(Of String, Object) From {
+                {"@key", keyword},
+                {"@search", "%" & keyword & "%"}
+            }
 
-                Dim sql As String =
-                    "SELECT " &
-                    "p.payment_id AS payment_id_key, " &
-                    "o.order_id AS order_id_key, " &
-                    "CONCAT('PAY-',LPAD(p.payment_id,3,'0')) " &
-                    "AS `ID Pembayaran`, " &
-                    "o.order_no AS `No. Pesanan`, " &
-                    "c.customer_name AS `Nama Pelanggan`, " &
-                    "p.payment_date AS `Tanggal Bayar`, " &
-                    "p.amount AS `Nominal Pembayaran`, " &
-                    "p.payment_method AS `Metode Pembayaran`, " &
-                    "o.payment_status AS `Status Pembayaran` " &
-                    "FROM payments p " &
-                    "INNER JOIN orders o " &
-                    "ON p.order_id=o.order_id " &
-                    "INNER JOIN customers c " &
-                    "ON o.customer_id=c.customer_id " &
-                    "WHERE CONCAT('PAY-',LPAD(p.payment_id,3,'0')) LIKE @q " &
-                    "OR o.order_no LIKE @q " &
-                    "OR c.customer_name LIKE @q " &
-                    "OR c.phone LIKE @q " &
-                    "ORDER BY p.payment_id DESC"
+            dgvPayments.DataSource =
+                DbDelica.GetTable(sql, pars)
 
-                Using cmd As New MySqlCommand(sql, conn)
+            If dgvPayments.Columns.Contains("payment_id") Then
 
-                    cmd.Parameters.AddWithValue(
-                        "@q", "%" & keyword.Trim() & "%")
+                dgvPayments.Columns("payment_id").Visible = False
 
-                    Using da As New MySqlDataAdapter(cmd)
-
-                        Dim dt As New DataTable()
-
-                        da.Fill(dt)
-
-                        dgvPayment.DataSource = dt
-
-                        ' Sembunyikan ID internal
-                        If dgvPayment.Columns.Contains(
-                            "payment_id_key") Then
-
-                            dgvPayment.Columns(
-                                "payment_id_key").Visible = False
-
-                        End If
-
-                        If dgvPayment.Columns.Contains(
-                            "order_id_key") Then
-
-                            dgvPayment.Columns(
-                                "order_id_key").Visible = False
-
-                        End If
-
-                        ' Format nominal Rupiah
-                        If dgvPayment.Columns.Contains(
-                            "Nominal Pembayaran") Then
-
-                            With dgvPayment.Columns(
-                                "Nominal Pembayaran").DefaultCellStyle
-
-                                .Format = "C0"
-                                .FormatProvider = idCulture
-
-                            End With
-
-                        End If
-
-                        ' Format tanggal
-                        If dgvPayment.Columns.Contains(
-                            "Tanggal Bayar") Then
-
-                            dgvPayment.Columns(
-                                "Tanggal Bayar"
-                            ).DefaultCellStyle.Format =
-                                "dd/MM/yyyy HH:mm"
-
-                        End If
-
-                    End Using
-
-                End Using
-
-            End Using
+            End If
 
         Catch ex As Exception
 
             MessageBox.Show(
-                "Gagal memuat data pembayaran: " & ex.Message,
-                "Kesalahan")
+                "Gagal memuat pembayaran: " & ex.Message
+            )
 
         End Try
 
     End Sub
 
+    ' ==========================================
+    ' 11. PENCARIAN PEMBAYARAN
+    ' ==========================================
+
+    Private Sub SearchPayments(
+        sender As Object,
+        e As EventArgs
+    )
+
+        LoadPayments(txtSearch.Text.Trim())
+
+    End Sub
 
     ' ==========================================
-    ' 14. PILIH DATA PEMBAYARAN
+    ' 12. MEMILIH DATA PEMBAYARAN
     ' ==========================================
 
-    Private Sub dgvPayment_CellClick(
+    Private Sub SelectPayment(
         sender As Object,
         e As DataGridViewCellEventArgs
-    ) Handles dgvPayment.CellClick
+    )
 
         If e.RowIndex < 0 Then Return
 
         Try
 
-            Dim row As DataGridViewRow =
-                dgvPayment.Rows(e.RowIndex)
+            currentPaymentID =
+                CInt(
+                    dgvPayments.Rows(e.RowIndex).
+                    Cells("payment_id").Value
+                )
 
-            selectedPaymentId =
-                Convert.ToInt32(
-                    row.Cells("payment_id_key").Value)
+            Dim pars As New Dictionary(Of String, Object) From {
+                {"@id", currentPaymentID}
+            }
 
-            selectedOrderId =
-                Convert.ToInt64(
-                    row.Cells("order_id_key").Value)
+            Dim sql As String =
+                "SELECT p.payment_id, p.order_id, p.payment_date, " &
+                "p.amount, p.payment_method, o.order_no, " &
+                "c.customer_name " &
+                "FROM payments p " &
+                "INNER JOIN orders o ON o.order_id = p.order_id " &
+                "INNER JOIN customers c ON c.customer_id = o.customer_id " &
+                "WHERE p.payment_id = @id"
 
-            selectedPaymentAmount =
-                Convert.ToDecimal(
-                    row.Cells("Nominal Pembayaran").Value)
+            Dim dt As DataTable =
+                DbDelica.GetTable(sql, pars)
 
-            isLoading = True
+            If dt.Rows.Count = 0 Then Return
 
-            cmbOrderNo.SelectedValue = selectedOrderId
-            cmbOrderNo.Enabled = False
+            Dim r As DataRow = dt.Rows(0)
 
-            dtpPaymentDate.Value =
-                Convert.ToDateTime(
-                    row.Cells("Tanggal Bayar").Value)
+            currentOrderID = CLng(r("order_id"))
 
-            cmbPaymentMethod.Text =
-                row.Cells("Metode Pembayaran").Value.ToString()
+            cboOrder.SelectedValue = currentOrderID
 
-            numPaymentAmount.Value =
-                Math.Min(
-                    selectedPaymentAmount,
-                    numPaymentAmount.Maximum)
+            dtPayment.Value = CDate(r("payment_date"))
 
-            isLoading = False
+            numAmount.Value = CDec(r("amount"))
 
-            LoadOrderInformation(selectedOrderId)
+            cboMethod.SelectedItem =
+                r("payment_method").ToString()
 
-            UpdatePaymentPreview()
-
-            btnSaveCustomer.Enabled = False
-            btnUpdateCustomer.Enabled = True
-            btnDeleteCustomer.Enabled = True
+            txtPaymentID.Text =
+                "PAY-" & currentPaymentID.ToString("000")
 
         Catch ex As Exception
 
-            isLoading = False
-
             MessageBox.Show(
-                "Gagal memilih data pembayaran: " & ex.Message,
-                "Kesalahan")
+                "Gagal memilih pembayaran: " & ex.Message
+            )
 
         End Try
 
     End Sub
 
-
     ' ==========================================
-    ' 15. TOMBOL EDIT
+    ' 13. EDIT PEMBAYARAN
     ' ==========================================
 
-    Private Sub btnUpdateCustomer_Click(
+    Private Sub EditPayment(
         sender As Object,
         e As EventArgs
-    ) Handles btnUpdateCustomer.Click
+    )
 
-        If selectedPaymentId = 0 Then
+        If currentPaymentID <= 0 Then
 
             MessageBox.Show(
-                "Pilih data pembayaran terlebih dahulu.",
-                "Peringatan")
+                "Pilih data pembayaran yang akan diedit."
+            )
 
             Return
 
         End If
 
-        If Not ValidatePayment() Then Return
+        If numAmount.Value <= 0 OrElse
+           cboMethod.SelectedIndex < 0 Then
+
+            MessageBox.Show(
+                "Nominal dan metode pembayaran wajib diisi."
+            )
+
+            Return
+
+        End If
 
         Try
 
@@ -879,106 +829,162 @@ Public Class FrmPayment
 
                 conn.Open()
 
-                Using trans As MySqlTransaction =
+                Using tr As MySqlTransaction =
                     conn.BeginTransaction()
 
-                    Try
+                    Dim orderID As Long
+                    Dim bill As Decimal
+                    Dim otherPaid As Decimal
 
-                        ValidateDatabaseBalance(
-                            conn,
-                            trans,
-                            selectedOrderId,
-                            numPaymentAmount.Value,
-                            selectedPaymentId)
+                    ' Ambil pesanan asal
+                    Using cmd As New MySqlCommand(
+                        "SELECT order_id FROM payments " &
+                        "WHERE payment_id = @id",
+                        conn, tr)
 
-                        Dim sql As String =
-                            "UPDATE payments SET " &
-                            "payment_date=@date, " &
-                            "amount=@amount, " &
-                            "payment_method=@method " &
-                            "WHERE payment_id=@id"
+                        cmd.Parameters.AddWithValue(
+                            "@id", currentPaymentID
+                        )
 
-                        Using cmd As New MySqlCommand(
-                            sql, conn, trans)
+                        Dim result = cmd.ExecuteScalar()
 
-                            cmd.Parameters.AddWithValue(
-                                "@date", dtpPaymentDate.Value)
+                        If result Is Nothing OrElse
+                           result Is DBNull.Value Then
 
-                            cmd.Parameters.AddWithValue(
-                                "@amount", numPaymentAmount.Value)
+                            Throw New Exception(
+                                "Data pembayaran tidak ditemukan."
+                            )
 
-                            cmd.Parameters.AddWithValue(
-                                "@method", cmbPaymentMethod.Text)
+                        End If
 
-                            cmd.Parameters.AddWithValue(
-                                "@id", selectedPaymentId)
+                        orderID = CLng(result)
 
-                            cmd.ExecuteNonQuery()
+                    End Using
 
-                        End Using
+                    ' Ambil tagihan
+                    Using cmd As New MySqlCommand(
+                        "SELECT final_total FROM orders " &
+                        "WHERE order_id = @id FOR UPDATE",
+                        conn, tr)
 
-                        UpdateOrderPaymentStatus(
-                            conn, trans, selectedOrderId)
+                        cmd.Parameters.AddWithValue("@id", orderID)
 
-                        trans.Commit()
+                        bill = CDec(cmd.ExecuteScalar())
 
-                    Catch
+                    End Using
 
-                        trans.Rollback()
-                        Throw
+                    ' Hitung pembayaran lainnya
+                    Using cmd As New MySqlCommand(
+                        "SELECT IFNULL(SUM(amount),0) " &
+                        "FROM payments " &
+                        "WHERE order_id = @id AND payment_id <> @payment",
+                        conn, tr)
 
-                    End Try
+                        cmd.Parameters.AddWithValue("@id", orderID)
+
+                        cmd.Parameters.AddWithValue(
+                            "@payment", currentPaymentID
+                        )
+
+                        otherPaid = CDec(cmd.ExecuteScalar())
+
+                    End Using
+
+                    If otherPaid + numAmount.Value > bill Then
+
+                        Throw New Exception(
+                            "Nominal melebihi sisa tagihan."
+                        )
+
+                    End If
+
+                    ' Update pembayaran
+                    Dim sql As String =
+                        "UPDATE payments SET " &
+                        "amount = @amount, " &
+                        "payment_method = @method, " &
+                        "payment_date = @date " &
+                        "WHERE payment_id = @id"
+
+                    Using cmd As New MySqlCommand(sql, conn, tr)
+
+                        cmd.Parameters.AddWithValue(
+                            "@amount", numAmount.Value
+                        )
+
+                        cmd.Parameters.AddWithValue(
+                            "@method", cboMethod.Text
+                        )
+
+                        cmd.Parameters.AddWithValue(
+                            "@date", dtPayment.Value
+                        )
+
+                        cmd.Parameters.AddWithValue(
+                            "@id", currentPaymentID
+                        )
+
+                        cmd.ExecuteNonQuery()
+
+                    End Using
+
+                    RefreshOrderPaymentStatus(conn, tr, orderID)
+
+                    tr.Commit()
 
                 End Using
 
             End Using
 
             MessageBox.Show(
-                "Data pembayaran berhasil diperbarui.",
-                "Berhasil")
+                "Pembayaran berhasil diperbarui.",
+                "Berhasil",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+            )
 
             LoadPayments()
             LoadOrders()
-            ResetPayment()
+            ResetForm()
 
         Catch ex As Exception
 
             MessageBox.Show(
-                "Gagal mengubah pembayaran: " & ex.Message,
-                "Kesalahan")
+                "Gagal mengedit pembayaran: " & ex.Message,
+                "Kesalahan",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error
+            )
 
         End Try
 
     End Sub
 
-
     ' ==========================================
-    ' 16. TOMBOL HAPUS
+    ' 14. HAPUS PEMBAYARAN
     ' ==========================================
 
-    Private Sub btnDeleteCustomer_Click(
+    Private Sub DeletePayment(
         sender As Object,
         e As EventArgs
-    ) Handles btnDeleteCustomer.Click
+    )
 
-        If selectedPaymentId = 0 Then
+        If currentPaymentID <= 0 Then
 
             MessageBox.Show(
-                "Pilih data pembayaran terlebih dahulu.",
-                "Peringatan")
+                "Pilih pembayaran yang ingin dihapus."
+            )
 
             Return
 
         End If
 
-        Dim konfirmasi As DialogResult =
-            MessageBox.Show(
-                "Apakah kamu yakin ingin menghapus pembayaran ini?",
-                "Konfirmasi",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question)
-
-        If konfirmasi <> DialogResult.Yes Then Return
+        If MessageBox.Show(
+            "Apakah kamu yakin ingin menghapus pembayaran ini?",
+            "Konfirmasi",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question
+        ) <> DialogResult.Yes Then Return
 
         Try
 
@@ -987,36 +993,53 @@ Public Class FrmPayment
 
                 conn.Open()
 
-                Using trans As MySqlTransaction =
+                Using tr As MySqlTransaction =
                     conn.BeginTransaction()
 
-                    Try
+                    Dim orderID As Long
 
-                        Dim sql As String =
-                            "DELETE FROM payments " &
-                            "WHERE payment_id=@id"
+                    ' Ambil pesanan terkait
+                    Using cmd As New MySqlCommand(
+                        "SELECT order_id FROM payments " &
+                        "WHERE payment_id = @id",
+                        conn, tr)
 
-                        Using cmd As New MySqlCommand(
-                            sql, conn, trans)
+                        cmd.Parameters.AddWithValue(
+                            "@id", currentPaymentID
+                        )
 
-                            cmd.Parameters.AddWithValue(
-                                "@id", selectedPaymentId)
+                        Dim result = cmd.ExecuteScalar()
 
-                            cmd.ExecuteNonQuery()
+                        If result Is Nothing OrElse
+                           result Is DBNull.Value Then
 
-                        End Using
+                            Throw New Exception(
+                                "Data pembayaran tidak ditemukan."
+                            )
 
-                        UpdateOrderPaymentStatus(
-                            conn, trans, selectedOrderId)
+                        End If
 
-                        trans.Commit()
+                        orderID = CLng(result)
 
-                    Catch
+                    End Using
 
-                        trans.Rollback()
-                        Throw
+                    ' Hapus pembayaran
+                    Using cmd As New MySqlCommand(
+                        "DELETE FROM payments WHERE payment_id = @id",
+                        conn, tr)
 
-                    End Try
+                        cmd.Parameters.AddWithValue(
+                            "@id", currentPaymentID
+                        )
+
+                        cmd.ExecuteNonQuery()
+
+                    End Using
+
+                    ' Perbarui status pesanan
+                    RefreshOrderPaymentStatus(conn, tr, orderID)
+
+                    tr.Commit()
 
                 End Using
 
@@ -1024,169 +1047,60 @@ Public Class FrmPayment
 
             MessageBox.Show(
                 "Data pembayaran berhasil dihapus.",
-                "Berhasil")
+                "Berhasil",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+            )
+
+            currentPaymentID = 0
 
             LoadPayments()
             LoadOrders()
-            ResetPayment()
+            ResetForm()
 
         Catch ex As Exception
 
             MessageBox.Show(
                 "Gagal menghapus pembayaran: " & ex.Message,
-                "Kesalahan")
+                "Kesalahan",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error
+            )
 
         End Try
 
     End Sub
 
-
     ' ==========================================
-    ' 17. TOMBOL RESET
-    ' ==========================================
-
-    Private Sub btnResetCustomer_Click(
-        sender As Object,
-        e As EventArgs
-    ) Handles btnResetCustomer.Click
-
-        ResetPayment()
-
-    End Sub
-
-
-    Private Sub ResetPayment()
-
-        isLoading = True
-
-        selectedPaymentId = 0
-        selectedOrderId = 0
-
-        selectedPaymentAmount = 0D
-        currentOrderTotal = 0D
-        currentOrderPaid = 0D
-
-        txtPaymentID.Clear()
-        txtCustomerName.Clear()
-        txtGrandTotal.Clear()
-        txtTotalPaid.Clear()
-
-        cmbOrderNo.SelectedIndex = -1
-        cmbOrderNo.Enabled = True
-
-        cmbPaymentMethod.SelectedIndex = -1
-
-        dtpPaymentDate.Value = DateTime.Today
-
-        numPaymentAmount.Value = 0D
-
-        lblPaymentStatusValue.Text = "Belum Dibayar"
-
-        txtSearchPayment.Clear()
-
-        btnSaveCustomer.Enabled = True
-        btnUpdateCustomer.Enabled = False
-        btnDeleteCustomer.Enabled = False
-
-        dgvPayment.ClearSelection()
-
-        isLoading = False
-
-        GeneratePaymentID()
-
-        LoadPayments()
-
-    End Sub
-
-    Private Sub AturHakAksesPayment()
-
-        If Sesi.UserRole = "Customer" Then
-
-            ' Customer hanya melihat data
-            btnSaveCustomer.Visible = False
-            btnUpdateCustomer.Visible = False
-            btnDeleteCustomer.Visible = False
-
-            ' Input tidak bisa diubah
-            cmbOrderNo.Enabled = False
-            cmbPaymentMethod.Enabled = False
-            numPaymentAmount.Enabled = False
-
-            ' Data hanya bisa dibaca
-            dgvPayment.ReadOnly = True
-            dgvPayment.AllowUserToAddRows = False
-            dgvPayment.AllowUserToDeleteRows = False
-            dgvPayment.SelectionMode =
-            DataGridViewSelectionMode.FullRowSelect
-
-        End If
-
-    End Sub
-
-
-    ' ==========================================
-    ' 18. TOMBOL CARI
+    ' 15. RESET FORM
     ' ==========================================
 
-    Private Sub btnSearchPayment_Click(
-        sender As Object,
-        e As EventArgs
-    ) Handles btnSearchPayment.Click
+    Private Sub ResetForm()
 
-        LoadPayments(txtSearchPayment.Text)
+        currentPaymentID = 0
+        currentOrderID = 0
 
-    End Sub
+        txtPaymentID.Text = "Otomatis"
 
+        txtCustomer.Clear()
+        txtBill.Clear()
+        txtPaid.Clear()
 
-    ' ==========================================
-    ' 19. PENCARIAN OTOMATIS
-    ' ==========================================
+        dtPayment.Value = DateTime.Now
 
-    Private Sub txtSearchPayment_TextChanged(
-        sender As Object,
-        e As EventArgs
-    ) Handles txtSearchPayment.TextChanged
+        numAmount.Value = 0D
 
-        If isLoading Then Return
+        cboMethod.SelectedIndex = -1
 
-        LoadPayments(txtSearchPayment.Text)
+        cboOrder.SelectedIndex = -1
 
-    End Sub
+        txtSearch.Clear()
 
+        lblStatus.Text = "Belum Dibayar"
+        lblStatus.BackColor = Color.LightSalmon
 
-    ' Navigasi Master Customer
-    Private Sub btnMasterCustomer_Click(sender As Object, e As EventArgs) Handles btnMasterCustomer.Click
-        If Sesi.UserRole <> "Owner" AndAlso
-       Sesi.UserRole <> "Staff Laundry" AndAlso
-       Sesi.UserRole <> "Staff Antar-Jemput" Then Return
-        FrmCustomer.Show()
-        Me.Hide()
-    End Sub
+        dgvPayments.ClearSelection()
 
-    ' Navigasi Master Service
-    Private Sub btnMasterService_Click(sender As Object, e As EventArgs) Handles btnMasterService.Click
-        If Sesi.UserRole <> "Owner" AndAlso
-       Sesi.UserRole <> "Staff Laundry" AndAlso
-       Sesi.UserRole <> "Staff Antar-Jemput" Then Return
-        FrmServices.Show()
-        Me.Hide()
-    End Sub
-
-    ' Navigasi Master User
-    Private Sub btnMasterUser_Click(sender As Object, e As EventArgs) Handles btnMasterUser.Click
-        If Sesi.UserRole <> "Owner" Then Return
-        FrmUser.Show()
-        Me.Hide()
-    End Sub
-
-    ' Navigasi Transaksi Order
-    Private Sub Guna2Button5_Click(sender As Object, e As EventArgs) Handles Guna2Button5.Click
-        FrmOrder.Show()
-        Me.Hide()
-    End Sub
-
-    ' Navigasi Pembayaran
-    Private Sub Guna2Button6_Click(sender As Object, e As EventArgs) Handles Guna2Button6.Click
     End Sub
 
 End Class

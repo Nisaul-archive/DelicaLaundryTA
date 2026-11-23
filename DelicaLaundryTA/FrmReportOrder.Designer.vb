@@ -41,11 +41,13 @@ Partial Class FrmReportOrder
         Me.lblTotalPendapatan = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.lblTotalPendapatanText = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2HtmlLabel14 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.btnCetakLaporan = New Guna.UI2.WinForms.Guna2GradientButton()
         Me.dgvLaporanPesanan = New System.Windows.Forms.DataGridView()
         Me.Guna2Panel2 = New Guna.UI2.WinForms.Guna2Panel()
         Me.cboStatusPesanan = New System.Windows.Forms.ComboBox()
         Me.Guna2HtmlLabel5 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.dtpTanggalAkhir = New System.Windows.Forms.DateTimePicker()
+        Me.btnResetFilter = New Guna.UI2.WinForms.Guna2GradientButton()
         Me.cboPeriode = New System.Windows.Forms.ComboBox()
         Me.dtpTanggalMulai = New System.Windows.Forms.DateTimePicker()
         Me.Guna2HtmlLabel4 = New Guna.UI2.WinForms.Guna2HtmlLabel()
@@ -53,14 +55,63 @@ Partial Class FrmReportOrder
         Me.Guna2HtmlLabel10 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.btnTampilkanLaporan = New Guna.UI2.WinForms.Guna2GradientButton()
         Me.tabPembayaran = New System.Windows.Forms.TabPage()
+        Me.Guna2Panel7 = New Guna.UI2.WinForms.Guna2Panel()
+        Me.lblLaporanPembayaran = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2HtmlLabel22 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2HtmlLabel23 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2GradientButton5 = New Guna.UI2.WinForms.Guna2GradientButton()
+        Me.dgvLaporanPembayaran = New System.Windows.Forms.DataGridView()
+        Me.Guna2Panel6 = New Guna.UI2.WinForms.Guna2Panel()
+        Me.ComboBox3 = New System.Windows.Forms.ComboBox()
+        Me.Guna2HtmlLabel17 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.DateTimePicker3 = New System.Windows.Forms.DateTimePicker()
+        Me.Guna2GradientButton3 = New Guna.UI2.WinForms.Guna2GradientButton()
+        Me.ComboBox4 = New System.Windows.Forms.ComboBox()
+        Me.DateTimePicker4 = New System.Windows.Forms.DateTimePicker()
+        Me.Guna2HtmlLabel18 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2HtmlLabel19 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2HtmlLabel20 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2GradientButton4 = New Guna.UI2.WinForms.Guna2GradientButton()
         Me.tabAntarJemput = New System.Windows.Forms.TabPage()
+        Me.Guna2Panel9 = New Guna.UI2.WinForms.Guna2Panel()
+        Me.lblTotalAntarJemput = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2HtmlLabel28 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2HtmlLabel29 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2GradientButton8 = New Guna.UI2.WinForms.Guna2GradientButton()
+        Me.dgvLaporanAntarJemput = New System.Windows.Forms.DataGridView()
+        Me.Guna2Panel8 = New Guna.UI2.WinForms.Guna2Panel()
+        Me.ComboBox5 = New System.Windows.Forms.ComboBox()
+        Me.Guna2HtmlLabel21 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.DateTimePicker5 = New System.Windows.Forms.DateTimePicker()
+        Me.Guna2GradientButton6 = New Guna.UI2.WinForms.Guna2GradientButton()
+        Me.ComboBox6 = New System.Windows.Forms.ComboBox()
+        Me.DateTimePicker6 = New System.Windows.Forms.DateTimePicker()
+        Me.Guna2HtmlLabel24 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2HtmlLabel25 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2HtmlLabel26 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2GradientButton7 = New Guna.UI2.WinForms.Guna2GradientButton()
         Me.tabLayanan = New System.Windows.Forms.TabPage()
+        Me.lblTotalLayanan = New Guna.UI2.WinForms.Guna2Panel()
+        Me.Guna2HtmlLabel33 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2HtmlLabel34 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2HtmlLabel35 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2GradientButton11 = New Guna.UI2.WinForms.Guna2GradientButton()
+        Me.dgvLaporanLayanan = New System.Windows.Forms.DataGridView()
+        Me.Guna2Panel10 = New Guna.UI2.WinForms.Guna2Panel()
+        Me.ComboBox7 = New System.Windows.Forms.ComboBox()
+        Me.Guna2HtmlLabel27 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.DateTimePicker7 = New System.Windows.Forms.DateTimePicker()
+        Me.Guna2GradientButton9 = New Guna.UI2.WinForms.Guna2GradientButton()
+        Me.ComboBox8 = New System.Windows.Forms.ComboBox()
+        Me.DateTimePicker8 = New System.Windows.Forms.DateTimePicker()
+        Me.Guna2HtmlLabel30 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2HtmlLabel31 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2HtmlLabel32 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.Guna2GradientButton10 = New Guna.UI2.WinForms.Guna2GradientButton()
         Me.Guna2CustomGradientPanel1 = New Guna.UI2.WinForms.Guna2CustomGradientPanel()
         Me.Guna2HtmlLabel2 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2HtmlLabel3 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.lblTitleOrder = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.btnCetakLaporan = New Guna.UI2.WinForms.Guna2GradientButton()
-        Me.btnResetFilter = New Guna.UI2.WinForms.Guna2GradientButton()
         Me.Guna2Panel3 = New Guna.UI2.WinForms.Guna2Panel()
         Me.Guna2HtmlLabel6 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2HtmlLabel7 = New Guna.UI2.WinForms.Guna2HtmlLabel()
@@ -82,57 +133,6 @@ Partial Class FrmReportOrder
         Me.Guna2HtmlLabel15 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2HtmlLabel16 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.TabPage2 = New System.Windows.Forms.TabPage()
-        Me.Guna2Panel6 = New Guna.UI2.WinForms.Guna2Panel()
-        Me.ComboBox3 = New System.Windows.Forms.ComboBox()
-        Me.Guna2HtmlLabel17 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.DateTimePicker3 = New System.Windows.Forms.DateTimePicker()
-        Me.Guna2GradientButton3 = New Guna.UI2.WinForms.Guna2GradientButton()
-        Me.ComboBox4 = New System.Windows.Forms.ComboBox()
-        Me.DateTimePicker4 = New System.Windows.Forms.DateTimePicker()
-        Me.Guna2HtmlLabel18 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2HtmlLabel19 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2HtmlLabel20 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2GradientButton4 = New Guna.UI2.WinForms.Guna2GradientButton()
-        Me.dgvLaporanPembayaran = New System.Windows.Forms.DataGridView()
-        Me.Guna2Panel7 = New Guna.UI2.WinForms.Guna2Panel()
-        Me.lblLaporanPembayaran = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2HtmlLabel22 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2HtmlLabel23 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2GradientButton5 = New Guna.UI2.WinForms.Guna2GradientButton()
-        Me.Guna2Panel8 = New Guna.UI2.WinForms.Guna2Panel()
-        Me.ComboBox5 = New System.Windows.Forms.ComboBox()
-        Me.Guna2HtmlLabel21 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.DateTimePicker5 = New System.Windows.Forms.DateTimePicker()
-        Me.Guna2GradientButton6 = New Guna.UI2.WinForms.Guna2GradientButton()
-        Me.ComboBox6 = New System.Windows.Forms.ComboBox()
-        Me.DateTimePicker6 = New System.Windows.Forms.DateTimePicker()
-        Me.Guna2HtmlLabel24 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2HtmlLabel25 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2HtmlLabel26 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2GradientButton7 = New Guna.UI2.WinForms.Guna2GradientButton()
-        Me.dgvLaporanAntarJemput = New System.Windows.Forms.DataGridView()
-        Me.Guna2Panel9 = New Guna.UI2.WinForms.Guna2Panel()
-        Me.lblTotalAntarJemput = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2HtmlLabel28 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2HtmlLabel29 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2GradientButton8 = New Guna.UI2.WinForms.Guna2GradientButton()
-        Me.Guna2Panel10 = New Guna.UI2.WinForms.Guna2Panel()
-        Me.ComboBox7 = New System.Windows.Forms.ComboBox()
-        Me.Guna2HtmlLabel27 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.DateTimePicker7 = New System.Windows.Forms.DateTimePicker()
-        Me.Guna2GradientButton9 = New Guna.UI2.WinForms.Guna2GradientButton()
-        Me.ComboBox8 = New System.Windows.Forms.ComboBox()
-        Me.DateTimePicker8 = New System.Windows.Forms.DateTimePicker()
-        Me.Guna2HtmlLabel30 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2HtmlLabel31 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2HtmlLabel32 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2GradientButton10 = New Guna.UI2.WinForms.Guna2GradientButton()
-        Me.dgvLaporanLayanan = New System.Windows.Forms.DataGridView()
-        Me.lblTotalLayanan = New Guna.UI2.WinForms.Guna2Panel()
-        Me.Guna2HtmlLabel33 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2HtmlLabel34 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2HtmlLabel35 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2GradientButton11 = New Guna.UI2.WinForms.Guna2GradientButton()
         Me.pnlSidebar.SuspendLayout()
         Me.pnlContent.SuspendLayout()
         Me.TabLaporan.SuspendLayout()
@@ -141,23 +141,23 @@ Partial Class FrmReportOrder
         CType(Me.dgvLaporanPesanan, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Guna2Panel2.SuspendLayout()
         Me.tabPembayaran.SuspendLayout()
+        Me.Guna2Panel7.SuspendLayout()
+        CType(Me.dgvLaporanPembayaran, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Guna2Panel6.SuspendLayout()
         Me.tabAntarJemput.SuspendLayout()
+        Me.Guna2Panel9.SuspendLayout()
+        CType(Me.dgvLaporanAntarJemput, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Guna2Panel8.SuspendLayout()
         Me.tabLayanan.SuspendLayout()
+        Me.lblTotalLayanan.SuspendLayout()
+        CType(Me.dgvLaporanLayanan, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Guna2Panel10.SuspendLayout()
         Me.Guna2CustomGradientPanel1.SuspendLayout()
         Me.Guna2Panel3.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Guna2Panel4.SuspendLayout()
         Me.TabPage1.SuspendLayout()
         Me.Guna2Panel5.SuspendLayout()
-        Me.Guna2Panel6.SuspendLayout()
-        CType(Me.dgvLaporanPembayaran, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.Guna2Panel7.SuspendLayout()
-        Me.Guna2Panel8.SuspendLayout()
-        CType(Me.dgvLaporanAntarJemput, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.Guna2Panel9.SuspendLayout()
-        Me.Guna2Panel10.SuspendLayout()
-        CType(Me.dgvLaporanLayanan, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.lblTotalLayanan.SuspendLayout()
         Me.SuspendLayout()
         '
         'pnlSidebar
@@ -179,7 +179,7 @@ Partial Class FrmReportOrder
         Me.pnlSidebar.FillColor4 = System.Drawing.Color.FromArgb(CType(CType(99, Byte), Integer), CType(CType(179, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.pnlSidebar.Location = New System.Drawing.Point(0, 0)
         Me.pnlSidebar.Name = "pnlSidebar"
-        Me.pnlSidebar.Size = New System.Drawing.Size(200, 638)
+        Me.pnlSidebar.Size = New System.Drawing.Size(200, 694)
         Me.pnlSidebar.TabIndex = 1
         '
         'btnAntarJemput
@@ -227,10 +227,10 @@ Partial Class FrmReportOrder
         Me.Guna2ImageButton1.ImageOffset = New System.Drawing.Point(0, 0)
         Me.Guna2ImageButton1.ImageRotate = 0!
         Me.Guna2ImageButton1.ImageSize = New System.Drawing.Size(120, 120)
-        Me.Guna2ImageButton1.Location = New System.Drawing.Point(26, 8)
+        Me.Guna2ImageButton1.Location = New System.Drawing.Point(19, 0)
         Me.Guna2ImageButton1.Name = "Guna2ImageButton1"
         Me.Guna2ImageButton1.PressedState.ImageSize = New System.Drawing.Size(64, 64)
-        Me.Guna2ImageButton1.Size = New System.Drawing.Size(144, 111)
+        Me.Guna2ImageButton1.Size = New System.Drawing.Size(166, 122)
         Me.Guna2ImageButton1.TabIndex = 7
         '
         'Guna2TileButton1
@@ -371,19 +371,22 @@ Partial Class FrmReportOrder
         Me.pnlContent.FillColor4 = System.Drawing.Color.LightSkyBlue
         Me.pnlContent.Location = New System.Drawing.Point(200, 0)
         Me.pnlContent.Name = "pnlContent"
-        Me.pnlContent.Size = New System.Drawing.Size(912, 638)
+        Me.pnlContent.Size = New System.Drawing.Size(978, 694)
         Me.pnlContent.TabIndex = 16
         '
         'TabLaporan
         '
+        Me.TabLaporan.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.TabLaporan.Controls.Add(Me.tabPesanan)
         Me.TabLaporan.Controls.Add(Me.tabPembayaran)
         Me.TabLaporan.Controls.Add(Me.tabAntarJemput)
         Me.TabLaporan.Controls.Add(Me.tabLayanan)
-        Me.TabLaporan.Location = New System.Drawing.Point(15, 123)
+        Me.TabLaporan.Location = New System.Drawing.Point(7, 124)
         Me.TabLaporan.Name = "TabLaporan"
         Me.TabLaporan.SelectedIndex = 0
-        Me.TabLaporan.Size = New System.Drawing.Size(885, 512)
+        Me.TabLaporan.Size = New System.Drawing.Size(968, 567)
         Me.TabLaporan.TabIndex = 0
         '
         'tabPesanan
@@ -394,43 +397,51 @@ Partial Class FrmReportOrder
         Me.tabPesanan.Location = New System.Drawing.Point(4, 29)
         Me.tabPesanan.Name = "tabPesanan"
         Me.tabPesanan.Padding = New System.Windows.Forms.Padding(3)
-        Me.tabPesanan.Size = New System.Drawing.Size(877, 479)
+        Me.tabPesanan.Size = New System.Drawing.Size(960, 534)
         Me.tabPesanan.TabIndex = 0
         Me.tabPesanan.Text = "Laporan Pesanan"
         Me.tabPesanan.UseVisualStyleBackColor = True
         '
         'Guna2Panel1
         '
+        Me.Guna2Panel1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Guna2Panel1.Controls.Add(Me.lblTotalPendapatan)
         Me.Guna2Panel1.Controls.Add(Me.lblTotalPendapatanText)
         Me.Guna2Panel1.Controls.Add(Me.Guna2HtmlLabel14)
         Me.Guna2Panel1.Controls.Add(Me.btnCetakLaporan)
-        Me.Guna2Panel1.Location = New System.Drawing.Point(6, 417)
+        Me.Guna2Panel1.Location = New System.Drawing.Point(3, 464)
         Me.Guna2Panel1.Name = "Guna2Panel1"
-        Me.Guna2Panel1.Size = New System.Drawing.Size(865, 56)
+        Me.Guna2Panel1.Size = New System.Drawing.Size(954, 64)
         Me.Guna2Panel1.TabIndex = 31
         '
         'lblTotalPendapatan
         '
+        Me.lblTotalPendapatan.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblTotalPendapatan.AutoSize = False
         Me.lblTotalPendapatan.BackColor = System.Drawing.Color.Transparent
         Me.lblTotalPendapatan.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTotalPendapatan.ForeColor = System.Drawing.Color.Black
-        Me.lblTotalPendapatan.Location = New System.Drawing.Point(659, 3)
+        Me.lblTotalPendapatan.Location = New System.Drawing.Point(690, 8)
         Me.lblTotalPendapatan.Name = "lblTotalPendapatan"
-        Me.lblTotalPendapatan.Size = New System.Drawing.Size(97, 34)
+        Me.lblTotalPendapatan.Size = New System.Drawing.Size(160, 40)
         Me.lblTotalPendapatan.TabIndex = 34
         Me.lblTotalPendapatan.Text = "Rp. 0,00"
+        Me.lblTotalPendapatan.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft
         '
         'lblTotalPendapatanText
         '
+        Me.lblTotalPendapatanText.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblTotalPendapatanText.AutoSize = False
         Me.lblTotalPendapatanText.BackColor = System.Drawing.Color.Transparent
         Me.lblTotalPendapatanText.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTotalPendapatanText.ForeColor = System.Drawing.Color.Black
-        Me.lblTotalPendapatanText.Location = New System.Drawing.Point(447, 3)
+        Me.lblTotalPendapatanText.Location = New System.Drawing.Point(440, 8)
         Me.lblTotalPendapatanText.Name = "lblTotalPendapatanText"
-        Me.lblTotalPendapatanText.Size = New System.Drawing.Size(196, 34)
+        Me.lblTotalPendapatanText.Size = New System.Drawing.Size(240, 40)
         Me.lblTotalPendapatanText.TabIndex = 33
         Me.lblTotalPendapatanText.Text = "Total Pendapatan"
+        Me.lblTotalPendapatanText.TextAlignment = System.Drawing.ContentAlignment.MiddleRight
         '
         'Guna2HtmlLabel14
         '
@@ -443,8 +454,32 @@ Partial Class FrmReportOrder
         Me.Guna2HtmlLabel14.TabIndex = 32
         Me.Guna2HtmlLabel14.Text = Nothing
         '
+        'btnCetakLaporan
+        '
+        Me.btnCetakLaporan.BorderRadius = 8
+        Me.btnCetakLaporan.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnCetakLaporan.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnCetakLaporan.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnCetakLaporan.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnCetakLaporan.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnCetakLaporan.FillColor = System.Drawing.Color.Chartreuse
+        Me.btnCetakLaporan.FillColor2 = System.Drawing.Color.Chartreuse
+        Me.btnCetakLaporan.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnCetakLaporan.ForeColor = System.Drawing.Color.Black
+        Me.btnCetakLaporan.Image = CType(resources.GetObject("btnCetakLaporan.Image"), System.Drawing.Image)
+        Me.btnCetakLaporan.Location = New System.Drawing.Point(10, 5)
+        Me.btnCetakLaporan.Name = "btnCetakLaporan"
+        Me.btnCetakLaporan.Size = New System.Drawing.Size(272, 47)
+        Me.btnCetakLaporan.TabIndex = 17
+        Me.btnCetakLaporan.Text = "Cetak Laporan"
+        Me.btnCetakLaporan.TextOffset = New System.Drawing.Point(2, -2)
+        '
         'dgvLaporanPesanan
         '
+        Me.dgvLaporanPesanan.AllowUserToAddRows = False
+        Me.dgvLaporanPesanan.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.dgvLaporanPesanan.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
         Me.dgvLaporanPesanan.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.dgvLaporanPesanan.Location = New System.Drawing.Point(3, 121)
@@ -454,11 +489,14 @@ Partial Class FrmReportOrder
         Me.dgvLaporanPesanan.RowHeadersWidth = 62
         Me.dgvLaporanPesanan.RowTemplate.Height = 28
         Me.dgvLaporanPesanan.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.dgvLaporanPesanan.Size = New System.Drawing.Size(868, 290)
+        Me.dgvLaporanPesanan.Size = New System.Drawing.Size(954, 340)
         Me.dgvLaporanPesanan.TabIndex = 13
         '
         'Guna2Panel2
         '
+        Me.Guna2Panel2.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Guna2Panel2.AutoSize = True
         Me.Guna2Panel2.BackColor = System.Drawing.Color.CornflowerBlue
         Me.Guna2Panel2.Controls.Add(Me.cboStatusPesanan)
         Me.Guna2Panel2.Controls.Add(Me.Guna2HtmlLabel5)
@@ -472,7 +510,7 @@ Partial Class FrmReportOrder
         Me.Guna2Panel2.Controls.Add(Me.btnTampilkanLaporan)
         Me.Guna2Panel2.Location = New System.Drawing.Point(5, 6)
         Me.Guna2Panel2.Name = "Guna2Panel2"
-        Me.Guna2Panel2.Size = New System.Drawing.Size(866, 109)
+        Me.Guna2Panel2.Size = New System.Drawing.Size(955, 109)
         Me.Guna2Panel2.TabIndex = 12
         '
         'cboStatusPesanan
@@ -503,6 +541,26 @@ Partial Class FrmReportOrder
         Me.dtpTanggalAkhir.Size = New System.Drawing.Size(138, 26)
         Me.dtpTanggalAkhir.TabIndex = 27
         Me.dtpTanggalAkhir.Value = New Date(2026, 11, 1, 0, 0, 0, 0)
+        '
+        'btnResetFilter
+        '
+        Me.btnResetFilter.BorderRadius = 8
+        Me.btnResetFilter.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnResetFilter.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnResetFilter.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnResetFilter.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnResetFilter.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnResetFilter.FillColor = System.Drawing.Color.LightGray
+        Me.btnResetFilter.FillColor2 = System.Drawing.Color.LightGray
+        Me.btnResetFilter.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnResetFilter.ForeColor = System.Drawing.Color.Black
+        Me.btnResetFilter.Image = CType(resources.GetObject("btnResetFilter.Image"), System.Drawing.Image)
+        Me.btnResetFilter.Location = New System.Drawing.Point(281, 60)
+        Me.btnResetFilter.Name = "btnResetFilter"
+        Me.btnResetFilter.Size = New System.Drawing.Size(135, 37)
+        Me.btnResetFilter.TabIndex = 20
+        Me.btnResetFilter.Text = "Reset"
+        Me.btnResetFilter.TextOffset = New System.Drawing.Point(2, -2)
         '
         'cboPeriode
         '
@@ -582,10 +640,225 @@ Partial Class FrmReportOrder
         Me.tabPembayaran.Location = New System.Drawing.Point(4, 29)
         Me.tabPembayaran.Name = "tabPembayaran"
         Me.tabPembayaran.Padding = New System.Windows.Forms.Padding(3)
-        Me.tabPembayaran.Size = New System.Drawing.Size(877, 479)
+        Me.tabPembayaran.Size = New System.Drawing.Size(960, 534)
         Me.tabPembayaran.TabIndex = 1
         Me.tabPembayaran.Text = "Laporan Pembayaran"
         Me.tabPembayaran.UseVisualStyleBackColor = True
+        '
+        'Guna2Panel7
+        '
+        Me.Guna2Panel7.Controls.Add(Me.lblLaporanPembayaran)
+        Me.Guna2Panel7.Controls.Add(Me.Guna2HtmlLabel22)
+        Me.Guna2Panel7.Controls.Add(Me.Guna2HtmlLabel23)
+        Me.Guna2Panel7.Controls.Add(Me.Guna2GradientButton5)
+        Me.Guna2Panel7.Location = New System.Drawing.Point(6, 416)
+        Me.Guna2Panel7.Name = "Guna2Panel7"
+        Me.Guna2Panel7.Size = New System.Drawing.Size(865, 56)
+        Me.Guna2Panel7.TabIndex = 32
+        '
+        'lblLaporanPembayaran
+        '
+        Me.lblLaporanPembayaran.BackColor = System.Drawing.Color.Transparent
+        Me.lblLaporanPembayaran.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblLaporanPembayaran.ForeColor = System.Drawing.Color.Black
+        Me.lblLaporanPembayaran.Location = New System.Drawing.Point(659, 3)
+        Me.lblLaporanPembayaran.Name = "lblLaporanPembayaran"
+        Me.lblLaporanPembayaran.Size = New System.Drawing.Size(97, 34)
+        Me.lblLaporanPembayaran.TabIndex = 34
+        Me.lblLaporanPembayaran.Text = "Rp. 0,00"
+        '
+        'Guna2HtmlLabel22
+        '
+        Me.Guna2HtmlLabel22.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel22.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel22.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel22.Location = New System.Drawing.Point(447, 3)
+        Me.Guna2HtmlLabel22.Name = "Guna2HtmlLabel22"
+        Me.Guna2HtmlLabel22.Size = New System.Drawing.Size(196, 34)
+        Me.Guna2HtmlLabel22.TabIndex = 33
+        Me.Guna2HtmlLabel22.Text = "Total Pendapatan"
+        '
+        'Guna2HtmlLabel23
+        '
+        Me.Guna2HtmlLabel23.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel23.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel23.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel23.Location = New System.Drawing.Point(133, 24)
+        Me.Guna2HtmlLabel23.Name = "Guna2HtmlLabel23"
+        Me.Guna2HtmlLabel23.Size = New System.Drawing.Size(3, 2)
+        Me.Guna2HtmlLabel23.TabIndex = 32
+        Me.Guna2HtmlLabel23.Text = Nothing
+        '
+        'Guna2GradientButton5
+        '
+        Me.Guna2GradientButton5.BorderRadius = 8
+        Me.Guna2GradientButton5.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton5.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton5.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton5.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton5.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.Guna2GradientButton5.FillColor = System.Drawing.Color.Chartreuse
+        Me.Guna2GradientButton5.FillColor2 = System.Drawing.Color.Chartreuse
+        Me.Guna2GradientButton5.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2GradientButton5.ForeColor = System.Drawing.Color.Black
+        Me.Guna2GradientButton5.Image = CType(resources.GetObject("Guna2GradientButton5.Image"), System.Drawing.Image)
+        Me.Guna2GradientButton5.Location = New System.Drawing.Point(10, 5)
+        Me.Guna2GradientButton5.Name = "Guna2GradientButton5"
+        Me.Guna2GradientButton5.Size = New System.Drawing.Size(272, 47)
+        Me.Guna2GradientButton5.TabIndex = 17
+        Me.Guna2GradientButton5.Text = "Cetak Laporan"
+        Me.Guna2GradientButton5.TextOffset = New System.Drawing.Point(2, -2)
+        '
+        'dgvLaporanPembayaran
+        '
+        Me.dgvLaporanPembayaran.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
+        Me.dgvLaporanPembayaran.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        Me.dgvLaporanPembayaran.Location = New System.Drawing.Point(3, 121)
+        Me.dgvLaporanPembayaran.MultiSelect = False
+        Me.dgvLaporanPembayaran.Name = "dgvLaporanPembayaran"
+        Me.dgvLaporanPembayaran.ReadOnly = True
+        Me.dgvLaporanPembayaran.RowHeadersWidth = 62
+        Me.dgvLaporanPembayaran.RowTemplate.Height = 28
+        Me.dgvLaporanPembayaran.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
+        Me.dgvLaporanPembayaran.Size = New System.Drawing.Size(868, 290)
+        Me.dgvLaporanPembayaran.TabIndex = 14
+        '
+        'Guna2Panel6
+        '
+        Me.Guna2Panel6.BackColor = System.Drawing.Color.CornflowerBlue
+        Me.Guna2Panel6.Controls.Add(Me.ComboBox3)
+        Me.Guna2Panel6.Controls.Add(Me.Guna2HtmlLabel17)
+        Me.Guna2Panel6.Controls.Add(Me.DateTimePicker3)
+        Me.Guna2Panel6.Controls.Add(Me.Guna2GradientButton3)
+        Me.Guna2Panel6.Controls.Add(Me.ComboBox4)
+        Me.Guna2Panel6.Controls.Add(Me.DateTimePicker4)
+        Me.Guna2Panel6.Controls.Add(Me.Guna2HtmlLabel18)
+        Me.Guna2Panel6.Controls.Add(Me.Guna2HtmlLabel19)
+        Me.Guna2Panel6.Controls.Add(Me.Guna2HtmlLabel20)
+        Me.Guna2Panel6.Controls.Add(Me.Guna2GradientButton4)
+        Me.Guna2Panel6.Location = New System.Drawing.Point(5, 6)
+        Me.Guna2Panel6.Name = "Guna2Panel6"
+        Me.Guna2Panel6.Size = New System.Drawing.Size(866, 109)
+        Me.Guna2Panel6.TabIndex = 13
+        '
+        'ComboBox3
+        '
+        Me.ComboBox3.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.ComboBox3.FormattingEnabled = True
+        Me.ComboBox3.Location = New System.Drawing.Point(724, 19)
+        Me.ComboBox3.Name = "ComboBox3"
+        Me.ComboBox3.Size = New System.Drawing.Size(121, 28)
+        Me.ComboBox3.TabIndex = 29
+        '
+        'Guna2HtmlLabel17
+        '
+        Me.Guna2HtmlLabel17.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel17.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel17.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel17.Location = New System.Drawing.Point(656, 22)
+        Me.Guna2HtmlLabel17.Name = "Guna2HtmlLabel17"
+        Me.Guna2HtmlLabel17.Size = New System.Drawing.Size(62, 23)
+        Me.Guna2HtmlLabel17.TabIndex = 28
+        Me.Guna2HtmlLabel17.Text = "Metode"
+        '
+        'DateTimePicker3
+        '
+        Me.DateTimePicker3.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
+        Me.DateTimePicker3.Location = New System.Drawing.Point(459, 19)
+        Me.DateTimePicker3.Name = "DateTimePicker3"
+        Me.DateTimePicker3.Size = New System.Drawing.Size(138, 26)
+        Me.DateTimePicker3.TabIndex = 27
+        Me.DateTimePicker3.Value = New Date(2026, 11, 1, 0, 0, 0, 0)
+        '
+        'Guna2GradientButton3
+        '
+        Me.Guna2GradientButton3.BorderRadius = 8
+        Me.Guna2GradientButton3.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton3.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton3.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton3.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton3.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.Guna2GradientButton3.FillColor = System.Drawing.Color.LightGray
+        Me.Guna2GradientButton3.FillColor2 = System.Drawing.Color.LightGray
+        Me.Guna2GradientButton3.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2GradientButton3.ForeColor = System.Drawing.Color.Black
+        Me.Guna2GradientButton3.Image = CType(resources.GetObject("Guna2GradientButton3.Image"), System.Drawing.Image)
+        Me.Guna2GradientButton3.Location = New System.Drawing.Point(281, 60)
+        Me.Guna2GradientButton3.Name = "Guna2GradientButton3"
+        Me.Guna2GradientButton3.Size = New System.Drawing.Size(135, 37)
+        Me.Guna2GradientButton3.TabIndex = 20
+        Me.Guna2GradientButton3.Text = "Reset"
+        Me.Guna2GradientButton3.TextOffset = New System.Drawing.Point(2, -2)
+        '
+        'ComboBox4
+        '
+        Me.ComboBox4.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.ComboBox4.FormattingEnabled = True
+        Me.ComboBox4.Location = New System.Drawing.Point(80, 18)
+        Me.ComboBox4.Name = "ComboBox4"
+        Me.ComboBox4.Size = New System.Drawing.Size(121, 28)
+        Me.ComboBox4.TabIndex = 26
+        '
+        'DateTimePicker4
+        '
+        Me.DateTimePicker4.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
+        Me.DateTimePicker4.Location = New System.Drawing.Point(251, 19)
+        Me.DateTimePicker4.Name = "DateTimePicker4"
+        Me.DateTimePicker4.Size = New System.Drawing.Size(138, 26)
+        Me.DateTimePicker4.TabIndex = 25
+        Me.DateTimePicker4.Value = New Date(2026, 11, 1, 0, 0, 0, 0)
+        '
+        'Guna2HtmlLabel18
+        '
+        Me.Guna2HtmlLabel18.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel18.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel18.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel18.Location = New System.Drawing.Point(397, 20)
+        Me.Guna2HtmlLabel18.Name = "Guna2HtmlLabel18"
+        Me.Guna2HtmlLabel18.Size = New System.Drawing.Size(56, 23)
+        Me.Guna2HtmlLabel18.TabIndex = 24
+        Me.Guna2HtmlLabel18.Text = "Sampai"
+        '
+        'Guna2HtmlLabel19
+        '
+        Me.Guna2HtmlLabel19.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel19.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel19.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel19.Location = New System.Drawing.Point(213, 19)
+        Me.Guna2HtmlLabel19.Name = "Guna2HtmlLabel19"
+        Me.Guna2HtmlLabel19.Size = New System.Drawing.Size(32, 23)
+        Me.Guna2HtmlLabel19.TabIndex = 23
+        Me.Guna2HtmlLabel19.Text = "Dari"
+        '
+        'Guna2HtmlLabel20
+        '
+        Me.Guna2HtmlLabel20.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel20.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel20.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel20.Location = New System.Drawing.Point(14, 19)
+        Me.Guna2HtmlLabel20.Name = "Guna2HtmlLabel20"
+        Me.Guna2HtmlLabel20.Size = New System.Drawing.Size(60, 23)
+        Me.Guna2HtmlLabel20.TabIndex = 21
+        Me.Guna2HtmlLabel20.Text = "Periode"
+        '
+        'Guna2GradientButton4
+        '
+        Me.Guna2GradientButton4.BorderRadius = 10
+        Me.Guna2GradientButton4.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton4.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton4.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton4.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton4.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.Guna2GradientButton4.FillColor = System.Drawing.Color.Chartreuse
+        Me.Guna2GradientButton4.FillColor2 = System.Drawing.Color.Chartreuse
+        Me.Guna2GradientButton4.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2GradientButton4.ForeColor = System.Drawing.Color.Black
+        Me.Guna2GradientButton4.Location = New System.Drawing.Point(80, 60)
+        Me.Guna2GradientButton4.Name = "Guna2GradientButton4"
+        Me.Guna2GradientButton4.Size = New System.Drawing.Size(188, 37)
+        Me.Guna2GradientButton4.TabIndex = 21
+        Me.Guna2GradientButton4.Text = "Tampilkan laporan"
+        Me.Guna2GradientButton4.TextOffset = New System.Drawing.Point(0, -2)
         '
         'tabAntarJemput
         '
@@ -594,10 +867,225 @@ Partial Class FrmReportOrder
         Me.tabAntarJemput.Controls.Add(Me.Guna2Panel8)
         Me.tabAntarJemput.Location = New System.Drawing.Point(4, 29)
         Me.tabAntarJemput.Name = "tabAntarJemput"
-        Me.tabAntarJemput.Size = New System.Drawing.Size(877, 479)
+        Me.tabAntarJemput.Size = New System.Drawing.Size(960, 534)
         Me.tabAntarJemput.TabIndex = 2
         Me.tabAntarJemput.Text = "Laporan Delivery"
         Me.tabAntarJemput.UseVisualStyleBackColor = True
+        '
+        'Guna2Panel9
+        '
+        Me.Guna2Panel9.Controls.Add(Me.lblTotalAntarJemput)
+        Me.Guna2Panel9.Controls.Add(Me.Guna2HtmlLabel28)
+        Me.Guna2Panel9.Controls.Add(Me.Guna2HtmlLabel29)
+        Me.Guna2Panel9.Controls.Add(Me.Guna2GradientButton8)
+        Me.Guna2Panel9.Location = New System.Drawing.Point(5, 420)
+        Me.Guna2Panel9.Name = "Guna2Panel9"
+        Me.Guna2Panel9.Size = New System.Drawing.Size(865, 56)
+        Me.Guna2Panel9.TabIndex = 33
+        '
+        'lblTotalAntarJemput
+        '
+        Me.lblTotalAntarJemput.BackColor = System.Drawing.Color.Transparent
+        Me.lblTotalAntarJemput.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTotalAntarJemput.ForeColor = System.Drawing.Color.Black
+        Me.lblTotalAntarJemput.Location = New System.Drawing.Point(659, 3)
+        Me.lblTotalAntarJemput.Name = "lblTotalAntarJemput"
+        Me.lblTotalAntarJemput.Size = New System.Drawing.Size(97, 34)
+        Me.lblTotalAntarJemput.TabIndex = 34
+        Me.lblTotalAntarJemput.Text = "Rp. 0,00"
+        '
+        'Guna2HtmlLabel28
+        '
+        Me.Guna2HtmlLabel28.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel28.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel28.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel28.Location = New System.Drawing.Point(447, 3)
+        Me.Guna2HtmlLabel28.Name = "Guna2HtmlLabel28"
+        Me.Guna2HtmlLabel28.Size = New System.Drawing.Size(196, 34)
+        Me.Guna2HtmlLabel28.TabIndex = 33
+        Me.Guna2HtmlLabel28.Text = "Total Pendapatan"
+        '
+        'Guna2HtmlLabel29
+        '
+        Me.Guna2HtmlLabel29.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel29.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel29.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel29.Location = New System.Drawing.Point(133, 24)
+        Me.Guna2HtmlLabel29.Name = "Guna2HtmlLabel29"
+        Me.Guna2HtmlLabel29.Size = New System.Drawing.Size(3, 2)
+        Me.Guna2HtmlLabel29.TabIndex = 32
+        Me.Guna2HtmlLabel29.Text = Nothing
+        '
+        'Guna2GradientButton8
+        '
+        Me.Guna2GradientButton8.BorderRadius = 8
+        Me.Guna2GradientButton8.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton8.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton8.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton8.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton8.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.Guna2GradientButton8.FillColor = System.Drawing.Color.Chartreuse
+        Me.Guna2GradientButton8.FillColor2 = System.Drawing.Color.Chartreuse
+        Me.Guna2GradientButton8.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2GradientButton8.ForeColor = System.Drawing.Color.Black
+        Me.Guna2GradientButton8.Image = CType(resources.GetObject("Guna2GradientButton8.Image"), System.Drawing.Image)
+        Me.Guna2GradientButton8.Location = New System.Drawing.Point(10, 5)
+        Me.Guna2GradientButton8.Name = "Guna2GradientButton8"
+        Me.Guna2GradientButton8.Size = New System.Drawing.Size(272, 47)
+        Me.Guna2GradientButton8.TabIndex = 17
+        Me.Guna2GradientButton8.Text = "Cetak Laporan"
+        Me.Guna2GradientButton8.TextOffset = New System.Drawing.Point(2, -2)
+        '
+        'dgvLaporanAntarJemput
+        '
+        Me.dgvLaporanAntarJemput.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
+        Me.dgvLaporanAntarJemput.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        Me.dgvLaporanAntarJemput.Location = New System.Drawing.Point(4, 123)
+        Me.dgvLaporanAntarJemput.MultiSelect = False
+        Me.dgvLaporanAntarJemput.Name = "dgvLaporanAntarJemput"
+        Me.dgvLaporanAntarJemput.ReadOnly = True
+        Me.dgvLaporanAntarJemput.RowHeadersWidth = 62
+        Me.dgvLaporanAntarJemput.RowTemplate.Height = 28
+        Me.dgvLaporanAntarJemput.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
+        Me.dgvLaporanAntarJemput.Size = New System.Drawing.Size(868, 290)
+        Me.dgvLaporanAntarJemput.TabIndex = 15
+        '
+        'Guna2Panel8
+        '
+        Me.Guna2Panel8.BackColor = System.Drawing.Color.CornflowerBlue
+        Me.Guna2Panel8.Controls.Add(Me.ComboBox5)
+        Me.Guna2Panel8.Controls.Add(Me.Guna2HtmlLabel21)
+        Me.Guna2Panel8.Controls.Add(Me.DateTimePicker5)
+        Me.Guna2Panel8.Controls.Add(Me.Guna2GradientButton6)
+        Me.Guna2Panel8.Controls.Add(Me.ComboBox6)
+        Me.Guna2Panel8.Controls.Add(Me.DateTimePicker6)
+        Me.Guna2Panel8.Controls.Add(Me.Guna2HtmlLabel24)
+        Me.Guna2Panel8.Controls.Add(Me.Guna2HtmlLabel25)
+        Me.Guna2Panel8.Controls.Add(Me.Guna2HtmlLabel26)
+        Me.Guna2Panel8.Controls.Add(Me.Guna2GradientButton7)
+        Me.Guna2Panel8.Location = New System.Drawing.Point(5, 8)
+        Me.Guna2Panel8.Name = "Guna2Panel8"
+        Me.Guna2Panel8.Size = New System.Drawing.Size(866, 109)
+        Me.Guna2Panel8.TabIndex = 14
+        '
+        'ComboBox5
+        '
+        Me.ComboBox5.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.ComboBox5.FormattingEnabled = True
+        Me.ComboBox5.Location = New System.Drawing.Point(724, 19)
+        Me.ComboBox5.Name = "ComboBox5"
+        Me.ComboBox5.Size = New System.Drawing.Size(121, 28)
+        Me.ComboBox5.TabIndex = 29
+        '
+        'Guna2HtmlLabel21
+        '
+        Me.Guna2HtmlLabel21.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel21.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel21.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel21.Location = New System.Drawing.Point(680, 22)
+        Me.Guna2HtmlLabel21.Name = "Guna2HtmlLabel21"
+        Me.Guna2HtmlLabel21.Size = New System.Drawing.Size(38, 23)
+        Me.Guna2HtmlLabel21.TabIndex = 28
+        Me.Guna2HtmlLabel21.Text = "Jenis"
+        '
+        'DateTimePicker5
+        '
+        Me.DateTimePicker5.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
+        Me.DateTimePicker5.Location = New System.Drawing.Point(459, 19)
+        Me.DateTimePicker5.Name = "DateTimePicker5"
+        Me.DateTimePicker5.Size = New System.Drawing.Size(138, 26)
+        Me.DateTimePicker5.TabIndex = 27
+        Me.DateTimePicker5.Value = New Date(2026, 11, 1, 0, 0, 0, 0)
+        '
+        'Guna2GradientButton6
+        '
+        Me.Guna2GradientButton6.BorderRadius = 8
+        Me.Guna2GradientButton6.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton6.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton6.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton6.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton6.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.Guna2GradientButton6.FillColor = System.Drawing.Color.LightGray
+        Me.Guna2GradientButton6.FillColor2 = System.Drawing.Color.LightGray
+        Me.Guna2GradientButton6.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2GradientButton6.ForeColor = System.Drawing.Color.Black
+        Me.Guna2GradientButton6.Image = CType(resources.GetObject("Guna2GradientButton6.Image"), System.Drawing.Image)
+        Me.Guna2GradientButton6.Location = New System.Drawing.Point(281, 60)
+        Me.Guna2GradientButton6.Name = "Guna2GradientButton6"
+        Me.Guna2GradientButton6.Size = New System.Drawing.Size(135, 37)
+        Me.Guna2GradientButton6.TabIndex = 20
+        Me.Guna2GradientButton6.Text = "Reset"
+        Me.Guna2GradientButton6.TextOffset = New System.Drawing.Point(2, -2)
+        '
+        'ComboBox6
+        '
+        Me.ComboBox6.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.ComboBox6.FormattingEnabled = True
+        Me.ComboBox6.Location = New System.Drawing.Point(80, 18)
+        Me.ComboBox6.Name = "ComboBox6"
+        Me.ComboBox6.Size = New System.Drawing.Size(121, 28)
+        Me.ComboBox6.TabIndex = 26
+        '
+        'DateTimePicker6
+        '
+        Me.DateTimePicker6.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
+        Me.DateTimePicker6.Location = New System.Drawing.Point(251, 19)
+        Me.DateTimePicker6.Name = "DateTimePicker6"
+        Me.DateTimePicker6.Size = New System.Drawing.Size(138, 26)
+        Me.DateTimePicker6.TabIndex = 25
+        Me.DateTimePicker6.Value = New Date(2026, 11, 1, 0, 0, 0, 0)
+        '
+        'Guna2HtmlLabel24
+        '
+        Me.Guna2HtmlLabel24.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel24.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel24.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel24.Location = New System.Drawing.Point(397, 20)
+        Me.Guna2HtmlLabel24.Name = "Guna2HtmlLabel24"
+        Me.Guna2HtmlLabel24.Size = New System.Drawing.Size(56, 23)
+        Me.Guna2HtmlLabel24.TabIndex = 24
+        Me.Guna2HtmlLabel24.Text = "Sampai"
+        '
+        'Guna2HtmlLabel25
+        '
+        Me.Guna2HtmlLabel25.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel25.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel25.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel25.Location = New System.Drawing.Point(213, 19)
+        Me.Guna2HtmlLabel25.Name = "Guna2HtmlLabel25"
+        Me.Guna2HtmlLabel25.Size = New System.Drawing.Size(32, 23)
+        Me.Guna2HtmlLabel25.TabIndex = 23
+        Me.Guna2HtmlLabel25.Text = "Dari"
+        '
+        'Guna2HtmlLabel26
+        '
+        Me.Guna2HtmlLabel26.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel26.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel26.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel26.Location = New System.Drawing.Point(14, 19)
+        Me.Guna2HtmlLabel26.Name = "Guna2HtmlLabel26"
+        Me.Guna2HtmlLabel26.Size = New System.Drawing.Size(60, 23)
+        Me.Guna2HtmlLabel26.TabIndex = 21
+        Me.Guna2HtmlLabel26.Text = "Periode"
+        '
+        'Guna2GradientButton7
+        '
+        Me.Guna2GradientButton7.BorderRadius = 10
+        Me.Guna2GradientButton7.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton7.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton7.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton7.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton7.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.Guna2GradientButton7.FillColor = System.Drawing.Color.Chartreuse
+        Me.Guna2GradientButton7.FillColor2 = System.Drawing.Color.Chartreuse
+        Me.Guna2GradientButton7.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2GradientButton7.ForeColor = System.Drawing.Color.Black
+        Me.Guna2GradientButton7.Location = New System.Drawing.Point(80, 60)
+        Me.Guna2GradientButton7.Name = "Guna2GradientButton7"
+        Me.Guna2GradientButton7.Size = New System.Drawing.Size(188, 37)
+        Me.Guna2GradientButton7.TabIndex = 21
+        Me.Guna2GradientButton7.Text = "Tampilkan laporan"
+        Me.Guna2GradientButton7.TextOffset = New System.Drawing.Point(0, -2)
         '
         'tabLayanan
         '
@@ -606,10 +1094,225 @@ Partial Class FrmReportOrder
         Me.tabLayanan.Controls.Add(Me.Guna2Panel10)
         Me.tabLayanan.Location = New System.Drawing.Point(4, 29)
         Me.tabLayanan.Name = "tabLayanan"
-        Me.tabLayanan.Size = New System.Drawing.Size(877, 479)
+        Me.tabLayanan.Size = New System.Drawing.Size(960, 534)
         Me.tabLayanan.TabIndex = 3
         Me.tabLayanan.Text = "Laporan Layanan"
         Me.tabLayanan.UseVisualStyleBackColor = True
+        '
+        'lblTotalLayanan
+        '
+        Me.lblTotalLayanan.Controls.Add(Me.Guna2HtmlLabel33)
+        Me.lblTotalLayanan.Controls.Add(Me.Guna2HtmlLabel34)
+        Me.lblTotalLayanan.Controls.Add(Me.Guna2HtmlLabel35)
+        Me.lblTotalLayanan.Controls.Add(Me.Guna2GradientButton11)
+        Me.lblTotalLayanan.Location = New System.Drawing.Point(7, 413)
+        Me.lblTotalLayanan.Name = "lblTotalLayanan"
+        Me.lblTotalLayanan.Size = New System.Drawing.Size(865, 56)
+        Me.lblTotalLayanan.TabIndex = 34
+        '
+        'Guna2HtmlLabel33
+        '
+        Me.Guna2HtmlLabel33.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel33.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel33.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel33.Location = New System.Drawing.Point(659, 3)
+        Me.Guna2HtmlLabel33.Name = "Guna2HtmlLabel33"
+        Me.Guna2HtmlLabel33.Size = New System.Drawing.Size(97, 34)
+        Me.Guna2HtmlLabel33.TabIndex = 34
+        Me.Guna2HtmlLabel33.Text = "Rp. 0,00"
+        '
+        'Guna2HtmlLabel34
+        '
+        Me.Guna2HtmlLabel34.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel34.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel34.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel34.Location = New System.Drawing.Point(447, 3)
+        Me.Guna2HtmlLabel34.Name = "Guna2HtmlLabel34"
+        Me.Guna2HtmlLabel34.Size = New System.Drawing.Size(196, 34)
+        Me.Guna2HtmlLabel34.TabIndex = 33
+        Me.Guna2HtmlLabel34.Text = "Total Pendapatan"
+        '
+        'Guna2HtmlLabel35
+        '
+        Me.Guna2HtmlLabel35.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel35.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel35.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel35.Location = New System.Drawing.Point(133, 24)
+        Me.Guna2HtmlLabel35.Name = "Guna2HtmlLabel35"
+        Me.Guna2HtmlLabel35.Size = New System.Drawing.Size(3, 2)
+        Me.Guna2HtmlLabel35.TabIndex = 32
+        Me.Guna2HtmlLabel35.Text = Nothing
+        '
+        'Guna2GradientButton11
+        '
+        Me.Guna2GradientButton11.BorderRadius = 8
+        Me.Guna2GradientButton11.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton11.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton11.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton11.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton11.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.Guna2GradientButton11.FillColor = System.Drawing.Color.Chartreuse
+        Me.Guna2GradientButton11.FillColor2 = System.Drawing.Color.Chartreuse
+        Me.Guna2GradientButton11.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2GradientButton11.ForeColor = System.Drawing.Color.Black
+        Me.Guna2GradientButton11.Image = CType(resources.GetObject("Guna2GradientButton11.Image"), System.Drawing.Image)
+        Me.Guna2GradientButton11.Location = New System.Drawing.Point(10, 5)
+        Me.Guna2GradientButton11.Name = "Guna2GradientButton11"
+        Me.Guna2GradientButton11.Size = New System.Drawing.Size(272, 47)
+        Me.Guna2GradientButton11.TabIndex = 17
+        Me.Guna2GradientButton11.Text = "Cetak Laporan"
+        Me.Guna2GradientButton11.TextOffset = New System.Drawing.Point(2, -2)
+        '
+        'dgvLaporanLayanan
+        '
+        Me.dgvLaporanLayanan.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
+        Me.dgvLaporanLayanan.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        Me.dgvLaporanLayanan.Location = New System.Drawing.Point(6, 118)
+        Me.dgvLaporanLayanan.MultiSelect = False
+        Me.dgvLaporanLayanan.Name = "dgvLaporanLayanan"
+        Me.dgvLaporanLayanan.ReadOnly = True
+        Me.dgvLaporanLayanan.RowHeadersWidth = 62
+        Me.dgvLaporanLayanan.RowTemplate.Height = 28
+        Me.dgvLaporanLayanan.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
+        Me.dgvLaporanLayanan.Size = New System.Drawing.Size(868, 290)
+        Me.dgvLaporanLayanan.TabIndex = 16
+        '
+        'Guna2Panel10
+        '
+        Me.Guna2Panel10.BackColor = System.Drawing.Color.CornflowerBlue
+        Me.Guna2Panel10.Controls.Add(Me.ComboBox7)
+        Me.Guna2Panel10.Controls.Add(Me.Guna2HtmlLabel27)
+        Me.Guna2Panel10.Controls.Add(Me.DateTimePicker7)
+        Me.Guna2Panel10.Controls.Add(Me.Guna2GradientButton9)
+        Me.Guna2Panel10.Controls.Add(Me.ComboBox8)
+        Me.Guna2Panel10.Controls.Add(Me.DateTimePicker8)
+        Me.Guna2Panel10.Controls.Add(Me.Guna2HtmlLabel30)
+        Me.Guna2Panel10.Controls.Add(Me.Guna2HtmlLabel31)
+        Me.Guna2Panel10.Controls.Add(Me.Guna2HtmlLabel32)
+        Me.Guna2Panel10.Controls.Add(Me.Guna2GradientButton10)
+        Me.Guna2Panel10.Location = New System.Drawing.Point(6, 6)
+        Me.Guna2Panel10.Name = "Guna2Panel10"
+        Me.Guna2Panel10.Size = New System.Drawing.Size(866, 109)
+        Me.Guna2Panel10.TabIndex = 15
+        '
+        'ComboBox7
+        '
+        Me.ComboBox7.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.ComboBox7.FormattingEnabled = True
+        Me.ComboBox7.Location = New System.Drawing.Point(724, 19)
+        Me.ComboBox7.Name = "ComboBox7"
+        Me.ComboBox7.Size = New System.Drawing.Size(121, 28)
+        Me.ComboBox7.TabIndex = 29
+        '
+        'Guna2HtmlLabel27
+        '
+        Me.Guna2HtmlLabel27.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel27.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel27.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel27.Location = New System.Drawing.Point(607, 19)
+        Me.Guna2HtmlLabel27.Name = "Guna2HtmlLabel27"
+        Me.Guna2HtmlLabel27.Size = New System.Drawing.Size(111, 23)
+        Me.Guna2HtmlLabel27.TabIndex = 28
+        Me.Guna2HtmlLabel27.Text = "Status Pesanan"
+        '
+        'DateTimePicker7
+        '
+        Me.DateTimePicker7.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
+        Me.DateTimePicker7.Location = New System.Drawing.Point(459, 19)
+        Me.DateTimePicker7.Name = "DateTimePicker7"
+        Me.DateTimePicker7.Size = New System.Drawing.Size(138, 26)
+        Me.DateTimePicker7.TabIndex = 27
+        Me.DateTimePicker7.Value = New Date(2026, 11, 1, 0, 0, 0, 0)
+        '
+        'Guna2GradientButton9
+        '
+        Me.Guna2GradientButton9.BorderRadius = 8
+        Me.Guna2GradientButton9.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton9.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton9.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton9.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton9.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.Guna2GradientButton9.FillColor = System.Drawing.Color.LightGray
+        Me.Guna2GradientButton9.FillColor2 = System.Drawing.Color.LightGray
+        Me.Guna2GradientButton9.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2GradientButton9.ForeColor = System.Drawing.Color.Black
+        Me.Guna2GradientButton9.Image = CType(resources.GetObject("Guna2GradientButton9.Image"), System.Drawing.Image)
+        Me.Guna2GradientButton9.Location = New System.Drawing.Point(281, 60)
+        Me.Guna2GradientButton9.Name = "Guna2GradientButton9"
+        Me.Guna2GradientButton9.Size = New System.Drawing.Size(135, 37)
+        Me.Guna2GradientButton9.TabIndex = 20
+        Me.Guna2GradientButton9.Text = "Reset"
+        Me.Guna2GradientButton9.TextOffset = New System.Drawing.Point(2, -2)
+        '
+        'ComboBox8
+        '
+        Me.ComboBox8.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.ComboBox8.FormattingEnabled = True
+        Me.ComboBox8.Location = New System.Drawing.Point(80, 18)
+        Me.ComboBox8.Name = "ComboBox8"
+        Me.ComboBox8.Size = New System.Drawing.Size(121, 28)
+        Me.ComboBox8.TabIndex = 26
+        '
+        'DateTimePicker8
+        '
+        Me.DateTimePicker8.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
+        Me.DateTimePicker8.Location = New System.Drawing.Point(251, 19)
+        Me.DateTimePicker8.Name = "DateTimePicker8"
+        Me.DateTimePicker8.Size = New System.Drawing.Size(138, 26)
+        Me.DateTimePicker8.TabIndex = 25
+        Me.DateTimePicker8.Value = New Date(2026, 11, 1, 0, 0, 0, 0)
+        '
+        'Guna2HtmlLabel30
+        '
+        Me.Guna2HtmlLabel30.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel30.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel30.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel30.Location = New System.Drawing.Point(397, 20)
+        Me.Guna2HtmlLabel30.Name = "Guna2HtmlLabel30"
+        Me.Guna2HtmlLabel30.Size = New System.Drawing.Size(56, 23)
+        Me.Guna2HtmlLabel30.TabIndex = 24
+        Me.Guna2HtmlLabel30.Text = "Sampai"
+        '
+        'Guna2HtmlLabel31
+        '
+        Me.Guna2HtmlLabel31.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel31.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel31.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel31.Location = New System.Drawing.Point(213, 19)
+        Me.Guna2HtmlLabel31.Name = "Guna2HtmlLabel31"
+        Me.Guna2HtmlLabel31.Size = New System.Drawing.Size(32, 23)
+        Me.Guna2HtmlLabel31.TabIndex = 23
+        Me.Guna2HtmlLabel31.Text = "Dari"
+        '
+        'Guna2HtmlLabel32
+        '
+        Me.Guna2HtmlLabel32.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel32.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel32.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel32.Location = New System.Drawing.Point(14, 19)
+        Me.Guna2HtmlLabel32.Name = "Guna2HtmlLabel32"
+        Me.Guna2HtmlLabel32.Size = New System.Drawing.Size(60, 23)
+        Me.Guna2HtmlLabel32.TabIndex = 21
+        Me.Guna2HtmlLabel32.Text = "Periode"
+        '
+        'Guna2GradientButton10
+        '
+        Me.Guna2GradientButton10.BorderRadius = 10
+        Me.Guna2GradientButton10.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton10.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2GradientButton10.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton10.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2GradientButton10.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.Guna2GradientButton10.FillColor = System.Drawing.Color.Chartreuse
+        Me.Guna2GradientButton10.FillColor2 = System.Drawing.Color.Chartreuse
+        Me.Guna2GradientButton10.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2GradientButton10.ForeColor = System.Drawing.Color.Black
+        Me.Guna2GradientButton10.Location = New System.Drawing.Point(80, 60)
+        Me.Guna2GradientButton10.Name = "Guna2GradientButton10"
+        Me.Guna2GradientButton10.Size = New System.Drawing.Size(188, 37)
+        Me.Guna2GradientButton10.TabIndex = 21
+        Me.Guna2GradientButton10.Text = "Tampilkan laporan"
+        Me.Guna2GradientButton10.TextOffset = New System.Drawing.Point(0, -2)
         '
         'Guna2CustomGradientPanel1
         '
@@ -622,80 +1325,48 @@ Partial Class FrmReportOrder
         Me.Guna2CustomGradientPanel1.FillColor4 = System.Drawing.Color.FromArgb(CType(CType(99, Byte), Integer), CType(CType(179, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.Guna2CustomGradientPanel1.Location = New System.Drawing.Point(0, 0)
         Me.Guna2CustomGradientPanel1.Name = "Guna2CustomGradientPanel1"
-        Me.Guna2CustomGradientPanel1.Size = New System.Drawing.Size(912, 78)
+        Me.Guna2CustomGradientPanel1.Size = New System.Drawing.Size(978, 78)
         Me.Guna2CustomGradientPanel1.TabIndex = 12
         '
         'Guna2HtmlLabel2
         '
+        Me.Guna2HtmlLabel2.AutoSize = False
         Me.Guna2HtmlLabel2.BackColor = System.Drawing.Color.Transparent
         Me.Guna2HtmlLabel2.Font = New System.Drawing.Font("Segoe UI", 13.0!, System.Drawing.FontStyle.Bold)
         Me.Guna2HtmlLabel2.ForeColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel2.Location = New System.Drawing.Point(14, 8)
+        Me.Guna2HtmlLabel2.Location = New System.Drawing.Point(15, 8)
         Me.Guna2HtmlLabel2.Name = "Guna2HtmlLabel2"
-        Me.Guna2HtmlLabel2.Size = New System.Drawing.Size(344, 38)
+        Me.Guna2HtmlLabel2.Size = New System.Drawing.Size(380, 38)
         Me.Guna2HtmlLabel2.TabIndex = 0
         Me.Guna2HtmlLabel2.Text = "DELICA LAUNDRY SERVICES"
+        Me.Guna2HtmlLabel2.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft
         '
         'Guna2HtmlLabel3
         '
+        Me.Guna2HtmlLabel3.AutoSize = False
         Me.Guna2HtmlLabel3.BackColor = System.Drawing.Color.Transparent
         Me.Guna2HtmlLabel3.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Guna2HtmlLabel3.ForeColor = System.Drawing.SystemColors.ButtonHighlight
-        Me.Guna2HtmlLabel3.Location = New System.Drawing.Point(15, 39)
+        Me.Guna2HtmlLabel3.Location = New System.Drawing.Point(15, 46)
         Me.Guna2HtmlLabel3.Name = "Guna2HtmlLabel3"
-        Me.Guna2HtmlLabel3.Size = New System.Drawing.Size(170, 27)
+        Me.Guna2HtmlLabel3.Size = New System.Drawing.Size(280, 25)
         Me.Guna2HtmlLabel3.TabIndex = 1
         Me.Guna2HtmlLabel3.Text = "Management System"
+        Me.Guna2HtmlLabel3.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft
         '
         'lblTitleOrder
         '
+        Me.lblTitleOrder.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblTitleOrder.AutoSize = False
         Me.lblTitleOrder.BackColor = System.Drawing.Color.Transparent
         Me.lblTitleOrder.Font = New System.Drawing.Font("Segoe UI", 13.0!, System.Drawing.FontStyle.Bold)
-        Me.lblTitleOrder.Location = New System.Drawing.Point(224, 80)
+        Me.lblTitleOrder.Location = New System.Drawing.Point(0, 80)
         Me.lblTitleOrder.Name = "lblTitleOrder"
-        Me.lblTitleOrder.Size = New System.Drawing.Size(288, 38)
+        Me.lblTitleOrder.Size = New System.Drawing.Size(978, 42)
         Me.lblTitleOrder.TabIndex = 2
         Me.lblTitleOrder.Text = "Laporan Delica Laundry"
-        '
-        'btnCetakLaporan
-        '
-        Me.btnCetakLaporan.BorderRadius = 8
-        Me.btnCetakLaporan.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.btnCetakLaporan.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.btnCetakLaporan.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnCetakLaporan.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnCetakLaporan.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.btnCetakLaporan.FillColor = System.Drawing.Color.Chartreuse
-        Me.btnCetakLaporan.FillColor2 = System.Drawing.Color.Chartreuse
-        Me.btnCetakLaporan.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnCetakLaporan.ForeColor = System.Drawing.Color.Black
-        Me.btnCetakLaporan.Image = CType(resources.GetObject("btnCetakLaporan.Image"), System.Drawing.Image)
-        Me.btnCetakLaporan.Location = New System.Drawing.Point(10, 5)
-        Me.btnCetakLaporan.Name = "btnCetakLaporan"
-        Me.btnCetakLaporan.Size = New System.Drawing.Size(272, 47)
-        Me.btnCetakLaporan.TabIndex = 17
-        Me.btnCetakLaporan.Text = "Cetak Laporan"
-        Me.btnCetakLaporan.TextOffset = New System.Drawing.Point(2, -2)
-        '
-        'btnResetFilter
-        '
-        Me.btnResetFilter.BorderRadius = 8
-        Me.btnResetFilter.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.btnResetFilter.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.btnResetFilter.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnResetFilter.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnResetFilter.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.btnResetFilter.FillColor = System.Drawing.Color.LightGray
-        Me.btnResetFilter.FillColor2 = System.Drawing.Color.LightGray
-        Me.btnResetFilter.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnResetFilter.ForeColor = System.Drawing.Color.Black
-        Me.btnResetFilter.Image = CType(resources.GetObject("btnResetFilter.Image"), System.Drawing.Image)
-        Me.btnResetFilter.Location = New System.Drawing.Point(281, 60)
-        Me.btnResetFilter.Name = "btnResetFilter"
-        Me.btnResetFilter.Size = New System.Drawing.Size(135, 37)
-        Me.btnResetFilter.TabIndex = 20
-        Me.btnResetFilter.Text = "Reset"
-        Me.btnResetFilter.TextOffset = New System.Drawing.Point(2, -2)
+        Me.lblTitleOrder.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter
         '
         'Guna2Panel3
         '
@@ -939,677 +1610,47 @@ Partial Class FrmReportOrder
         Me.TabPage2.Size = New System.Drawing.Size(200, 100)
         Me.TabPage2.TabIndex = 0
         '
-        'Guna2Panel6
-        '
-        Me.Guna2Panel6.BackColor = System.Drawing.Color.CornflowerBlue
-        Me.Guna2Panel6.Controls.Add(Me.ComboBox3)
-        Me.Guna2Panel6.Controls.Add(Me.Guna2HtmlLabel17)
-        Me.Guna2Panel6.Controls.Add(Me.DateTimePicker3)
-        Me.Guna2Panel6.Controls.Add(Me.Guna2GradientButton3)
-        Me.Guna2Panel6.Controls.Add(Me.ComboBox4)
-        Me.Guna2Panel6.Controls.Add(Me.DateTimePicker4)
-        Me.Guna2Panel6.Controls.Add(Me.Guna2HtmlLabel18)
-        Me.Guna2Panel6.Controls.Add(Me.Guna2HtmlLabel19)
-        Me.Guna2Panel6.Controls.Add(Me.Guna2HtmlLabel20)
-        Me.Guna2Panel6.Controls.Add(Me.Guna2GradientButton4)
-        Me.Guna2Panel6.Location = New System.Drawing.Point(5, 6)
-        Me.Guna2Panel6.Name = "Guna2Panel6"
-        Me.Guna2Panel6.Size = New System.Drawing.Size(866, 109)
-        Me.Guna2Panel6.TabIndex = 13
-        '
-        'ComboBox3
-        '
-        Me.ComboBox3.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.ComboBox3.FormattingEnabled = True
-        Me.ComboBox3.Location = New System.Drawing.Point(724, 19)
-        Me.ComboBox3.Name = "ComboBox3"
-        Me.ComboBox3.Size = New System.Drawing.Size(121, 28)
-        Me.ComboBox3.TabIndex = 29
-        '
-        'Guna2HtmlLabel17
-        '
-        Me.Guna2HtmlLabel17.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel17.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel17.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel17.Location = New System.Drawing.Point(607, 19)
-        Me.Guna2HtmlLabel17.Name = "Guna2HtmlLabel17"
-        Me.Guna2HtmlLabel17.Size = New System.Drawing.Size(111, 23)
-        Me.Guna2HtmlLabel17.TabIndex = 28
-        Me.Guna2HtmlLabel17.Text = "Status Pesanan"
-        '
-        'DateTimePicker3
-        '
-        Me.DateTimePicker3.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.DateTimePicker3.Location = New System.Drawing.Point(459, 19)
-        Me.DateTimePicker3.Name = "DateTimePicker3"
-        Me.DateTimePicker3.Size = New System.Drawing.Size(138, 26)
-        Me.DateTimePicker3.TabIndex = 27
-        Me.DateTimePicker3.Value = New Date(2026, 11, 1, 0, 0, 0, 0)
-        '
-        'Guna2GradientButton3
-        '
-        Me.Guna2GradientButton3.BorderRadius = 8
-        Me.Guna2GradientButton3.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton3.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton3.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton3.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton3.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.Guna2GradientButton3.FillColor = System.Drawing.Color.LightGray
-        Me.Guna2GradientButton3.FillColor2 = System.Drawing.Color.LightGray
-        Me.Guna2GradientButton3.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2GradientButton3.ForeColor = System.Drawing.Color.Black
-        Me.Guna2GradientButton3.Image = CType(resources.GetObject("Guna2GradientButton3.Image"), System.Drawing.Image)
-        Me.Guna2GradientButton3.Location = New System.Drawing.Point(281, 60)
-        Me.Guna2GradientButton3.Name = "Guna2GradientButton3"
-        Me.Guna2GradientButton3.Size = New System.Drawing.Size(135, 37)
-        Me.Guna2GradientButton3.TabIndex = 20
-        Me.Guna2GradientButton3.Text = "Reset"
-        Me.Guna2GradientButton3.TextOffset = New System.Drawing.Point(2, -2)
-        '
-        'ComboBox4
-        '
-        Me.ComboBox4.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.ComboBox4.FormattingEnabled = True
-        Me.ComboBox4.Location = New System.Drawing.Point(80, 18)
-        Me.ComboBox4.Name = "ComboBox4"
-        Me.ComboBox4.Size = New System.Drawing.Size(121, 28)
-        Me.ComboBox4.TabIndex = 26
-        '
-        'DateTimePicker4
-        '
-        Me.DateTimePicker4.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.DateTimePicker4.Location = New System.Drawing.Point(251, 19)
-        Me.DateTimePicker4.Name = "DateTimePicker4"
-        Me.DateTimePicker4.Size = New System.Drawing.Size(138, 26)
-        Me.DateTimePicker4.TabIndex = 25
-        Me.DateTimePicker4.Value = New Date(2026, 11, 1, 0, 0, 0, 0)
-        '
-        'Guna2HtmlLabel18
-        '
-        Me.Guna2HtmlLabel18.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel18.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel18.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel18.Location = New System.Drawing.Point(397, 20)
-        Me.Guna2HtmlLabel18.Name = "Guna2HtmlLabel18"
-        Me.Guna2HtmlLabel18.Size = New System.Drawing.Size(56, 23)
-        Me.Guna2HtmlLabel18.TabIndex = 24
-        Me.Guna2HtmlLabel18.Text = "Sampai"
-        '
-        'Guna2HtmlLabel19
-        '
-        Me.Guna2HtmlLabel19.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel19.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel19.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel19.Location = New System.Drawing.Point(213, 19)
-        Me.Guna2HtmlLabel19.Name = "Guna2HtmlLabel19"
-        Me.Guna2HtmlLabel19.Size = New System.Drawing.Size(32, 23)
-        Me.Guna2HtmlLabel19.TabIndex = 23
-        Me.Guna2HtmlLabel19.Text = "Dari"
-        '
-        'Guna2HtmlLabel20
-        '
-        Me.Guna2HtmlLabel20.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel20.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel20.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel20.Location = New System.Drawing.Point(14, 19)
-        Me.Guna2HtmlLabel20.Name = "Guna2HtmlLabel20"
-        Me.Guna2HtmlLabel20.Size = New System.Drawing.Size(60, 23)
-        Me.Guna2HtmlLabel20.TabIndex = 21
-        Me.Guna2HtmlLabel20.Text = "Periode"
-        '
-        'Guna2GradientButton4
-        '
-        Me.Guna2GradientButton4.BorderRadius = 10
-        Me.Guna2GradientButton4.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton4.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton4.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton4.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton4.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.Guna2GradientButton4.FillColor = System.Drawing.Color.Chartreuse
-        Me.Guna2GradientButton4.FillColor2 = System.Drawing.Color.Chartreuse
-        Me.Guna2GradientButton4.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2GradientButton4.ForeColor = System.Drawing.Color.Black
-        Me.Guna2GradientButton4.Location = New System.Drawing.Point(80, 60)
-        Me.Guna2GradientButton4.Name = "Guna2GradientButton4"
-        Me.Guna2GradientButton4.Size = New System.Drawing.Size(188, 37)
-        Me.Guna2GradientButton4.TabIndex = 21
-        Me.Guna2GradientButton4.Text = "Tampilkan laporan"
-        Me.Guna2GradientButton4.TextOffset = New System.Drawing.Point(0, -2)
-        '
-        'dgvLaporanPembayaran
-        '
-        Me.dgvLaporanPembayaran.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
-        Me.dgvLaporanPembayaran.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.dgvLaporanPembayaran.Location = New System.Drawing.Point(3, 121)
-        Me.dgvLaporanPembayaran.MultiSelect = False
-        Me.dgvLaporanPembayaran.Name = "dgvLaporanPembayaran"
-        Me.dgvLaporanPembayaran.ReadOnly = True
-        Me.dgvLaporanPembayaran.RowHeadersWidth = 62
-        Me.dgvLaporanPembayaran.RowTemplate.Height = 28
-        Me.dgvLaporanPembayaran.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.dgvLaporanPembayaran.Size = New System.Drawing.Size(868, 290)
-        Me.dgvLaporanPembayaran.TabIndex = 14
-        '
-        'Guna2Panel7
-        '
-        Me.Guna2Panel7.Controls.Add(Me.lblLaporanPembayaran)
-        Me.Guna2Panel7.Controls.Add(Me.Guna2HtmlLabel22)
-        Me.Guna2Panel7.Controls.Add(Me.Guna2HtmlLabel23)
-        Me.Guna2Panel7.Controls.Add(Me.Guna2GradientButton5)
-        Me.Guna2Panel7.Location = New System.Drawing.Point(6, 416)
-        Me.Guna2Panel7.Name = "Guna2Panel7"
-        Me.Guna2Panel7.Size = New System.Drawing.Size(865, 56)
-        Me.Guna2Panel7.TabIndex = 32
-        '
-        'lblLaporanPembayaran
-        '
-        Me.lblLaporanPembayaran.BackColor = System.Drawing.Color.Transparent
-        Me.lblLaporanPembayaran.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblLaporanPembayaran.ForeColor = System.Drawing.Color.Black
-        Me.lblLaporanPembayaran.Location = New System.Drawing.Point(659, 3)
-        Me.lblLaporanPembayaran.Name = "lblLaporanPembayaran"
-        Me.lblLaporanPembayaran.Size = New System.Drawing.Size(97, 34)
-        Me.lblLaporanPembayaran.TabIndex = 34
-        Me.lblLaporanPembayaran.Text = "Rp. 0,00"
-        '
-        'Guna2HtmlLabel22
-        '
-        Me.Guna2HtmlLabel22.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel22.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel22.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel22.Location = New System.Drawing.Point(447, 3)
-        Me.Guna2HtmlLabel22.Name = "Guna2HtmlLabel22"
-        Me.Guna2HtmlLabel22.Size = New System.Drawing.Size(196, 34)
-        Me.Guna2HtmlLabel22.TabIndex = 33
-        Me.Guna2HtmlLabel22.Text = "Total Pendapatan"
-        '
-        'Guna2HtmlLabel23
-        '
-        Me.Guna2HtmlLabel23.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel23.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel23.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel23.Location = New System.Drawing.Point(133, 24)
-        Me.Guna2HtmlLabel23.Name = "Guna2HtmlLabel23"
-        Me.Guna2HtmlLabel23.Size = New System.Drawing.Size(3, 2)
-        Me.Guna2HtmlLabel23.TabIndex = 32
-        Me.Guna2HtmlLabel23.Text = Nothing
-        '
-        'Guna2GradientButton5
-        '
-        Me.Guna2GradientButton5.BorderRadius = 8
-        Me.Guna2GradientButton5.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton5.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton5.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton5.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton5.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.Guna2GradientButton5.FillColor = System.Drawing.Color.Chartreuse
-        Me.Guna2GradientButton5.FillColor2 = System.Drawing.Color.Chartreuse
-        Me.Guna2GradientButton5.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2GradientButton5.ForeColor = System.Drawing.Color.Black
-        Me.Guna2GradientButton5.Image = CType(resources.GetObject("Guna2GradientButton5.Image"), System.Drawing.Image)
-        Me.Guna2GradientButton5.Location = New System.Drawing.Point(10, 5)
-        Me.Guna2GradientButton5.Name = "Guna2GradientButton5"
-        Me.Guna2GradientButton5.Size = New System.Drawing.Size(272, 47)
-        Me.Guna2GradientButton5.TabIndex = 17
-        Me.Guna2GradientButton5.Text = "Cetak Laporan"
-        Me.Guna2GradientButton5.TextOffset = New System.Drawing.Point(2, -2)
-        '
-        'Guna2Panel8
-        '
-        Me.Guna2Panel8.BackColor = System.Drawing.Color.CornflowerBlue
-        Me.Guna2Panel8.Controls.Add(Me.ComboBox5)
-        Me.Guna2Panel8.Controls.Add(Me.Guna2HtmlLabel21)
-        Me.Guna2Panel8.Controls.Add(Me.DateTimePicker5)
-        Me.Guna2Panel8.Controls.Add(Me.Guna2GradientButton6)
-        Me.Guna2Panel8.Controls.Add(Me.ComboBox6)
-        Me.Guna2Panel8.Controls.Add(Me.DateTimePicker6)
-        Me.Guna2Panel8.Controls.Add(Me.Guna2HtmlLabel24)
-        Me.Guna2Panel8.Controls.Add(Me.Guna2HtmlLabel25)
-        Me.Guna2Panel8.Controls.Add(Me.Guna2HtmlLabel26)
-        Me.Guna2Panel8.Controls.Add(Me.Guna2GradientButton7)
-        Me.Guna2Panel8.Location = New System.Drawing.Point(5, 8)
-        Me.Guna2Panel8.Name = "Guna2Panel8"
-        Me.Guna2Panel8.Size = New System.Drawing.Size(866, 109)
-        Me.Guna2Panel8.TabIndex = 14
-        '
-        'ComboBox5
-        '
-        Me.ComboBox5.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.ComboBox5.FormattingEnabled = True
-        Me.ComboBox5.Location = New System.Drawing.Point(724, 19)
-        Me.ComboBox5.Name = "ComboBox5"
-        Me.ComboBox5.Size = New System.Drawing.Size(121, 28)
-        Me.ComboBox5.TabIndex = 29
-        '
-        'Guna2HtmlLabel21
-        '
-        Me.Guna2HtmlLabel21.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel21.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel21.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel21.Location = New System.Drawing.Point(607, 19)
-        Me.Guna2HtmlLabel21.Name = "Guna2HtmlLabel21"
-        Me.Guna2HtmlLabel21.Size = New System.Drawing.Size(111, 23)
-        Me.Guna2HtmlLabel21.TabIndex = 28
-        Me.Guna2HtmlLabel21.Text = "Status Pesanan"
-        '
-        'DateTimePicker5
-        '
-        Me.DateTimePicker5.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.DateTimePicker5.Location = New System.Drawing.Point(459, 19)
-        Me.DateTimePicker5.Name = "DateTimePicker5"
-        Me.DateTimePicker5.Size = New System.Drawing.Size(138, 26)
-        Me.DateTimePicker5.TabIndex = 27
-        Me.DateTimePicker5.Value = New Date(2026, 11, 1, 0, 0, 0, 0)
-        '
-        'Guna2GradientButton6
-        '
-        Me.Guna2GradientButton6.BorderRadius = 8
-        Me.Guna2GradientButton6.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton6.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton6.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton6.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton6.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.Guna2GradientButton6.FillColor = System.Drawing.Color.LightGray
-        Me.Guna2GradientButton6.FillColor2 = System.Drawing.Color.LightGray
-        Me.Guna2GradientButton6.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2GradientButton6.ForeColor = System.Drawing.Color.Black
-        Me.Guna2GradientButton6.Image = CType(resources.GetObject("Guna2GradientButton6.Image"), System.Drawing.Image)
-        Me.Guna2GradientButton6.Location = New System.Drawing.Point(281, 60)
-        Me.Guna2GradientButton6.Name = "Guna2GradientButton6"
-        Me.Guna2GradientButton6.Size = New System.Drawing.Size(135, 37)
-        Me.Guna2GradientButton6.TabIndex = 20
-        Me.Guna2GradientButton6.Text = "Reset"
-        Me.Guna2GradientButton6.TextOffset = New System.Drawing.Point(2, -2)
-        '
-        'ComboBox6
-        '
-        Me.ComboBox6.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.ComboBox6.FormattingEnabled = True
-        Me.ComboBox6.Location = New System.Drawing.Point(80, 18)
-        Me.ComboBox6.Name = "ComboBox6"
-        Me.ComboBox6.Size = New System.Drawing.Size(121, 28)
-        Me.ComboBox6.TabIndex = 26
-        '
-        'DateTimePicker6
-        '
-        Me.DateTimePicker6.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.DateTimePicker6.Location = New System.Drawing.Point(251, 19)
-        Me.DateTimePicker6.Name = "DateTimePicker6"
-        Me.DateTimePicker6.Size = New System.Drawing.Size(138, 26)
-        Me.DateTimePicker6.TabIndex = 25
-        Me.DateTimePicker6.Value = New Date(2026, 11, 1, 0, 0, 0, 0)
-        '
-        'Guna2HtmlLabel24
-        '
-        Me.Guna2HtmlLabel24.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel24.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel24.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel24.Location = New System.Drawing.Point(397, 20)
-        Me.Guna2HtmlLabel24.Name = "Guna2HtmlLabel24"
-        Me.Guna2HtmlLabel24.Size = New System.Drawing.Size(56, 23)
-        Me.Guna2HtmlLabel24.TabIndex = 24
-        Me.Guna2HtmlLabel24.Text = "Sampai"
-        '
-        'Guna2HtmlLabel25
-        '
-        Me.Guna2HtmlLabel25.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel25.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel25.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel25.Location = New System.Drawing.Point(213, 19)
-        Me.Guna2HtmlLabel25.Name = "Guna2HtmlLabel25"
-        Me.Guna2HtmlLabel25.Size = New System.Drawing.Size(32, 23)
-        Me.Guna2HtmlLabel25.TabIndex = 23
-        Me.Guna2HtmlLabel25.Text = "Dari"
-        '
-        'Guna2HtmlLabel26
-        '
-        Me.Guna2HtmlLabel26.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel26.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel26.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel26.Location = New System.Drawing.Point(14, 19)
-        Me.Guna2HtmlLabel26.Name = "Guna2HtmlLabel26"
-        Me.Guna2HtmlLabel26.Size = New System.Drawing.Size(60, 23)
-        Me.Guna2HtmlLabel26.TabIndex = 21
-        Me.Guna2HtmlLabel26.Text = "Periode"
-        '
-        'Guna2GradientButton7
-        '
-        Me.Guna2GradientButton7.BorderRadius = 10
-        Me.Guna2GradientButton7.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton7.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton7.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton7.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton7.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.Guna2GradientButton7.FillColor = System.Drawing.Color.Chartreuse
-        Me.Guna2GradientButton7.FillColor2 = System.Drawing.Color.Chartreuse
-        Me.Guna2GradientButton7.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2GradientButton7.ForeColor = System.Drawing.Color.Black
-        Me.Guna2GradientButton7.Location = New System.Drawing.Point(80, 60)
-        Me.Guna2GradientButton7.Name = "Guna2GradientButton7"
-        Me.Guna2GradientButton7.Size = New System.Drawing.Size(188, 37)
-        Me.Guna2GradientButton7.TabIndex = 21
-        Me.Guna2GradientButton7.Text = "Tampilkan laporan"
-        Me.Guna2GradientButton7.TextOffset = New System.Drawing.Point(0, -2)
-        '
-        'dgvLaporanAntarJemput
-        '
-        Me.dgvLaporanAntarJemput.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
-        Me.dgvLaporanAntarJemput.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.dgvLaporanAntarJemput.Location = New System.Drawing.Point(4, 123)
-        Me.dgvLaporanAntarJemput.MultiSelect = False
-        Me.dgvLaporanAntarJemput.Name = "dgvLaporanAntarJemput"
-        Me.dgvLaporanAntarJemput.ReadOnly = True
-        Me.dgvLaporanAntarJemput.RowHeadersWidth = 62
-        Me.dgvLaporanAntarJemput.RowTemplate.Height = 28
-        Me.dgvLaporanAntarJemput.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.dgvLaporanAntarJemput.Size = New System.Drawing.Size(868, 290)
-        Me.dgvLaporanAntarJemput.TabIndex = 15
-        '
-        'Guna2Panel9
-        '
-        Me.Guna2Panel9.Controls.Add(Me.lblTotalAntarJemput)
-        Me.Guna2Panel9.Controls.Add(Me.Guna2HtmlLabel28)
-        Me.Guna2Panel9.Controls.Add(Me.Guna2HtmlLabel29)
-        Me.Guna2Panel9.Controls.Add(Me.Guna2GradientButton8)
-        Me.Guna2Panel9.Location = New System.Drawing.Point(5, 420)
-        Me.Guna2Panel9.Name = "Guna2Panel9"
-        Me.Guna2Panel9.Size = New System.Drawing.Size(865, 56)
-        Me.Guna2Panel9.TabIndex = 33
-        '
-        'lblTotalAntarJemput
-        '
-        Me.lblTotalAntarJemput.BackColor = System.Drawing.Color.Transparent
-        Me.lblTotalAntarJemput.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTotalAntarJemput.ForeColor = System.Drawing.Color.Black
-        Me.lblTotalAntarJemput.Location = New System.Drawing.Point(659, 3)
-        Me.lblTotalAntarJemput.Name = "lblTotalAntarJemput"
-        Me.lblTotalAntarJemput.Size = New System.Drawing.Size(97, 34)
-        Me.lblTotalAntarJemput.TabIndex = 34
-        Me.lblTotalAntarJemput.Text = "Rp. 0,00"
-        '
-        'Guna2HtmlLabel28
-        '
-        Me.Guna2HtmlLabel28.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel28.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel28.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel28.Location = New System.Drawing.Point(447, 3)
-        Me.Guna2HtmlLabel28.Name = "Guna2HtmlLabel28"
-        Me.Guna2HtmlLabel28.Size = New System.Drawing.Size(196, 34)
-        Me.Guna2HtmlLabel28.TabIndex = 33
-        Me.Guna2HtmlLabel28.Text = "Total Pendapatan"
-        '
-        'Guna2HtmlLabel29
-        '
-        Me.Guna2HtmlLabel29.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel29.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel29.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel29.Location = New System.Drawing.Point(133, 24)
-        Me.Guna2HtmlLabel29.Name = "Guna2HtmlLabel29"
-        Me.Guna2HtmlLabel29.Size = New System.Drawing.Size(3, 2)
-        Me.Guna2HtmlLabel29.TabIndex = 32
-        Me.Guna2HtmlLabel29.Text = Nothing
-        '
-        'Guna2GradientButton8
-        '
-        Me.Guna2GradientButton8.BorderRadius = 8
-        Me.Guna2GradientButton8.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton8.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton8.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton8.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton8.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.Guna2GradientButton8.FillColor = System.Drawing.Color.Chartreuse
-        Me.Guna2GradientButton8.FillColor2 = System.Drawing.Color.Chartreuse
-        Me.Guna2GradientButton8.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2GradientButton8.ForeColor = System.Drawing.Color.Black
-        Me.Guna2GradientButton8.Image = CType(resources.GetObject("Guna2GradientButton8.Image"), System.Drawing.Image)
-        Me.Guna2GradientButton8.Location = New System.Drawing.Point(10, 5)
-        Me.Guna2GradientButton8.Name = "Guna2GradientButton8"
-        Me.Guna2GradientButton8.Size = New System.Drawing.Size(272, 47)
-        Me.Guna2GradientButton8.TabIndex = 17
-        Me.Guna2GradientButton8.Text = "Cetak Laporan"
-        Me.Guna2GradientButton8.TextOffset = New System.Drawing.Point(2, -2)
-        '
-        'Guna2Panel10
-        '
-        Me.Guna2Panel10.BackColor = System.Drawing.Color.CornflowerBlue
-        Me.Guna2Panel10.Controls.Add(Me.ComboBox7)
-        Me.Guna2Panel10.Controls.Add(Me.Guna2HtmlLabel27)
-        Me.Guna2Panel10.Controls.Add(Me.DateTimePicker7)
-        Me.Guna2Panel10.Controls.Add(Me.Guna2GradientButton9)
-        Me.Guna2Panel10.Controls.Add(Me.ComboBox8)
-        Me.Guna2Panel10.Controls.Add(Me.DateTimePicker8)
-        Me.Guna2Panel10.Controls.Add(Me.Guna2HtmlLabel30)
-        Me.Guna2Panel10.Controls.Add(Me.Guna2HtmlLabel31)
-        Me.Guna2Panel10.Controls.Add(Me.Guna2HtmlLabel32)
-        Me.Guna2Panel10.Controls.Add(Me.Guna2GradientButton10)
-        Me.Guna2Panel10.Location = New System.Drawing.Point(6, 6)
-        Me.Guna2Panel10.Name = "Guna2Panel10"
-        Me.Guna2Panel10.Size = New System.Drawing.Size(866, 109)
-        Me.Guna2Panel10.TabIndex = 15
-        '
-        'ComboBox7
-        '
-        Me.ComboBox7.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.ComboBox7.FormattingEnabled = True
-        Me.ComboBox7.Location = New System.Drawing.Point(724, 19)
-        Me.ComboBox7.Name = "ComboBox7"
-        Me.ComboBox7.Size = New System.Drawing.Size(121, 28)
-        Me.ComboBox7.TabIndex = 29
-        '
-        'Guna2HtmlLabel27
-        '
-        Me.Guna2HtmlLabel27.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel27.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel27.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel27.Location = New System.Drawing.Point(607, 19)
-        Me.Guna2HtmlLabel27.Name = "Guna2HtmlLabel27"
-        Me.Guna2HtmlLabel27.Size = New System.Drawing.Size(111, 23)
-        Me.Guna2HtmlLabel27.TabIndex = 28
-        Me.Guna2HtmlLabel27.Text = "Status Pesanan"
-        '
-        'DateTimePicker7
-        '
-        Me.DateTimePicker7.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.DateTimePicker7.Location = New System.Drawing.Point(459, 19)
-        Me.DateTimePicker7.Name = "DateTimePicker7"
-        Me.DateTimePicker7.Size = New System.Drawing.Size(138, 26)
-        Me.DateTimePicker7.TabIndex = 27
-        Me.DateTimePicker7.Value = New Date(2026, 11, 1, 0, 0, 0, 0)
-        '
-        'Guna2GradientButton9
-        '
-        Me.Guna2GradientButton9.BorderRadius = 8
-        Me.Guna2GradientButton9.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton9.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton9.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton9.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton9.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.Guna2GradientButton9.FillColor = System.Drawing.Color.LightGray
-        Me.Guna2GradientButton9.FillColor2 = System.Drawing.Color.LightGray
-        Me.Guna2GradientButton9.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2GradientButton9.ForeColor = System.Drawing.Color.Black
-        Me.Guna2GradientButton9.Image = CType(resources.GetObject("Guna2GradientButton9.Image"), System.Drawing.Image)
-        Me.Guna2GradientButton9.Location = New System.Drawing.Point(281, 60)
-        Me.Guna2GradientButton9.Name = "Guna2GradientButton9"
-        Me.Guna2GradientButton9.Size = New System.Drawing.Size(135, 37)
-        Me.Guna2GradientButton9.TabIndex = 20
-        Me.Guna2GradientButton9.Text = "Reset"
-        Me.Guna2GradientButton9.TextOffset = New System.Drawing.Point(2, -2)
-        '
-        'ComboBox8
-        '
-        Me.ComboBox8.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.ComboBox8.FormattingEnabled = True
-        Me.ComboBox8.Location = New System.Drawing.Point(80, 18)
-        Me.ComboBox8.Name = "ComboBox8"
-        Me.ComboBox8.Size = New System.Drawing.Size(121, 28)
-        Me.ComboBox8.TabIndex = 26
-        '
-        'DateTimePicker8
-        '
-        Me.DateTimePicker8.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.DateTimePicker8.Location = New System.Drawing.Point(251, 19)
-        Me.DateTimePicker8.Name = "DateTimePicker8"
-        Me.DateTimePicker8.Size = New System.Drawing.Size(138, 26)
-        Me.DateTimePicker8.TabIndex = 25
-        Me.DateTimePicker8.Value = New Date(2026, 11, 1, 0, 0, 0, 0)
-        '
-        'Guna2HtmlLabel30
-        '
-        Me.Guna2HtmlLabel30.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel30.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel30.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel30.Location = New System.Drawing.Point(397, 20)
-        Me.Guna2HtmlLabel30.Name = "Guna2HtmlLabel30"
-        Me.Guna2HtmlLabel30.Size = New System.Drawing.Size(56, 23)
-        Me.Guna2HtmlLabel30.TabIndex = 24
-        Me.Guna2HtmlLabel30.Text = "Sampai"
-        '
-        'Guna2HtmlLabel31
-        '
-        Me.Guna2HtmlLabel31.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel31.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel31.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel31.Location = New System.Drawing.Point(213, 19)
-        Me.Guna2HtmlLabel31.Name = "Guna2HtmlLabel31"
-        Me.Guna2HtmlLabel31.Size = New System.Drawing.Size(32, 23)
-        Me.Guna2HtmlLabel31.TabIndex = 23
-        Me.Guna2HtmlLabel31.Text = "Dari"
-        '
-        'Guna2HtmlLabel32
-        '
-        Me.Guna2HtmlLabel32.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel32.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel32.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel32.Location = New System.Drawing.Point(14, 19)
-        Me.Guna2HtmlLabel32.Name = "Guna2HtmlLabel32"
-        Me.Guna2HtmlLabel32.Size = New System.Drawing.Size(60, 23)
-        Me.Guna2HtmlLabel32.TabIndex = 21
-        Me.Guna2HtmlLabel32.Text = "Periode"
-        '
-        'Guna2GradientButton10
-        '
-        Me.Guna2GradientButton10.BorderRadius = 10
-        Me.Guna2GradientButton10.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton10.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton10.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton10.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton10.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.Guna2GradientButton10.FillColor = System.Drawing.Color.Chartreuse
-        Me.Guna2GradientButton10.FillColor2 = System.Drawing.Color.Chartreuse
-        Me.Guna2GradientButton10.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2GradientButton10.ForeColor = System.Drawing.Color.Black
-        Me.Guna2GradientButton10.Location = New System.Drawing.Point(80, 60)
-        Me.Guna2GradientButton10.Name = "Guna2GradientButton10"
-        Me.Guna2GradientButton10.Size = New System.Drawing.Size(188, 37)
-        Me.Guna2GradientButton10.TabIndex = 21
-        Me.Guna2GradientButton10.Text = "Tampilkan laporan"
-        Me.Guna2GradientButton10.TextOffset = New System.Drawing.Point(0, -2)
-        '
-        'dgvLaporanLayanan
-        '
-        Me.dgvLaporanLayanan.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
-        Me.dgvLaporanLayanan.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.dgvLaporanLayanan.Location = New System.Drawing.Point(6, 118)
-        Me.dgvLaporanLayanan.MultiSelect = False
-        Me.dgvLaporanLayanan.Name = "dgvLaporanLayanan"
-        Me.dgvLaporanLayanan.ReadOnly = True
-        Me.dgvLaporanLayanan.RowHeadersWidth = 62
-        Me.dgvLaporanLayanan.RowTemplate.Height = 28
-        Me.dgvLaporanLayanan.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.dgvLaporanLayanan.Size = New System.Drawing.Size(868, 290)
-        Me.dgvLaporanLayanan.TabIndex = 16
-        '
-        'lblTotalLayanan
-        '
-        Me.lblTotalLayanan.Controls.Add(Me.Guna2HtmlLabel33)
-        Me.lblTotalLayanan.Controls.Add(Me.Guna2HtmlLabel34)
-        Me.lblTotalLayanan.Controls.Add(Me.Guna2HtmlLabel35)
-        Me.lblTotalLayanan.Controls.Add(Me.Guna2GradientButton11)
-        Me.lblTotalLayanan.Location = New System.Drawing.Point(7, 413)
-        Me.lblTotalLayanan.Name = "lblTotalLayanan"
-        Me.lblTotalLayanan.Size = New System.Drawing.Size(865, 56)
-        Me.lblTotalLayanan.TabIndex = 34
-        '
-        'Guna2HtmlLabel33
-        '
-        Me.Guna2HtmlLabel33.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel33.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel33.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel33.Location = New System.Drawing.Point(659, 3)
-        Me.Guna2HtmlLabel33.Name = "Guna2HtmlLabel33"
-        Me.Guna2HtmlLabel33.Size = New System.Drawing.Size(97, 34)
-        Me.Guna2HtmlLabel33.TabIndex = 34
-        Me.Guna2HtmlLabel33.Text = "Rp. 0,00"
-        '
-        'Guna2HtmlLabel34
-        '
-        Me.Guna2HtmlLabel34.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel34.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel34.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel34.Location = New System.Drawing.Point(447, 3)
-        Me.Guna2HtmlLabel34.Name = "Guna2HtmlLabel34"
-        Me.Guna2HtmlLabel34.Size = New System.Drawing.Size(196, 34)
-        Me.Guna2HtmlLabel34.TabIndex = 33
-        Me.Guna2HtmlLabel34.Text = "Total Pendapatan"
-        '
-        'Guna2HtmlLabel35
-        '
-        Me.Guna2HtmlLabel35.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel35.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel35.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel35.Location = New System.Drawing.Point(133, 24)
-        Me.Guna2HtmlLabel35.Name = "Guna2HtmlLabel35"
-        Me.Guna2HtmlLabel35.Size = New System.Drawing.Size(3, 2)
-        Me.Guna2HtmlLabel35.TabIndex = 32
-        Me.Guna2HtmlLabel35.Text = Nothing
-        '
-        'Guna2GradientButton11
-        '
-        Me.Guna2GradientButton11.BorderRadius = 8
-        Me.Guna2GradientButton11.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton11.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2GradientButton11.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton11.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2GradientButton11.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.Guna2GradientButton11.FillColor = System.Drawing.Color.Chartreuse
-        Me.Guna2GradientButton11.FillColor2 = System.Drawing.Color.Chartreuse
-        Me.Guna2GradientButton11.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2GradientButton11.ForeColor = System.Drawing.Color.Black
-        Me.Guna2GradientButton11.Image = CType(resources.GetObject("Guna2GradientButton11.Image"), System.Drawing.Image)
-        Me.Guna2GradientButton11.Location = New System.Drawing.Point(10, 5)
-        Me.Guna2GradientButton11.Name = "Guna2GradientButton11"
-        Me.Guna2GradientButton11.Size = New System.Drawing.Size(272, 47)
-        Me.Guna2GradientButton11.TabIndex = 17
-        Me.Guna2GradientButton11.Text = "Cetak Laporan"
-        Me.Guna2GradientButton11.TextOffset = New System.Drawing.Point(2, -2)
-        '
         'FrmReportOrder
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1112, 638)
+        Me.ClientSize = New System.Drawing.Size(1178, 694)
         Me.Controls.Add(Me.pnlContent)
         Me.Controls.Add(Me.pnlSidebar)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
+        Me.MinimumSize = New System.Drawing.Size(1100, 700)
         Me.Name = "FrmReportOrder"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "FrmReportOrder"
         Me.pnlSidebar.ResumeLayout(False)
         Me.pnlContent.ResumeLayout(False)
-        Me.pnlContent.PerformLayout()
         Me.TabLaporan.ResumeLayout(False)
         Me.tabPesanan.ResumeLayout(False)
+        Me.tabPesanan.PerformLayout()
         Me.Guna2Panel1.ResumeLayout(False)
         Me.Guna2Panel1.PerformLayout()
         CType(Me.dgvLaporanPesanan, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Guna2Panel2.ResumeLayout(False)
         Me.Guna2Panel2.PerformLayout()
         Me.tabPembayaran.ResumeLayout(False)
+        Me.Guna2Panel7.ResumeLayout(False)
+        Me.Guna2Panel7.PerformLayout()
+        CType(Me.dgvLaporanPembayaran, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Guna2Panel6.ResumeLayout(False)
+        Me.Guna2Panel6.PerformLayout()
         Me.tabAntarJemput.ResumeLayout(False)
+        Me.Guna2Panel9.ResumeLayout(False)
+        Me.Guna2Panel9.PerformLayout()
+        CType(Me.dgvLaporanAntarJemput, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Guna2Panel8.ResumeLayout(False)
+        Me.Guna2Panel8.PerformLayout()
         Me.tabLayanan.ResumeLayout(False)
+        Me.lblTotalLayanan.ResumeLayout(False)
+        Me.lblTotalLayanan.PerformLayout()
+        CType(Me.dgvLaporanLayanan, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Guna2Panel10.ResumeLayout(False)
+        Me.Guna2Panel10.PerformLayout()
         Me.Guna2CustomGradientPanel1.ResumeLayout(False)
-        Me.Guna2CustomGradientPanel1.PerformLayout()
         Me.Guna2Panel3.ResumeLayout(False)
         Me.Guna2Panel3.PerformLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
@@ -1618,21 +1659,6 @@ Partial Class FrmReportOrder
         Me.TabPage1.ResumeLayout(False)
         Me.Guna2Panel5.ResumeLayout(False)
         Me.Guna2Panel5.PerformLayout()
-        Me.Guna2Panel6.ResumeLayout(False)
-        Me.Guna2Panel6.PerformLayout()
-        CType(Me.dgvLaporanPembayaran, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.Guna2Panel7.ResumeLayout(False)
-        Me.Guna2Panel7.PerformLayout()
-        Me.Guna2Panel8.ResumeLayout(False)
-        Me.Guna2Panel8.PerformLayout()
-        CType(Me.dgvLaporanAntarJemput, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.Guna2Panel9.ResumeLayout(False)
-        Me.Guna2Panel9.PerformLayout()
-        Me.Guna2Panel10.ResumeLayout(False)
-        Me.Guna2Panel10.PerformLayout()
-        CType(Me.dgvLaporanLayanan, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.lblTotalLayanan.ResumeLayout(False)
-        Me.lblTotalLayanan.PerformLayout()
         Me.ResumeLayout(False)
 
     End Sub
@@ -1747,4 +1773,431 @@ Partial Class FrmReportOrder
     Friend WithEvents Guna2HtmlLabel31 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents Guna2HtmlLabel32 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents Guna2GradientButton10 As Guna.UI2.WinForms.Guna2GradientButton
+
+
+    ' ==============================================
+    ' SISTEM CETAK LAPORAN DELICA LAUNDRY
+    ' Berlaku untuk semua halaman laporan
+    ' ==============================================
+
+    Private judulCetak As String = ""
+    Private headerCetak As New List(Of String)
+    Private lebarKolomCetak As New List(Of Integer)
+    Private dataCetak As New List(Of List(Of String))
+
+    Private indeksBarisCetak As Integer = 0
+    Private nomorHalamanCetak As Integer = 1
+
+
+    ' ==============================================
+    ' FUNGSI UTAMA CETAK LAPORAN
+    ' ==============================================
+
+
+    Private Sub CetakDataLaporan(
+    dgv As DataGridView,
+    judul As String
+)
+
+        If dgv Is Nothing Then Return
+
+        headerCetak.Clear()
+        lebarKolomCetak.Clear()
+        dataCetak.Clear()
+
+        judulCetak = judul
+
+        ' Mengambil semua kolom yang terlihat
+        Dim daftarKolom As New List(Of DataGridViewColumn)
+
+        For Each kolom As DataGridViewColumn In dgv.Columns
+            If kolom.Visible Then
+                daftarKolom.Add(kolom)
+            End If
+        Next
+
+        ' Urutkan kolom sesuai tampilan DataGridView
+        daftarKolom.Sort(
+        Function(a, b) a.DisplayIndex.CompareTo(b.DisplayIndex)
+    )
+
+        If daftarKolom.Count = 0 Then
+            MessageBox.Show(
+            "Tidak ada kolom laporan untuk dicetak.",
+            "Informasi",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Information
+        )
+            Return
+        End If
+
+        ' Simpan nama dan lebar kolom
+        For Each kolom As DataGridViewColumn In daftarKolom
+            headerCetak.Add(kolom.HeaderText)
+            lebarKolomCetak.Add(Math.Max(40, kolom.Width))
+        Next
+
+        ' Mengambil baris yang ditampilkan
+        For Each baris As DataGridViewRow In dgv.Rows
+
+            If baris.IsNewRow OrElse Not baris.Visible Then
+                Continue For
+            End If
+
+            Dim isiBaris As New List(Of String)
+
+            For Each kolom As DataGridViewColumn In daftarKolom
+
+                Dim nilai As Object =
+                baris.Cells(kolom.Index).FormattedValue
+
+                Dim teksNilai As String = ""
+
+                If nilai IsNot Nothing Then
+                    teksNilai = nilai.ToString()
+                End If
+
+                isiBaris.Add(teksNilai)
+
+            Next
+
+            dataCetak.Add(isiBaris)
+
+        Next
+
+        If dataCetak.Count = 0 Then
+            MessageBox.Show(
+            "Tidak ada data laporan untuk dicetak.",
+            "Informasi",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Information
+        )
+            Return
+        End If
+
+        ' Reset halaman sebelum mencetak
+        indeksBarisCetak = 0
+        nomorHalamanCetak = 1
+
+        Try
+            Using dokumen As New System.Drawing.Printing.PrintDocument()
+
+                dokumen.DocumentName = "Delica Laundry - " & judulCetak
+                dokumen.DefaultPageSettings.Landscape = True
+
+                dokumen.DefaultPageSettings.PaperSize =
+                New System.Drawing.Printing.PaperSize(
+                    "A4", 1169, 827
+                )
+
+                dokumen.DefaultPageSettings.Margins =
+                New System.Drawing.Printing.Margins(
+                    40, 40, 40, 40
+                )
+
+                ' Menghubungkan proses cetak
+                AddHandler dokumen.PrintPage,
+                AddressOf CetakHalamanLaporan
+
+                ' Reset setiap kali dokumen dicetak/preview
+                AddHandler dokumen.BeginPrint,
+                Sub(s, args)
+                    indeksBarisCetak = 0
+                    nomorHalamanCetak = 1
+                End Sub
+
+                Using preview As New PrintPreviewDialog()
+
+                    preview.Document = dokumen
+                    preview.Text = "Print Preview - " & judulCetak
+                    preview.WindowState = FormWindowState.Maximized
+                    preview.UseAntiAlias = True
+
+                    preview.ShowDialog(Me)
+
+                End Using
+
+                RemoveHandler dokumen.PrintPage,
+                AddressOf CetakHalamanLaporan
+
+            End Using
+
+        Catch ex As Exception
+
+            MessageBox.Show(
+            "Gagal membuka Print Preview: " & ex.Message,
+            "Kesalahan Cetak",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Error
+        )
+
+        End Try
+
+    End Sub
+
+
+
+    ' ==============================================
+    ' MENGGAMBAR HALAMAN CETAK
+    ' ==============================================
+
+    Private Sub CetakHalamanLaporan(
+    sender As Object,
+    e As System.Drawing.Printing.PrintPageEventArgs
+)
+
+        Dim g As Graphics = e.Graphics
+        Dim area As Rectangle = e.MarginBounds
+
+        Using fontJudul As New Font(
+        "Arial", 15, FontStyle.Bold
+    ),
+    fontSubjudul As New Font(
+        "Arial", 11, FontStyle.Bold
+    ),
+    fontIsi As New Font(
+        "Arial", 8, FontStyle.Regular
+    ),
+    fontHeader As New Font(
+        "Arial", 8, FontStyle.Bold
+    ),
+    pena As New Pen(Color.Gray)
+
+            Dim y As Integer = area.Top
+
+            ' HEADER PERUSAHAAN
+            Dim formatTengah As New StringFormat()
+            formatTengah.Alignment = StringAlignment.Center
+
+            g.DrawString(
+            "DELICA LAUNDRY SERVICES",
+            fontJudul,
+            Brushes.Black,
+            New RectangleF(
+                area.Left, y,
+                area.Width, 30
+            ),
+            formatTengah
+        )
+
+            y += 32
+
+            ' JUDUL LAPORAN
+            g.DrawString(
+            judulCetak.ToUpper(),
+            fontSubjudul,
+            Brushes.Black,
+            New RectangleF(
+                area.Left, y,
+                area.Width, 25
+            ),
+            formatTengah
+        )
+
+            y += 30
+
+            ' INFORMASI LAPORAN
+            g.DrawString(
+            "Tanggal Cetak: " &
+            DateTime.Now.ToString("dd/MM/yyyy HH:mm"),
+            fontIsi,
+            Brushes.Black,
+            area.Left,
+            y
+        )
+
+            y += 18
+
+            g.DrawString(
+            "Jumlah Data: " & dataCetak.Count.ToString(),
+            fontIsi,
+            Brushes.Black,
+            area.Left,
+            y
+        )
+
+            y += 25
+
+            g.DrawLine(
+            Pens.Black,
+            area.Left, y,
+            area.Right, y
+        )
+
+            y += 12
+
+            ' HITUNG PROPORSI LEBAR KOLOM
+            Dim totalLebar As Integer = 0
+
+            For Each w As Integer In lebarKolomCetak
+                totalLebar += w
+            Next
+
+            If totalLebar <= 0 Then Return
+
+            Dim lebarCetak As New List(Of Integer)
+            Dim sisaLebar As Integer = area.Width
+
+            For i As Integer = 0 To lebarKolomCetak.Count - 1
+
+                Dim w As Integer
+
+                If i = lebarKolomCetak.Count - 1 Then
+
+                    w = sisaLebar
+
+                Else
+
+                    w = CInt(
+                    Math.Floor(
+                        CDbl(lebarKolomCetak(i)) /
+                        totalLebar * area.Width
+                    )
+                )
+
+                    sisaLebar -= w
+
+                End If
+
+                lebarCetak.Add(w)
+
+            Next
+
+            ' FORMAT TEKS DALAM SEL
+            Dim formatSel As New StringFormat()
+            formatSel.Alignment = StringAlignment.Near
+            formatSel.LineAlignment = StringAlignment.Center
+            formatSel.Trimming = StringTrimming.EllipsisCharacter
+
+            ' HEADER TABEL
+            Dim x As Integer = area.Left
+            Dim tinggiHeader As Integer = 32
+
+            For i As Integer = 0 To headerCetak.Count - 1
+
+                Dim kotak As New Rectangle(
+                x, y,
+                lebarCetak(i),
+                tinggiHeader
+            )
+
+                g.FillRectangle(
+                Brushes.LightGray,
+                kotak
+            )
+
+                g.DrawRectangle(pena, kotak)
+
+                Dim kotakTeks As New RectangleF(
+                x + 4, y + 2,
+                Math.Max(1, lebarCetak(i) - 8),
+                tinggiHeader - 4
+            )
+
+                g.DrawString(
+                headerCetak(i),
+                fontHeader,
+                Brushes.Black,
+                kotakTeks,
+                formatSel
+            )
+
+                x += lebarCetak(i)
+
+            Next
+
+            y += tinggiHeader
+
+            ' ISI TABEL
+            Dim batasBawah As Integer = area.Bottom - 35
+
+            While indeksBarisCetak < dataCetak.Count
+
+                Dim baris = dataCetak(indeksBarisCetak)
+                Dim tinggiBaris As Integer = 26
+
+                ' Sesuaikan tinggi dengan teks
+                For i As Integer = 0 To baris.Count - 1
+
+                    Dim ukuran As SizeF =
+                    g.MeasureString(
+                        baris(i),
+                        fontIsi,
+                        Math.Max(1, lebarCetak(i) - 8)
+                    )
+
+                    tinggiBaris = Math.Max(
+                    tinggiBaris,
+                    CInt(Math.Ceiling(ukuran.Height)) + 8
+                )
+
+                Next
+
+                tinggiBaris = Math.Min(tinggiBaris, 120)
+
+                ' Jika penuh, lanjut halaman berikutnya
+                If y + tinggiBaris > batasBawah Then
+                    Exit While
+                End If
+
+                x = area.Left
+
+                For i As Integer = 0 To baris.Count - 1
+
+                    Dim kotak As New Rectangle(
+                    x, y,
+                    lebarCetak(i),
+                    tinggiBaris
+                )
+
+                    g.DrawRectangle(pena, kotak)
+
+                    Dim kotakTeks As New RectangleF(
+                    x + 4, y + 2,
+                    Math.Max(1, lebarCetak(i) - 8),
+                    tinggiBaris - 4
+                )
+
+                    g.DrawString(
+                    baris(i),
+                    fontIsi,
+                    Brushes.Black,
+                    kotakTeks,
+                    formatSel
+                )
+
+                    x += lebarCetak(i)
+
+                Next
+
+                y += tinggiBaris
+                indeksBarisCetak += 1
+
+            End While
+
+            ' FOOTER NOMOR HALAMAN
+            g.DrawString(
+            "Halaman " & nomorHalamanCetak.ToString(),
+            fontIsi,
+            Brushes.Black,
+            area.Left,
+            area.Bottom - 20
+        )
+
+            ' PAGINATION
+            If indeksBarisCetak < dataCetak.Count Then
+
+                e.HasMorePages = True
+                nomorHalamanCetak += 1
+
+            Else
+
+                e.HasMorePages = False
+
+            End If
+
+        End Using
+
+    End Sub
+
 End Class
