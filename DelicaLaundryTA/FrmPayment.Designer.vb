@@ -27,10 +27,10 @@ Partial Class FrmPayment
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.pnlSidebarServices = New Guna.UI2.WinForms.Guna2CustomGradientPanel()
+        Me.Guna2ImageButton1 = New Guna.UI2.WinForms.Guna2ImageButton()
         Me.btnAntarJemput = New Guna.UI2.WinForms.Guna2Button()
         Me.Guna2Button7 = New Guna.UI2.WinForms.Guna2Button()
-        Me.Guna2ImageButton1 = New Guna.UI2.WinForms.Guna2ImageButton()
-        Me.Guna2TileButton1 = New Guna.UI2.WinForms.Guna2TileButton()
+        Me.btnLogout = New Guna.UI2.WinForms.Guna2TileButton()
         Me.Guna2Button6 = New Guna.UI2.WinForms.Guna2Button()
         Me.Guna2Button5 = New Guna.UI2.WinForms.Guna2Button()
         Me.btnMasterUser = New Guna.UI2.WinForms.Guna2Button()
@@ -54,6 +54,8 @@ Partial Class FrmPayment
         Me.Guna2HtmlLabel8 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2HtmlLabel6 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.grpCustomerForm = New Guna.UI2.WinForms.Guna2GroupBox()
+        Me.txtPaymentMethod = New Guna.UI2.WinForms.Guna2TextBox()
+        Me.txtNoPesanan = New Guna.UI2.WinForms.Guna2TextBox()
         Me.lblPaymentStatusValue = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.numPaymentAmount = New Guna.UI2.WinForms.Guna2NumericUpDown()
         Me.txtTotalPaid = New Guna.UI2.WinForms.Guna2TextBox()
@@ -62,8 +64,6 @@ Partial Class FrmPayment
         Me.Guna2HtmlLabel12 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2HtmlLabel11 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2HtmlLabel7 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.cmbOrderNo = New Guna.UI2.WinForms.Guna2ComboBox()
-        Me.cmbPaymentMethod = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.dtpPaymentDate = New Guna.UI2.WinForms.Guna2DateTimePicker()
         Me.Guna2HtmlLabel9 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2HtmlLabel2 = New Guna.UI2.WinForms.Guna2HtmlLabel()
@@ -77,9 +77,9 @@ Partial Class FrmPayment
         Me.Guna2HtmlLabel4 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2HtmlLabel5 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.pnlSearchCustomer = New Guna.UI2.WinForms.Guna2Panel()
-        Me.txtSearchPayment = New Guna.UI2.WinForms.Guna2TextBox()
+        Me.txtCari = New Guna.UI2.WinForms.Guna2TextBox()
         Me.Guna2HtmlLabel10 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.btnSearchPayment = New Guna.UI2.WinForms.Guna2GradientButton()
+        Me.btnCari = New Guna.UI2.WinForms.Guna2GradientButton()
         Me.pnlSidebarServices.SuspendLayout()
         Me.pnlPaymentForm.SuspendLayout()
         CType(Me.dgvPayment, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -91,10 +91,10 @@ Partial Class FrmPayment
         '
         'pnlSidebarServices
         '
+        Me.pnlSidebarServices.Controls.Add(Me.Guna2ImageButton1)
         Me.pnlSidebarServices.Controls.Add(Me.btnAntarJemput)
         Me.pnlSidebarServices.Controls.Add(Me.Guna2Button7)
-        Me.pnlSidebarServices.Controls.Add(Me.Guna2ImageButton1)
-        Me.pnlSidebarServices.Controls.Add(Me.Guna2TileButton1)
+        Me.pnlSidebarServices.Controls.Add(Me.btnLogout)
         Me.pnlSidebarServices.Controls.Add(Me.Guna2Button6)
         Me.pnlSidebarServices.Controls.Add(Me.Guna2Button5)
         Me.pnlSidebarServices.Controls.Add(Me.btnMasterUser)
@@ -109,6 +109,22 @@ Partial Class FrmPayment
         Me.pnlSidebarServices.Name = "pnlSidebarServices"
         Me.pnlSidebarServices.Size = New System.Drawing.Size(200, 730)
         Me.pnlSidebarServices.TabIndex = 1
+        '
+        'Guna2ImageButton1
+        '
+        Me.Guna2ImageButton1.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2ImageButton1.CheckedState.ImageSize = New System.Drawing.Size(64, 64)
+        Me.Guna2ImageButton1.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Guna2ImageButton1.HoverState.ImageSize = New System.Drawing.Size(64, 64)
+        Me.Guna2ImageButton1.Image = CType(resources.GetObject("Guna2ImageButton1.Image"), System.Drawing.Image)
+        Me.Guna2ImageButton1.ImageOffset = New System.Drawing.Point(0, 0)
+        Me.Guna2ImageButton1.ImageRotate = 0!
+        Me.Guna2ImageButton1.ImageSize = New System.Drawing.Size(120, 120)
+        Me.Guna2ImageButton1.Location = New System.Drawing.Point(0, 0)
+        Me.Guna2ImageButton1.Name = "Guna2ImageButton1"
+        Me.Guna2ImageButton1.PressedState.ImageSize = New System.Drawing.Size(64, 64)
+        Me.Guna2ImageButton1.Size = New System.Drawing.Size(200, 111)
+        Me.Guna2ImageButton1.TabIndex = 11
         '
         'btnAntarJemput
         '
@@ -146,38 +162,24 @@ Partial Class FrmPayment
         Me.Guna2Button7.Text = "Laporan"
         Me.Guna2Button7.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
         '
-        'Guna2ImageButton1
+        'btnLogout
         '
-        Me.Guna2ImageButton1.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2ImageButton1.CheckedState.ImageSize = New System.Drawing.Size(64, 64)
-        Me.Guna2ImageButton1.HoverState.ImageSize = New System.Drawing.Size(64, 64)
-        Me.Guna2ImageButton1.Image = CType(resources.GetObject("Guna2ImageButton1.Image"), System.Drawing.Image)
-        Me.Guna2ImageButton1.ImageOffset = New System.Drawing.Point(0, 0)
-        Me.Guna2ImageButton1.ImageRotate = 0!
-        Me.Guna2ImageButton1.ImageSize = New System.Drawing.Size(120, 120)
-        Me.Guna2ImageButton1.Location = New System.Drawing.Point(26, 8)
-        Me.Guna2ImageButton1.Name = "Guna2ImageButton1"
-        Me.Guna2ImageButton1.PressedState.ImageSize = New System.Drawing.Size(64, 64)
-        Me.Guna2ImageButton1.Size = New System.Drawing.Size(144, 111)
-        Me.Guna2ImageButton1.TabIndex = 7
-        '
-        'Guna2TileButton1
-        '
-        Me.Guna2TileButton1.AutoRoundedCorners = True
-        Me.Guna2TileButton1.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2TileButton1.BorderColor = System.Drawing.Color.Transparent
-        Me.Guna2TileButton1.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2TileButton1.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2TileButton1.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2TileButton1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.Guna2TileButton1.FillColor = System.Drawing.Color.White
-        Me.Guna2TileButton1.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        Me.Guna2TileButton1.ForeColor = System.Drawing.Color.Black
-        Me.Guna2TileButton1.Location = New System.Drawing.Point(11, 594)
-        Me.Guna2TileButton1.Name = "Guna2TileButton1"
-        Me.Guna2TileButton1.Size = New System.Drawing.Size(180, 45)
-        Me.Guna2TileButton1.TabIndex = 6
-        Me.Guna2TileButton1.Text = "Logout"
+        Me.btnLogout.AutoRoundedCorners = True
+        Me.btnLogout.BackColor = System.Drawing.Color.Red
+        Me.btnLogout.BorderColor = System.Drawing.Color.Transparent
+        Me.btnLogout.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnLogout.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnLogout.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnLogout.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnLogout.Dock = System.Windows.Forms.DockStyle.Bottom
+        Me.btnLogout.FillColor = System.Drawing.Color.Transparent
+        Me.btnLogout.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnLogout.ForeColor = System.Drawing.Color.Black
+        Me.btnLogout.Location = New System.Drawing.Point(0, 685)
+        Me.btnLogout.Name = "btnLogout"
+        Me.btnLogout.Size = New System.Drawing.Size(200, 45)
+        Me.btnLogout.TabIndex = 6
+        Me.btnLogout.Text = "Logout"
         '
         'Guna2Button6
         '
@@ -268,7 +270,7 @@ Partial Class FrmPayment
         Me.btnMasterCustomer.PressedColor = System.Drawing.Color.LightSkyBlue
         Me.btnMasterCustomer.Size = New System.Drawing.Size(200, 45)
         Me.btnMasterCustomer.TabIndex = 1
-        Me.btnMasterCustomer.Text = "Pesanan Pelanggan"
+        Me.btnMasterCustomer.Text = "Master Pelanggan"
         Me.btnMasterCustomer.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
         '
         'Guna2Button1
@@ -476,6 +478,8 @@ Partial Class FrmPayment
         '
         'grpCustomerForm
         '
+        Me.grpCustomerForm.Controls.Add(Me.txtPaymentMethod)
+        Me.grpCustomerForm.Controls.Add(Me.txtNoPesanan)
         Me.grpCustomerForm.Controls.Add(Me.lblPaymentStatusValue)
         Me.grpCustomerForm.Controls.Add(Me.numPaymentAmount)
         Me.grpCustomerForm.Controls.Add(Me.txtTotalPaid)
@@ -484,8 +488,6 @@ Partial Class FrmPayment
         Me.grpCustomerForm.Controls.Add(Me.Guna2HtmlLabel12)
         Me.grpCustomerForm.Controls.Add(Me.Guna2HtmlLabel11)
         Me.grpCustomerForm.Controls.Add(Me.Guna2HtmlLabel7)
-        Me.grpCustomerForm.Controls.Add(Me.cmbOrderNo)
-        Me.grpCustomerForm.Controls.Add(Me.cmbPaymentMethod)
         Me.grpCustomerForm.Controls.Add(Me.dtpPaymentDate)
         Me.grpCustomerForm.Controls.Add(Me.Guna2HtmlLabel9)
         Me.grpCustomerForm.Controls.Add(Me.Guna2HtmlLabel2)
@@ -505,6 +507,52 @@ Partial Class FrmPayment
         Me.grpCustomerForm.Size = New System.Drawing.Size(831, 303)
         Me.grpCustomerForm.TabIndex = 10
         Me.grpCustomerForm.Text = "Form Data Layanan"
+        '
+        'txtPaymentMethod
+        '
+        Me.txtPaymentMethod.BackColor = System.Drawing.Color.Gainsboro
+        Me.txtPaymentMethod.BorderColor = System.Drawing.Color.Navy
+        Me.txtPaymentMethod.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtPaymentMethod.DefaultText = ""
+        Me.txtPaymentMethod.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.txtPaymentMethod.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.txtPaymentMethod.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtPaymentMethod.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtPaymentMethod.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtPaymentMethod.Font = New System.Drawing.Font("Segoe UI", 8.0!)
+        Me.txtPaymentMethod.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtPaymentMethod.Location = New System.Drawing.Point(171, 195)
+        Me.txtPaymentMethod.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.txtPaymentMethod.Name = "txtPaymentMethod"
+        Me.txtPaymentMethod.PlaceholderForeColor = System.Drawing.Color.White
+        Me.txtPaymentMethod.PlaceholderText = ""
+        Me.txtPaymentMethod.ReadOnly = True
+        Me.txtPaymentMethod.SelectedText = ""
+        Me.txtPaymentMethod.Size = New System.Drawing.Size(220, 29)
+        Me.txtPaymentMethod.TabIndex = 41
+        '
+        'txtNoPesanan
+        '
+        Me.txtNoPesanan.BackColor = System.Drawing.Color.Gainsboro
+        Me.txtNoPesanan.BorderColor = System.Drawing.Color.Navy
+        Me.txtNoPesanan.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtNoPesanan.DefaultText = ""
+        Me.txtNoPesanan.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.txtNoPesanan.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.txtNoPesanan.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtNoPesanan.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtNoPesanan.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtNoPesanan.Font = New System.Drawing.Font("Segoe UI", 8.0!)
+        Me.txtNoPesanan.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtNoPesanan.Location = New System.Drawing.Point(171, 84)
+        Me.txtNoPesanan.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.txtNoPesanan.Name = "txtNoPesanan"
+        Me.txtNoPesanan.PlaceholderForeColor = System.Drawing.Color.White
+        Me.txtNoPesanan.PlaceholderText = ""
+        Me.txtNoPesanan.ReadOnly = True
+        Me.txtNoPesanan.SelectedText = ""
+        Me.txtNoPesanan.Size = New System.Drawing.Size(220, 29)
+        Me.txtNoPesanan.TabIndex = 40
         '
         'lblPaymentStatusValue
         '
@@ -619,36 +667,6 @@ Partial Class FrmPayment
         Me.Guna2HtmlLabel7.Size = New System.Drawing.Size(101, 23)
         Me.Guna2HtmlLabel7.TabIndex = 30
         Me.Guna2HtmlLabel7.Text = "Total Tagihan"
-        '
-        'cmbOrderNo
-        '
-        Me.cmbOrderNo.BackColor = System.Drawing.Color.Transparent
-        Me.cmbOrderNo.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
-        Me.cmbOrderNo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cmbOrderNo.FocusedColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.cmbOrderNo.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.cmbOrderNo.Font = New System.Drawing.Font("Segoe UI", 10.0!)
-        Me.cmbOrderNo.ForeColor = System.Drawing.Color.FromArgb(CType(CType(68, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(112, Byte), Integer))
-        Me.cmbOrderNo.ItemHeight = 30
-        Me.cmbOrderNo.Location = New System.Drawing.Point(171, 80)
-        Me.cmbOrderNo.Name = "cmbOrderNo"
-        Me.cmbOrderNo.Size = New System.Drawing.Size(220, 36)
-        Me.cmbOrderNo.TabIndex = 29
-        '
-        'cmbPaymentMethod
-        '
-        Me.cmbPaymentMethod.BackColor = System.Drawing.Color.Transparent
-        Me.cmbPaymentMethod.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
-        Me.cmbPaymentMethod.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cmbPaymentMethod.FocusedColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.cmbPaymentMethod.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.cmbPaymentMethod.Font = New System.Drawing.Font("Segoe UI", 10.0!)
-        Me.cmbPaymentMethod.ForeColor = System.Drawing.Color.FromArgb(CType(CType(68, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(112, Byte), Integer))
-        Me.cmbPaymentMethod.ItemHeight = 30
-        Me.cmbPaymentMethod.Location = New System.Drawing.Point(171, 196)
-        Me.cmbPaymentMethod.Name = "cmbPaymentMethod"
-        Me.cmbPaymentMethod.Size = New System.Drawing.Size(220, 36)
-        Me.cmbPaymentMethod.TabIndex = 28
         '
         'dtpPaymentDate
         '
@@ -846,33 +864,33 @@ Partial Class FrmPayment
         'pnlSearchCustomer
         '
         Me.pnlSearchCustomer.BackColor = System.Drawing.Color.CornflowerBlue
-        Me.pnlSearchCustomer.Controls.Add(Me.txtSearchPayment)
+        Me.pnlSearchCustomer.Controls.Add(Me.txtCari)
         Me.pnlSearchCustomer.Controls.Add(Me.Guna2HtmlLabel10)
-        Me.pnlSearchCustomer.Controls.Add(Me.btnSearchPayment)
+        Me.pnlSearchCustomer.Controls.Add(Me.btnCari)
         Me.pnlSearchCustomer.Location = New System.Drawing.Point(14, 447)
         Me.pnlSearchCustomer.Name = "pnlSearchCustomer"
         Me.pnlSearchCustomer.Size = New System.Drawing.Size(832, 33)
         Me.pnlSearchCustomer.TabIndex = 11
         '
-        'txtSearchPayment
+        'txtCari
         '
-        Me.txtSearchPayment.BorderRadius = 6
-        Me.txtSearchPayment.Cursor = System.Windows.Forms.Cursors.IBeam
-        Me.txtSearchPayment.DefaultText = ""
-        Me.txtSearchPayment.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
-        Me.txtSearchPayment.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
-        Me.txtSearchPayment.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.txtSearchPayment.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.txtSearchPayment.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtSearchPayment.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        Me.txtSearchPayment.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtSearchPayment.Location = New System.Drawing.Point(123, 3)
-        Me.txtSearchPayment.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
-        Me.txtSearchPayment.Name = "txtSearchPayment"
-        Me.txtSearchPayment.PlaceholderText = "Cari ID, nama, atau nomor telepon..."
-        Me.txtSearchPayment.SelectedText = ""
-        Me.txtSearchPayment.Size = New System.Drawing.Size(544, 26)
-        Me.txtSearchPayment.TabIndex = 23
+        Me.txtCari.BorderRadius = 6
+        Me.txtCari.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtCari.DefaultText = ""
+        Me.txtCari.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.txtCari.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.txtCari.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtCari.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtCari.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtCari.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.txtCari.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtCari.Location = New System.Drawing.Point(123, 3)
+        Me.txtCari.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.txtCari.Name = "txtCari"
+        Me.txtCari.PlaceholderText = "Cari ID, nama, atau nomor telepon..."
+        Me.txtCari.SelectedText = ""
+        Me.txtCari.Size = New System.Drawing.Size(544, 26)
+        Me.txtCari.TabIndex = 23
         '
         'Guna2HtmlLabel10
         '
@@ -885,24 +903,24 @@ Partial Class FrmPayment
         Me.Guna2HtmlLabel10.TabIndex = 21
         Me.Guna2HtmlLabel10.Text = "Cari Pelanggan"
         '
-        'btnSearchPayment
+        'btnCari
         '
-        Me.btnSearchPayment.BorderRadius = 8
-        Me.btnSearchPayment.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.btnSearchPayment.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.btnSearchPayment.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnSearchPayment.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnSearchPayment.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.btnSearchPayment.FillColor = System.Drawing.Color.Chartreuse
-        Me.btnSearchPayment.FillColor2 = System.Drawing.Color.Chartreuse
-        Me.btnSearchPayment.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnSearchPayment.ForeColor = System.Drawing.Color.Black
-        Me.btnSearchPayment.Location = New System.Drawing.Point(678, 3)
-        Me.btnSearchPayment.Name = "btnSearchPayment"
-        Me.btnSearchPayment.Size = New System.Drawing.Size(76, 26)
-        Me.btnSearchPayment.TabIndex = 21
-        Me.btnSearchPayment.Text = "Cari"
-        Me.btnSearchPayment.TextOffset = New System.Drawing.Point(0, -2)
+        Me.btnCari.BorderRadius = 8
+        Me.btnCari.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnCari.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnCari.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnCari.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnCari.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnCari.FillColor = System.Drawing.Color.Chartreuse
+        Me.btnCari.FillColor2 = System.Drawing.Color.Chartreuse
+        Me.btnCari.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnCari.ForeColor = System.Drawing.Color.Black
+        Me.btnCari.Location = New System.Drawing.Point(678, 3)
+        Me.btnCari.Name = "btnCari"
+        Me.btnCari.Size = New System.Drawing.Size(76, 26)
+        Me.btnCari.TabIndex = 21
+        Me.btnCari.Text = "Cari"
+        Me.btnCari.TextOffset = New System.Drawing.Point(0, -2)
         '
         'FrmPayment
         '
@@ -930,8 +948,7 @@ Partial Class FrmPayment
 
     Friend WithEvents pnlSidebarServices As Guna.UI2.WinForms.Guna2CustomGradientPanel
     Friend WithEvents Guna2Button7 As Guna.UI2.WinForms.Guna2Button
-    Friend WithEvents Guna2ImageButton1 As Guna.UI2.WinForms.Guna2ImageButton
-    Friend WithEvents Guna2TileButton1 As Guna.UI2.WinForms.Guna2TileButton
+    Friend WithEvents btnLogout As Guna.UI2.WinForms.Guna2TileButton
     Friend WithEvents Guna2Button6 As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents Guna2Button5 As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents btnMasterUser As Guna.UI2.WinForms.Guna2Button
@@ -954,17 +971,15 @@ Partial Class FrmPayment
     Friend WithEvents Guna2HtmlLabel4 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents Guna2HtmlLabel5 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents pnlSearchCustomer As Guna.UI2.WinForms.Guna2Panel
-    Friend WithEvents txtSearchPayment As Guna.UI2.WinForms.Guna2TextBox
+    Friend WithEvents txtCari As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents Guna2HtmlLabel10 As Guna.UI2.WinForms.Guna2HtmlLabel
-    Friend WithEvents btnSearchPayment As Guna.UI2.WinForms.Guna2GradientButton
+    Friend WithEvents btnCari As Guna.UI2.WinForms.Guna2GradientButton
     Friend WithEvents Guna2HtmlLabel9 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents Guna2HtmlLabel2 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents dtpPaymentDate As Guna.UI2.WinForms.Guna2DateTimePicker
-    Friend WithEvents cmbPaymentMethod As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents Guna2HtmlLabel12 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents Guna2HtmlLabel11 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents Guna2HtmlLabel7 As Guna.UI2.WinForms.Guna2HtmlLabel
-    Friend WithEvents cmbOrderNo As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents Guna2HtmlLabel14 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents txtGrandTotal As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents txtTotalPaid As Guna.UI2.WinForms.Guna2TextBox
@@ -982,4 +997,7 @@ Partial Class FrmPayment
     Friend WithEvents lblPaymentSystemStatus As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents lblTotalPayment As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents btnAntarJemput As Guna.UI2.WinForms.Guna2Button
+    Friend WithEvents Guna2ImageButton1 As Guna.UI2.WinForms.Guna2ImageButton
+    Friend WithEvents txtNoPesanan As Guna.UI2.WinForms.Guna2TextBox
+    Friend WithEvents txtPaymentMethod As Guna.UI2.WinForms.Guna2TextBox
 End Class

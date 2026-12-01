@@ -33,7 +33,7 @@ Partial Class FrmServices
         Me.Guna2Button2 = New Guna.UI2.WinForms.Guna2Button()
         Me.Guna2Button7 = New Guna.UI2.WinForms.Guna2Button()
         Me.Guna2ImageButton1 = New Guna.UI2.WinForms.Guna2ImageButton()
-        Me.Guna2TileButton1 = New Guna.UI2.WinForms.Guna2TileButton()
+        Me.btnLogout = New Guna.UI2.WinForms.Guna2TileButton()
         Me.Guna2Button6 = New Guna.UI2.WinForms.Guna2Button()
         Me.btnMasterUser = New Guna.UI2.WinForms.Guna2Button()
         Me.btnMasterService = New Guna.UI2.WinForms.Guna2Button()
@@ -43,10 +43,6 @@ Partial Class FrmServices
         Me.lblDelicaLaundryServices = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2HtmlLabel2 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2CustomGradientPanel4 = New Guna.UI2.WinForms.Guna2CustomGradientPanel()
-        Me.pnlSearchService = New Guna.UI2.WinForms.Guna2Panel()
-        Me.txtSearchService = New Guna.UI2.WinForms.Guna2TextBox()
-        Me.Guna2HtmlLabel10 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.btnSearchService = New Guna.UI2.WinForms.Guna2GradientButton()
         Me.grpServiceForm = New Guna.UI2.WinForms.Guna2GroupBox()
         Me.txtServiceName = New Guna.UI2.WinForms.Guna2TextBox()
         Me.btnResetService = New Guna.UI2.WinForms.Guna2GradientButton()
@@ -67,19 +63,23 @@ Partial Class FrmServices
         Me.Guna2HtmlLabel6 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2HtmlLabel5 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.pnlContent = New Guna.UI2.WinForms.Guna2CustomGradientPanel()
-        Me.Guna2DataGridView1 = New Guna.UI2.WinForms.Guna2DataGridView()
         Me.Guna2HtmlLabel1 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.dgvServices = New Guna.UI2.WinForms.Guna2DataGridView()
+        Me.btnCari = New Guna.UI2.WinForms.Guna2GradientButton()
+        Me.txtCari = New Guna.UI2.WinForms.Guna2TextBox()
+        Me.pnlSearchService = New Guna.UI2.WinForms.Guna2Panel()
+        Me.Guna2HtmlLabel10 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Panel3.SuspendLayout()
         Me.pnlSidebarServices.SuspendLayout()
         Me.pnlHeaderServices.SuspendLayout()
         Me.Guna2CustomGradientPanel4.SuspendLayout()
-        Me.pnlSearchService.SuspendLayout()
         Me.grpServiceForm.SuspendLayout()
         CType(Me.numExpressFee, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.numEstimatedDays, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.numUnitPrice, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.pnlContent.SuspendLayout()
-        CType(Me.Guna2DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.dgvServices, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.pnlSearchService.SuspendLayout()
         Me.SuspendLayout()
         '
         'Panel3
@@ -105,7 +105,7 @@ Partial Class FrmServices
         Me.pnlSidebarServices.Controls.Add(Me.Guna2Button2)
         Me.pnlSidebarServices.Controls.Add(Me.Guna2Button7)
         Me.pnlSidebarServices.Controls.Add(Me.Guna2ImageButton1)
-        Me.pnlSidebarServices.Controls.Add(Me.Guna2TileButton1)
+        Me.pnlSidebarServices.Controls.Add(Me.btnLogout)
         Me.pnlSidebarServices.Controls.Add(Me.Guna2Button6)
         Me.pnlSidebarServices.Controls.Add(Me.btnMasterUser)
         Me.pnlSidebarServices.Controls.Add(Me.btnMasterService)
@@ -190,23 +190,24 @@ Partial Class FrmServices
         Me.Guna2ImageButton1.Size = New System.Drawing.Size(144, 111)
         Me.Guna2ImageButton1.TabIndex = 7
         '
-        'Guna2TileButton1
+        'btnLogout
         '
-        Me.Guna2TileButton1.AutoRoundedCorners = True
-        Me.Guna2TileButton1.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2TileButton1.BorderColor = System.Drawing.Color.Transparent
-        Me.Guna2TileButton1.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2TileButton1.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2TileButton1.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2TileButton1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.Guna2TileButton1.FillColor = System.Drawing.Color.White
-        Me.Guna2TileButton1.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        Me.Guna2TileButton1.ForeColor = System.Drawing.Color.Black
-        Me.Guna2TileButton1.Location = New System.Drawing.Point(12, 576)
-        Me.Guna2TileButton1.Name = "Guna2TileButton1"
-        Me.Guna2TileButton1.Size = New System.Drawing.Size(180, 45)
-        Me.Guna2TileButton1.TabIndex = 6
-        Me.Guna2TileButton1.Text = "Logout"
+        Me.btnLogout.AutoRoundedCorners = True
+        Me.btnLogout.BackColor = System.Drawing.Color.Red
+        Me.btnLogout.BorderColor = System.Drawing.Color.Transparent
+        Me.btnLogout.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnLogout.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnLogout.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnLogout.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnLogout.Dock = System.Windows.Forms.DockStyle.Bottom
+        Me.btnLogout.FillColor = System.Drawing.Color.Transparent
+        Me.btnLogout.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnLogout.ForeColor = System.Drawing.Color.Black
+        Me.btnLogout.Location = New System.Drawing.Point(0, 599)
+        Me.btnLogout.Name = "btnLogout"
+        Me.btnLogout.Size = New System.Drawing.Size(200, 45)
+        Me.btnLogout.TabIndex = 6
+        Me.btnLogout.Text = "Logout"
         '
         'Guna2Button6
         '
@@ -349,67 +350,6 @@ Partial Class FrmServices
         Me.Guna2CustomGradientPanel4.Name = "Guna2CustomGradientPanel4"
         Me.Guna2CustomGradientPanel4.Size = New System.Drawing.Size(828, 566)
         Me.Guna2CustomGradientPanel4.TabIndex = 4
-        '
-        'pnlSearchService
-        '
-        Me.pnlSearchService.BackColor = System.Drawing.Color.CornflowerBlue
-        Me.pnlSearchService.Controls.Add(Me.txtSearchService)
-        Me.pnlSearchService.Controls.Add(Me.Guna2HtmlLabel10)
-        Me.pnlSearchService.Controls.Add(Me.btnSearchService)
-        Me.pnlSearchService.Location = New System.Drawing.Point(15, 327)
-        Me.pnlSearchService.Name = "pnlSearchService"
-        Me.pnlSearchService.Size = New System.Drawing.Size(779, 33)
-        Me.pnlSearchService.TabIndex = 11
-        '
-        'txtSearchService
-        '
-        Me.txtSearchService.BorderRadius = 6
-        Me.txtSearchService.Cursor = System.Windows.Forms.Cursors.IBeam
-        Me.txtSearchService.DefaultText = ""
-        Me.txtSearchService.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
-        Me.txtSearchService.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
-        Me.txtSearchService.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.txtSearchService.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.txtSearchService.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtSearchService.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        Me.txtSearchService.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtSearchService.Location = New System.Drawing.Point(136, 4)
-        Me.txtSearchService.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
-        Me.txtSearchService.Name = "txtSearchService"
-        Me.txtSearchService.PlaceholderText = "Cari ID, nama, atau jenis layanan..."
-        Me.txtSearchService.SelectedText = ""
-        Me.txtSearchService.Size = New System.Drawing.Size(544, 26)
-        Me.txtSearchService.TabIndex = 0
-        '
-        'Guna2HtmlLabel10
-        '
-        Me.Guna2HtmlLabel10.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel10.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel10.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel10.Location = New System.Drawing.Point(10, 4)
-        Me.Guna2HtmlLabel10.Name = "Guna2HtmlLabel10"
-        Me.Guna2HtmlLabel10.Size = New System.Drawing.Size(93, 23)
-        Me.Guna2HtmlLabel10.TabIndex = 21
-        Me.Guna2HtmlLabel10.Text = "Cari Layanan"
-        '
-        'btnSearchService
-        '
-        Me.btnSearchService.BorderRadius = 8
-        Me.btnSearchService.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.btnSearchService.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.btnSearchService.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnSearchService.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnSearchService.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.btnSearchService.FillColor = System.Drawing.Color.Chartreuse
-        Me.btnSearchService.FillColor2 = System.Drawing.Color.Chartreuse
-        Me.btnSearchService.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnSearchService.ForeColor = System.Drawing.Color.Black
-        Me.btnSearchService.Location = New System.Drawing.Point(688, 4)
-        Me.btnSearchService.Name = "btnSearchService"
-        Me.btnSearchService.Size = New System.Drawing.Size(76, 26)
-        Me.btnSearchService.TabIndex = 21
-        Me.btnSearchService.Text = "Cari"
-        Me.btnSearchService.TextOffset = New System.Drawing.Point(0, -2)
         '
         'grpServiceForm
         '
@@ -716,7 +656,7 @@ Partial Class FrmServices
         '
         'pnlContent
         '
-        Me.pnlContent.Controls.Add(Me.Guna2DataGridView1)
+        Me.pnlContent.Controls.Add(Me.dgvServices)
         Me.pnlContent.Controls.Add(Me.Guna2HtmlLabel1)
         Me.pnlContent.Dock = System.Windows.Forms.DockStyle.Fill
         Me.pnlContent.FillColor = System.Drawing.Color.LightSkyBlue
@@ -725,45 +665,6 @@ Partial Class FrmServices
         Me.pnlContent.Name = "pnlContent"
         Me.pnlContent.Size = New System.Drawing.Size(828, 566)
         Me.pnlContent.TabIndex = 13
-        '
-        'Guna2DataGridView1
-        '
-        DataGridViewCellStyle1.BackColor = System.Drawing.Color.White
-        Me.Guna2DataGridView1.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle1
-        Me.Guna2DataGridView1.BackgroundColor = System.Drawing.Color.WhiteSmoke
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(CType(CType(100, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(255, Byte), Integer))
-        DataGridViewCellStyle2.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle2.ForeColor = System.Drawing.Color.White
-        DataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.Guna2DataGridView1.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle2
-        Me.Guna2DataGridView1.ColumnHeadersHeight = 4
-        Me.Guna2DataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.EnableResizing
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle3.BackColor = System.Drawing.Color.White
-        DataGridViewCellStyle3.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText
-        DataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(231, Byte), Integer), CType(CType(229, Byte), Integer), CType(CType(255, Byte), Integer))
-        DataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(71, Byte), Integer), CType(CType(69, Byte), Integer), CType(CType(94, Byte), Integer))
-        DataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.Guna2DataGridView1.DefaultCellStyle = DataGridViewCellStyle3
-        Me.Guna2DataGridView1.GridColor = System.Drawing.Color.FromArgb(CType(CType(231, Byte), Integer), CType(CType(229, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.Guna2DataGridView1.Location = New System.Drawing.Point(15, 366)
-        Me.Guna2DataGridView1.Name = "Guna2DataGridView1"
-        Me.Guna2DataGridView1.RowHeadersVisible = False
-        Me.Guna2DataGridView1.RowHeadersWidth = 62
-        Me.Guna2DataGridView1.RowTemplate.Height = 28
-        Me.Guna2DataGridView1.Size = New System.Drawing.Size(779, 188)
-        Me.Guna2DataGridView1.TabIndex = 12
-        Me.Guna2DataGridView1.ThemeStyle.AlternatingRowsStyle.BackColor = System.Drawing.Color.White
-        Me.Guna2DataGridView1.ThemeStyle.BackColor = System.Drawing.Color.WhiteSmoke
-        Me.Guna2DataGridView1.ThemeStyle.HeaderStyle.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2DataGridView1.ThemeStyle.HeaderStyle.Height = 4
-        Me.Guna2DataGridView1.ThemeStyle.RowsStyle.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2DataGridView1.ThemeStyle.RowsStyle.ForeColor = System.Drawing.SystemColors.ControlText
-        Me.Guna2DataGridView1.ThemeStyle.RowsStyle.Height = 28
         '
         'Guna2HtmlLabel1
         '
@@ -774,6 +675,105 @@ Partial Class FrmServices
         Me.Guna2HtmlLabel1.Size = New System.Drawing.Size(316, 38)
         Me.Guna2HtmlLabel1.TabIndex = 2
         Me.Guna2HtmlLabel1.Text = "MASTER DATA LAYANAN"
+        '
+        'dgvServices
+        '
+        DataGridViewCellStyle1.BackColor = System.Drawing.Color.White
+        Me.dgvServices.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle1
+        Me.dgvServices.BackgroundColor = System.Drawing.Color.WhiteSmoke
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(CType(CType(100, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(255, Byte), Integer))
+        DataGridViewCellStyle2.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle2.ForeColor = System.Drawing.Color.White
+        DataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.dgvServices.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle2
+        Me.dgvServices.ColumnHeadersHeight = 4
+        Me.dgvServices.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.EnableResizing
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle3.BackColor = System.Drawing.Color.White
+        DataGridViewCellStyle3.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText
+        DataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(231, Byte), Integer), CType(CType(229, Byte), Integer), CType(CType(255, Byte), Integer))
+        DataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(71, Byte), Integer), CType(CType(69, Byte), Integer), CType(CType(94, Byte), Integer))
+        DataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.dgvServices.DefaultCellStyle = DataGridViewCellStyle3
+        Me.dgvServices.GridColor = System.Drawing.Color.FromArgb(CType(CType(231, Byte), Integer), CType(CType(229, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.dgvServices.Location = New System.Drawing.Point(15, 366)
+        Me.dgvServices.Name = "dgvServices"
+        Me.dgvServices.RowHeadersVisible = False
+        Me.dgvServices.RowHeadersWidth = 62
+        Me.dgvServices.RowTemplate.Height = 28
+        Me.dgvServices.Size = New System.Drawing.Size(779, 188)
+        Me.dgvServices.TabIndex = 12
+        Me.dgvServices.ThemeStyle.AlternatingRowsStyle.BackColor = System.Drawing.Color.White
+        Me.dgvServices.ThemeStyle.BackColor = System.Drawing.Color.WhiteSmoke
+        Me.dgvServices.ThemeStyle.HeaderStyle.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dgvServices.ThemeStyle.HeaderStyle.Height = 4
+        Me.dgvServices.ThemeStyle.RowsStyle.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dgvServices.ThemeStyle.RowsStyle.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.dgvServices.ThemeStyle.RowsStyle.Height = 28
+        '
+        'btnCari
+        '
+        Me.btnCari.BorderRadius = 8
+        Me.btnCari.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnCari.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnCari.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnCari.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnCari.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnCari.FillColor = System.Drawing.Color.Chartreuse
+        Me.btnCari.FillColor2 = System.Drawing.Color.Chartreuse
+        Me.btnCari.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnCari.ForeColor = System.Drawing.Color.Black
+        Me.btnCari.Location = New System.Drawing.Point(688, 4)
+        Me.btnCari.Name = "btnCari"
+        Me.btnCari.Size = New System.Drawing.Size(76, 26)
+        Me.btnCari.TabIndex = 21
+        Me.btnCari.Text = "Cari"
+        Me.btnCari.TextOffset = New System.Drawing.Point(0, -2)
+        '
+        'txtCari
+        '
+        Me.txtCari.BorderRadius = 6
+        Me.txtCari.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtCari.DefaultText = ""
+        Me.txtCari.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.txtCari.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.txtCari.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtCari.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtCari.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtCari.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.txtCari.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtCari.Location = New System.Drawing.Point(136, 4)
+        Me.txtCari.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.txtCari.Name = "txtCari"
+        Me.txtCari.PlaceholderText = "Cari ID, nama, atau jenis layanan..."
+        Me.txtCari.SelectedText = ""
+        Me.txtCari.Size = New System.Drawing.Size(544, 26)
+        Me.txtCari.TabIndex = 0
+        '
+        'pnlSearchService
+        '
+        Me.pnlSearchService.BackColor = System.Drawing.Color.CornflowerBlue
+        Me.pnlSearchService.Controls.Add(Me.txtCari)
+        Me.pnlSearchService.Controls.Add(Me.btnCari)
+        Me.pnlSearchService.Location = New System.Drawing.Point(15, 327)
+        Me.pnlSearchService.Name = "pnlSearchService"
+        Me.pnlSearchService.Size = New System.Drawing.Size(779, 33)
+        Me.pnlSearchService.TabIndex = 11
+        '
+        'Guna2HtmlLabel10
+        '
+        Me.Guna2HtmlLabel10.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel10.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel10.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel10.Location = New System.Drawing.Point(10, 4)
+        Me.Guna2HtmlLabel10.Name = "Guna2HtmlLabel10"
+        Me.Guna2HtmlLabel10.Size = New System.Drawing.Size(93, 23)
+        Me.Guna2HtmlLabel10.TabIndex = 21
+        Me.Guna2HtmlLabel10.Text = "Cari Layanan"
         '
         'FrmServices
         '
@@ -793,8 +793,6 @@ Partial Class FrmServices
         Me.pnlHeaderServices.ResumeLayout(False)
         Me.pnlHeaderServices.PerformLayout()
         Me.Guna2CustomGradientPanel4.ResumeLayout(False)
-        Me.pnlSearchService.ResumeLayout(False)
-        Me.pnlSearchService.PerformLayout()
         Me.grpServiceForm.ResumeLayout(False)
         Me.grpServiceForm.PerformLayout()
         CType(Me.numExpressFee, System.ComponentModel.ISupportInitialize).EndInit()
@@ -802,7 +800,8 @@ Partial Class FrmServices
         CType(Me.numUnitPrice, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlContent.ResumeLayout(False)
         Me.pnlContent.PerformLayout()
-        CType(Me.Guna2DataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.dgvServices, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlSearchService.ResumeLayout(False)
         Me.ResumeLayout(False)
 
     End Sub
@@ -819,7 +818,7 @@ Partial Class FrmServices
     Friend WithEvents btnMasterService As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents btnMasterCustomer As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents Guna2Button6 As Guna.UI2.WinForms.Guna2Button
-    Friend WithEvents Guna2TileButton1 As Guna.UI2.WinForms.Guna2TileButton
+    Friend WithEvents btnLogout As Guna.UI2.WinForms.Guna2TileButton
     Friend WithEvents Guna2HtmlLabel9 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents Guna2HtmlLabel8 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents Guna2HtmlLabel7 As Guna.UI2.WinForms.Guna2HtmlLabel
@@ -831,8 +830,6 @@ Partial Class FrmServices
     Friend WithEvents txtServiceID As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents cmbPricingType As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents Guna2ImageButton1 As Guna.UI2.WinForms.Guna2ImageButton
-    Friend WithEvents Guna2DataGridView1 As Guna.UI2.WinForms.Guna2DataGridView
-    Friend WithEvents pnlSearchService As Guna.UI2.WinForms.Guna2Panel
     Friend WithEvents numUnitPrice As Guna.UI2.WinForms.Guna2NumericUpDown
     Friend WithEvents numEstimatedDays As Guna.UI2.WinForms.Guna2NumericUpDown
     Friend WithEvents numExpressFee As Guna.UI2.WinForms.Guna2NumericUpDown
@@ -841,12 +838,14 @@ Partial Class FrmServices
     Friend WithEvents btnResetService As Guna.UI2.WinForms.Guna2GradientButton
     Friend WithEvents btnDeleteService As Guna.UI2.WinForms.Guna2GradientButton
     Friend WithEvents btnUpdateService As Guna.UI2.WinForms.Guna2GradientButton
-    Friend WithEvents btnSearchService As Guna.UI2.WinForms.Guna2GradientButton
-    Friend WithEvents Guna2HtmlLabel10 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents Guna2Button7 As Guna.UI2.WinForms.Guna2Button
-    Friend WithEvents txtSearchService As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents pnlContent As Guna.UI2.WinForms.Guna2CustomGradientPanel
     Friend WithEvents Guna2Button2 As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents txtServiceName As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents btnAntarJemput As Guna.UI2.WinForms.Guna2Button
+    Friend WithEvents pnlSearchService As Guna.UI2.WinForms.Guna2Panel
+    Friend WithEvents txtCari As Guna.UI2.WinForms.Guna2TextBox
+    Friend WithEvents btnCari As Guna.UI2.WinForms.Guna2GradientButton
+    Friend WithEvents dgvServices As Guna.UI2.WinForms.Guna2DataGridView
+    Friend WithEvents Guna2HtmlLabel10 As Guna.UI2.WinForms.Guna2HtmlLabel
 End Class

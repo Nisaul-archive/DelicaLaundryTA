@@ -1,315 +1,119 @@
-﻿
-Imports MySqlConnector
-Imports System.Windows.Forms
+﻿Public Class FrmLogin
 
-Public Class FrmLogin
-
-    ' ==========================================
-    ' 1. FORM DITAMPILKAN
-    ' ==========================================
-
-    Private Sub FrmLogin_Shown(
+    Private Sub FrmLogin_Load(
         sender As Object,
         e As EventArgs
-    ) Handles MyBase.Shown
+    ) Handles MyBase.Load
 
-        txtUsername.Focus()
-
-        ' Periksa koneksi database
-        If Not TestConnection() Then
-            txtUsername.Focus()
-        End If
+        txtPassword.UseSystemPasswordChar = True
+        LoginForm = Me
 
     End Sub
 
-    ' ==========================================
-    ' 2. TOMBOL LOGIN
-    ' ==========================================
+    Private Sub chkPassLogin_CheckedChanged(
+        sender As Object,
+        e As EventArgs
+    ) Handles chkPassLogin.CheckedChanged
+
+        txtPassword.UseSystemPasswordChar =
+            Not chkPassLogin.Checked
+
+    End Sub
 
     Private Sub btnLogin_Click(
         sender As Object,
         e As EventArgs
     ) Handles btnLogin.Click
 
-        ' --------------------------------------
-        ' VALIDASI INPUT
-        ' --------------------------------------
+        If txtUsername.Text.Trim() = "" OrElse
+           txtPassword.Text = "" Then
 
-        If txtUsername.Text.Trim() = "" Then
-
-            MessageBox.Show(
-                "Username harus diisi!",
-                "Validasi Login",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Warning
-            )
-
-            txtUsername.Focus()
+            MessageBox.Show("Username dan password wajib diisi!")
             Return
 
         End If
-
-        If txtPassword.Text = "" Then
-
-            MessageBox.Show(
-                "Password harus diisi!",
-                "Validasi Login",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Warning
-            )
-
-            txtPassword.Focus()
-            Return
-
-        End If
-
-        btnLogin.Enabled = False
 
         Try
 
-            ' --------------------------------------
-            ' KONEKSI DATABASE
-            ' --------------------------------------
+            If LoginUser(
+                txtUsername.Text,
+                txtPassword.Text) Then
 
-            Using conn As MySqlConnection = GetConnection()
+                Dim role As String = UserSession.Role
 
-                conn.Open()
+                If role = "customer" Then
 
-                Dim sql As String =
-                    "SELECT user_id, customer_id, username, password, " &
-                    "full_name, role, is_active " &
-                    "FROM users " &
-                    "WHERE username = @username " &
-                    "LIMIT 1"
+                    Dim frm As New FrmDashboardCustomer()
+                    frm.Show()
 
-                Using cmd As New MySqlCommand(sql, conn)
+                ElseIf {
+                    "owner",
+                    "staff",
+                    "kurir"
+                }.Contains(role) Then
 
-                    cmd.Parameters.AddWithValue(
-                        "@username",
-                        txtUsername.Text.Trim()
-                    )
+                    Dim frm As New FrmDashboardOperasional()
+                    frm.Show()
 
-                    Using reader = cmd.ExecuteReader()
+                Else
 
-                        ' ----------------------------------
-                        ' CEK USERNAME
-                        ' ----------------------------------
+                    UserSession.ClearSession()
+                    MessageBox.Show("Role tidak dikenali.")
+                    Return
 
-                        If Not reader.Read() Then
+                End If
 
-                            MessageBox.Show(
-                                "Username tidak ditemukan!",
-                                "Login Gagal",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Warning
-                            )
+                txtPassword.Clear()
+                Me.Hide()
 
-                            txtUsername.Focus()
-                            txtUsername.SelectAll()
+            Else
 
-                            Return
+                MessageBox.Show(
+                    "Username atau password salah!",
+                    "Login Gagal",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error)
 
-                        End If
+                txtPassword.Clear()
+                txtPassword.Focus()
 
-                        ' ----------------------------------
-                        ' CEK STATUS AKUN
-                        ' ----------------------------------
-
-                        If Not Convert.ToBoolean(
-                            reader("is_active")
-                        ) Then
-
-                            MessageBox.Show(
-                                "Akun kamu sedang tidak aktif. " &
-                                "Silakan hubungi Owner.",
-                                "Akun Tidak Aktif",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Warning
-                            )
-
-                            Return
-
-                        End If
-
-                        ' ----------------------------------
-                        ' CEK PASSWORD BIASA
-                        ' ----------------------------------
-
-                        Dim passwordDB As String =
-                            reader("password").ToString()
-
-                        If txtPassword.Text <> passwordDB Then
-
-                            MessageBox.Show(
-                                "Password yang kamu masukkan salah!",
-                                "Login Gagal",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Warning
-                            )
-
-                            txtPassword.Clear()
-                            txtPassword.Focus()
-
-                            Return
-
-                        End If
-
-                        ' ----------------------------------
-                        ' SIMPAN SESSION PENGGUNA
-                        ' ----------------------------------
-
-                        Sesi.UserID =
-                            Convert.ToInt32(reader("user_id"))
-
-                        ' SIMPAN CUSTOMER ID
-                        If reader("customer_id") Is DBNull.Value Then
-
-                            Sesi.CustomerID = Nothing
-
-                        Else
-
-                            Sesi.CustomerID =
-                                Convert.ToInt32(reader("customer_id"))
-
-                        End If
-
-                        Sesi.Username =
-                            reader("username").ToString()
-
-                        Sesi.FullName =
-                            reader("full_name").ToString()
-
-                        Sesi.UserRole =
-                            reader("role").ToString()
-
-                    End Using
-
-                End Using
-
-            End Using
-
-            ' ======================================
-            ' LOGIN BERHASIL
-            ' ======================================
-
-            MessageBox.Show(
-                "Login berhasil!" & vbCrLf &
-                "Selamat datang, " & Sesi.FullName & ".",
-                "Login Berhasil",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information
-            )
-
-            ' Buka Dashboard
-            BukaDashboard()
-
-        Catch ex As MySqlException
-
-            MessageBox.Show(
-                "Terjadi kesalahan pada database." &
-                vbCrLf & vbCrLf &
-                ex.Message,
-                "Database Error",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Error
-            )
+            End If
 
         Catch ex As Exception
 
             MessageBox.Show(
-                "Terjadi kesalahan saat login." &
-                vbCrLf & vbCrLf &
-                ex.Message,
-                "Login Error",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Error
-            )
-
-        Finally
-
-            btnLogin.Enabled = True
+                "Kesalahan login: " & ex.Message)
 
         End Try
 
     End Sub
 
-    ' ==========================================
-    ' 3. MEMBUKA DASHBOARD
-    ' ==========================================
+    Private Sub btnExit_Click(
+      sender As Object,
+      e As EventArgs
+  ) Handles btnExit.Click
 
-    Private Sub BukaDashboard()
-
-        Try
-
-            Me.Hide()
-
-            Dim dashboard As New FrmMain()
-
-            ' Ketika Dashboard ditutup,
-            ' kembali ke halaman Login.
-
-            AddHandler dashboard.FormClosed,
-                Sub(sender As Object, e As FormClosedEventArgs)
-
-                    txtUsername.Clear()
-                    txtPassword.Clear()
-
-                    Me.Show()
-                    txtUsername.Focus()
-
-                End Sub
-
-            dashboard.Show()
-
-        Catch ex As Exception
-
-            Me.Show()
-
+        Dim konfirmasi As DialogResult =
             MessageBox.Show(
-                "Gagal membuka Dashboard." &
-                vbCrLf & ex.Message,
-                "Kesalahan",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Error
+                "Apakah Anda yakin ingin keluar dari aplikasi?",
+                "Konfirmasi Keluar",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
             )
 
-        End Try
-
-    End Sub
-
-    ' ==========================================
-    ' 4. ENTER PADA USERNAME
-    ' ==========================================
-
-    Private Sub txtUsername_KeyDown(
-        sender As Object,
-        e As KeyEventArgs
-    ) Handles txtUsername.KeyDown
-
-        If e.KeyCode = Keys.Enter Then
-
-            e.SuppressKeyPress = True
-            txtPassword.Focus()
-
+        If konfirmasi = DialogResult.Yes Then
+            Application.Exit()
         End If
 
     End Sub
 
-    ' ==========================================
-    ' 5. ENTER PADA PASSWORD
-    ' ==========================================
+    Private Sub llbDaftar_LinkClicked(
+    sender As Object,
+    e As LinkLabelLinkClickedEventArgs
+) Handles llbDaftar.LinkClicked
 
-    Private Sub txtPassword_KeyDown(
-        sender As Object,
-        e As KeyEventArgs
-    ) Handles txtPassword.KeyDown
-
-        If e.KeyCode = Keys.Enter Then
-
-            e.SuppressKeyPress = True
-            btnLogin.PerformClick()
-
-        End If
+        Dim frm As New FrmRegister()
+        frm.ShowDialog()
 
     End Sub
 

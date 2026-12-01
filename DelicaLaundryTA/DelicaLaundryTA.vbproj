@@ -78,6 +78,27 @@
     <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=8.0.0.2, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.8.0.2\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1781.0\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1781.0\lib\net40\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Design, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1781.0\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1781.0\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WebDesign, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1781.0\lib\net40\Microsoft.ReportViewer.WebDesign.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WebForms, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.WebForms.150.1781.0\lib\net40\Microsoft.ReportViewer.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Types.14.0.314.76\lib\net40\Microsoft.SqlServer.Types.dll</HintPath>
+    </Reference>
     <Reference Include="MySql.Data, Version=26.10.0.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
       <HintPath>..\packages\MySql.Data.26.10.0\lib\net462\MySql.Data.dll</HintPath>
     </Reference>
@@ -119,6 +140,7 @@
     <Reference Include="System.Transactions" />
     <Reference Include="System.Web" />
     <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -142,11 +164,37 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AccessControl.vb" />
+    <Compile Include="AuthDelice.vb" />
     <Compile Include="DbDelica.vb" />
+    <Compile Include="FormPembayaranCust.Designer.vb">
+      <DependentUpon>FormPembayaranCust.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormPembayaranCust.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormPemesananCust.Designer.vb">
+      <DependentUpon>FormPemesananCust.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FormPemesananCust.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmDashboardCustomer.Designer.vb">
+      <DependentUpon>FrmDashboardCustomer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmDashboardCustomer.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmCustomer.Designer.vb">
       <DependentUpon>FrmCustomer.vb</DependentUpon>
     </Compile>
     <Compile Include="FrmCustomer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmDeliveryTask.Designer.vb">
+      <DependentUpon>FrmDeliveryTask.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmDeliveryTask.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmLogin.vb">
@@ -156,10 +204,10 @@
       <DependentUpon>FrmLogin.vb</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmMain.Designer.vb">
-      <DependentUpon>FrmMain.vb</DependentUpon>
+    <Compile Include="FrmDashboardOperasional.Designer.vb">
+      <DependentUpon>FrmDashboardOperasional.vb</DependentUpon>
     </Compile>
-    <Compile Include="FrmMain.vb">
+    <Compile Include="FrmDashboardOperasional.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FrmOrder.Designer.vb">
@@ -198,7 +246,9 @@
     <Compile Include="FrmUser.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="LaundryRepository.vb" />
     <Compile Include="Module1.vb" />
+    <Compile Include="ModuleLogout.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
@@ -215,23 +265,40 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="SecurityDelica.vb" />
     <Compile Include="Sesi.vb" />
+    <Compile Include="UserSession.vb" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="FormPembayaranCust.resx">
+      <DependentUpon>FormPembayaranCust.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormPemesananCust.resx">
+      <DependentUpon>FormPemesananCust.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmDashboardCustomer.resx">
+      <DependentUpon>FrmDashboardCustomer.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmCustomer.resx">
       <DependentUpon>FrmCustomer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmDeliveryTask.resx">
+      <DependentUpon>FrmDeliveryTask.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmLogin.resx">
       <DependentUpon>FrmLogin.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmMain.resx">
-      <DependentUpon>FrmMain.vb</DependentUpon>
+    <EmbeddedResource Include="FrmDashboardOperasional.resx">
+      <DependentUpon>FrmDashboardOperasional.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmOrder.resx">
       <DependentUpon>FrmOrder.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmPayment.resx">
       <DependentUpon>FrmPayment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmRegister.resx">
+      <DependentUpon>FrmRegister.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmReportOrder.resx">
       <DependentUpon>FrmReportOrder.vb</DependentUpon>
@@ -271,6 +338,20 @@
     <Content Include="Images\pencil.png" />
     <Content Include="Images\plus.png" />
     <Content Include="Images\repeat.png" />
+    <Content Include="SqlServerTypes\Loader.cs" />
+    <Content Include="SqlServerTypes\readme.htm" />
+    <Content Include="SqlServerTypes\x64\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x64\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Include="Images\user.png" />
     <Content Include="Images\visible.png" />
   </ItemGroup>

@@ -3,7 +3,7 @@ Imports System.Data
 Imports System.Drawing
 Imports System.Windows.Forms
 
-Public Class FrmMain
+Public Class FrmDashboardOperasional
 
     ' ================================
     ' WARNA TEMA

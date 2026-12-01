@@ -27,7 +27,7 @@ Partial Class FrmReportOrder
         Me.btnAntarJemput = New Guna.UI2.WinForms.Guna2Button()
         Me.Guna2Button7 = New Guna.UI2.WinForms.Guna2Button()
         Me.Guna2ImageButton1 = New Guna.UI2.WinForms.Guna2ImageButton()
-        Me.Guna2TileButton1 = New Guna.UI2.WinForms.Guna2TileButton()
+        Me.btnLogout = New Guna.UI2.WinForms.Guna2TileButton()
         Me.Guna2Button6 = New Guna.UI2.WinForms.Guna2Button()
         Me.Guna2Button5 = New Guna.UI2.WinForms.Guna2Button()
         Me.btnMasterUser = New Guna.UI2.WinForms.Guna2Button()
@@ -165,7 +165,7 @@ Partial Class FrmReportOrder
         Me.pnlSidebar.Controls.Add(Me.btnAntarJemput)
         Me.pnlSidebar.Controls.Add(Me.Guna2Button7)
         Me.pnlSidebar.Controls.Add(Me.Guna2ImageButton1)
-        Me.pnlSidebar.Controls.Add(Me.Guna2TileButton1)
+        Me.pnlSidebar.Controls.Add(Me.btnLogout)
         Me.pnlSidebar.Controls.Add(Me.Guna2Button6)
         Me.pnlSidebar.Controls.Add(Me.Guna2Button5)
         Me.pnlSidebar.Controls.Add(Me.btnMasterUser)
@@ -233,23 +233,24 @@ Partial Class FrmReportOrder
         Me.Guna2ImageButton1.Size = New System.Drawing.Size(166, 122)
         Me.Guna2ImageButton1.TabIndex = 7
         '
-        'Guna2TileButton1
+        'btnLogout
         '
-        Me.Guna2TileButton1.AutoRoundedCorners = True
-        Me.Guna2TileButton1.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2TileButton1.BorderColor = System.Drawing.Color.Transparent
-        Me.Guna2TileButton1.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2TileButton1.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2TileButton1.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2TileButton1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.Guna2TileButton1.FillColor = System.Drawing.Color.White
-        Me.Guna2TileButton1.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        Me.Guna2TileButton1.ForeColor = System.Drawing.Color.Black
-        Me.Guna2TileButton1.Location = New System.Drawing.Point(12, 572)
-        Me.Guna2TileButton1.Name = "Guna2TileButton1"
-        Me.Guna2TileButton1.Size = New System.Drawing.Size(180, 45)
-        Me.Guna2TileButton1.TabIndex = 6
-        Me.Guna2TileButton1.Text = "Logout"
+        Me.btnLogout.AutoRoundedCorners = True
+        Me.btnLogout.BackColor = System.Drawing.Color.Red
+        Me.btnLogout.BorderColor = System.Drawing.Color.Transparent
+        Me.btnLogout.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnLogout.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnLogout.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnLogout.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnLogout.Dock = System.Windows.Forms.DockStyle.Bottom
+        Me.btnLogout.FillColor = System.Drawing.Color.Transparent
+        Me.btnLogout.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnLogout.ForeColor = System.Drawing.Color.Black
+        Me.btnLogout.Location = New System.Drawing.Point(0, 649)
+        Me.btnLogout.Name = "btnLogout"
+        Me.btnLogout.Size = New System.Drawing.Size(200, 45)
+        Me.btnLogout.TabIndex = 6
+        Me.btnLogout.Text = "Logout"
         '
         'Guna2Button6
         '
@@ -340,7 +341,7 @@ Partial Class FrmReportOrder
         Me.btnMasterCustomer.PressedColor = System.Drawing.Color.LightSkyBlue
         Me.btnMasterCustomer.Size = New System.Drawing.Size(200, 45)
         Me.btnMasterCustomer.TabIndex = 1
-        Me.btnMasterCustomer.Text = "Pesanan Pelanggan"
+        Me.btnMasterCustomer.Text = "Master Pelanggan"
         Me.btnMasterCustomer.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
         '
         'Guna2Button1
@@ -1667,7 +1668,7 @@ Partial Class FrmReportOrder
     Friend WithEvents btnAntarJemput As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents Guna2Button7 As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents Guna2ImageButton1 As Guna.UI2.WinForms.Guna2ImageButton
-    Friend WithEvents Guna2TileButton1 As Guna.UI2.WinForms.Guna2TileButton
+    Friend WithEvents btnLogout As Guna.UI2.WinForms.Guna2TileButton
     Friend WithEvents Guna2Button6 As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents Guna2Button5 As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents btnMasterUser As Guna.UI2.WinForms.Guna2Button

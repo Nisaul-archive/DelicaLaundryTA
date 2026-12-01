@@ -22,14 +22,15 @@ Partial Class FrmOrder
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmOrder))
         Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmOrder))
         Me.pnlSidebarServices = New Guna.UI2.WinForms.Guna2CustomGradientPanel()
         Me.btnAntarJemput = New Guna.UI2.WinForms.Guna2Button()
         Me.Guna2Button7 = New Guna.UI2.WinForms.Guna2Button()
-        Me.Guna2TileButton1 = New Guna.UI2.WinForms.Guna2TileButton()
+        Me.Guna2ImageButton1 = New Guna.UI2.WinForms.Guna2ImageButton()
+        Me.btnLogout = New Guna.UI2.WinForms.Guna2TileButton()
         Me.Guna2Button6 = New Guna.UI2.WinForms.Guna2Button()
         Me.Guna2Button5 = New Guna.UI2.WinForms.Guna2Button()
         Me.btnMasterUser = New Guna.UI2.WinForms.Guna2Button()
@@ -50,19 +51,17 @@ Partial Class FrmOrder
         Me.lblUnit = New Guna.UI2.WinForms.Guna2TextBox()
         Me.nudQuantity = New Guna.UI2.WinForms.Guna2NumericUpDown()
         Me.txtUnitPrice = New Guna.UI2.WinForms.Guna2TextBox()
-        Me.txtSubtotal = New Guna.UI2.WinForms.Guna2TextBox()
         Me.txtPricingType = New Guna.UI2.WinForms.Guna2TextBox()
         Me.cmbService = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.Guna2HtmlLabel6 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2HtmlLabel9 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2HtmlLabel11 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2HtmlLabel12 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Guna2HtmlLabel13 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2CustomGradientPanel1 = New Guna.UI2.WinForms.Guna2CustomGradientPanel()
         Me.lblTitleOrder = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.pnlOrderForm = New Guna.UI2.WinForms.Guna2GroupBox()
+        Me.txtNamaCustomer = New Guna.UI2.WinForms.Guna2TextBox()
         Me.cmbOrderStatus = New Guna.UI2.WinForms.Guna2ComboBox()
-        Me.cmbCustomer = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.cmbStaff = New Guna.UI2.WinForms.Guna2ComboBox()
         Me.Guna2HtmlLabel2 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.dtpOrderDate = New Guna.UI2.WinForms.Guna2DateTimePicker()
@@ -75,16 +74,17 @@ Partial Class FrmOrder
         Me.txtSearchCustomer = New Guna.UI2.WinForms.Guna2TextBox()
         Me.Guna2HtmlLabel10 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.btnSearchCustomer = New Guna.UI2.WinForms.Guna2GradientButton()
-        Me.lblTotalService = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.lblTotalOrder = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.lblOrderSystemStatus = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.btnClearService = New Guna.UI2.WinForms.Guna2GradientButton()
-        Me.btnAddService = New Guna.UI2.WinForms.Guna2GradientButton()
         Me.btnSaveOrder = New Guna.UI2.WinForms.Guna2GradientButton()
         Me.btnResetOrder = New Guna.UI2.WinForms.Guna2GradientButton()
         Me.btnUpdateOrder = New Guna.UI2.WinForms.Guna2GradientButton()
         Me.btnDeleteOrder = New Guna.UI2.WinForms.Guna2GradientButton()
-        Me.Guna2ImageButton1 = New Guna.UI2.WinForms.Guna2ImageButton()
+        Me.lblTotalService = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.lblTotalOrder = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.TextBox1 = New System.Windows.Forms.TextBox()
+        Me.Guna2Panel2 = New Guna.UI2.WinForms.Guna2Panel()
+        Me.txtCari = New Guna.UI2.WinForms.Guna2TextBox()
+        Me.Guna2HtmlLabel13 = New Guna.UI2.WinForms.Guna2HtmlLabel()
+        Me.btnCari = New Guna.UI2.WinForms.Guna2GradientButton()
         Me.pnlSidebarServices.SuspendLayout()
         Me.pnlContent.SuspendLayout()
         Me.Guna2Panel1.SuspendLayout()
@@ -95,6 +95,7 @@ Partial Class FrmOrder
         Me.Guna2CustomGradientPanel1.SuspendLayout()
         Me.pnlOrderForm.SuspendLayout()
         Me.pnlSearchCustomer.SuspendLayout()
+        Me.Guna2Panel2.SuspendLayout()
         Me.SuspendLayout()
         '
         'pnlSidebarServices
@@ -102,7 +103,7 @@ Partial Class FrmOrder
         Me.pnlSidebarServices.Controls.Add(Me.btnAntarJemput)
         Me.pnlSidebarServices.Controls.Add(Me.Guna2Button7)
         Me.pnlSidebarServices.Controls.Add(Me.Guna2ImageButton1)
-        Me.pnlSidebarServices.Controls.Add(Me.Guna2TileButton1)
+        Me.pnlSidebarServices.Controls.Add(Me.btnLogout)
         Me.pnlSidebarServices.Controls.Add(Me.Guna2Button6)
         Me.pnlSidebarServices.Controls.Add(Me.Guna2Button5)
         Me.pnlSidebarServices.Controls.Add(Me.btnMasterUser)
@@ -154,23 +155,39 @@ Partial Class FrmOrder
         Me.Guna2Button7.Text = "Laporan"
         Me.Guna2Button7.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
         '
-        'Guna2TileButton1
+        'Guna2ImageButton1
         '
-        Me.Guna2TileButton1.AutoRoundedCorners = True
-        Me.Guna2TileButton1.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2TileButton1.BorderColor = System.Drawing.Color.Transparent
-        Me.Guna2TileButton1.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2TileButton1.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2TileButton1.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2TileButton1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.Guna2TileButton1.FillColor = System.Drawing.Color.White
-        Me.Guna2TileButton1.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        Me.Guna2TileButton1.ForeColor = System.Drawing.Color.Black
-        Me.Guna2TileButton1.Location = New System.Drawing.Point(12, 603)
-        Me.Guna2TileButton1.Name = "Guna2TileButton1"
-        Me.Guna2TileButton1.Size = New System.Drawing.Size(180, 45)
-        Me.Guna2TileButton1.TabIndex = 6
-        Me.Guna2TileButton1.Text = "Logout"
+        Me.Guna2ImageButton1.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2ImageButton1.CheckedState.ImageSize = New System.Drawing.Size(64, 64)
+        Me.Guna2ImageButton1.HoverState.ImageSize = New System.Drawing.Size(64, 64)
+        Me.Guna2ImageButton1.Image = CType(resources.GetObject("Guna2ImageButton1.Image"), System.Drawing.Image)
+        Me.Guna2ImageButton1.ImageOffset = New System.Drawing.Point(0, 0)
+        Me.Guna2ImageButton1.ImageRotate = 0!
+        Me.Guna2ImageButton1.ImageSize = New System.Drawing.Size(120, 120)
+        Me.Guna2ImageButton1.Location = New System.Drawing.Point(26, 8)
+        Me.Guna2ImageButton1.Name = "Guna2ImageButton1"
+        Me.Guna2ImageButton1.PressedState.ImageSize = New System.Drawing.Size(64, 64)
+        Me.Guna2ImageButton1.Size = New System.Drawing.Size(144, 111)
+        Me.Guna2ImageButton1.TabIndex = 7
+        '
+        'btnLogout
+        '
+        Me.btnLogout.AutoRoundedCorners = True
+        Me.btnLogout.BackColor = System.Drawing.Color.Red
+        Me.btnLogout.BorderColor = System.Drawing.Color.Transparent
+        Me.btnLogout.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnLogout.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnLogout.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnLogout.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnLogout.Dock = System.Windows.Forms.DockStyle.Bottom
+        Me.btnLogout.FillColor = System.Drawing.Color.Transparent
+        Me.btnLogout.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.btnLogout.ForeColor = System.Drawing.Color.Black
+        Me.btnLogout.Location = New System.Drawing.Point(0, 774)
+        Me.btnLogout.Name = "btnLogout"
+        Me.btnLogout.Size = New System.Drawing.Size(200, 45)
+        Me.btnLogout.TabIndex = 6
+        Me.btnLogout.Text = "Logout"
         '
         'Guna2Button6
         '
@@ -261,7 +278,7 @@ Partial Class FrmOrder
         Me.btnMasterCustomer.PressedColor = System.Drawing.Color.LightSkyBlue
         Me.btnMasterCustomer.Size = New System.Drawing.Size(200, 45)
         Me.btnMasterCustomer.TabIndex = 1
-        Me.btnMasterCustomer.Text = "Pesanan Pelanggan"
+        Me.btnMasterCustomer.Text = "Master Pelanggan"
         Me.btnMasterCustomer.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
         '
         'Guna2Button1
@@ -306,6 +323,7 @@ Partial Class FrmOrder
         '
         'pnlContent
         '
+        Me.pnlContent.Controls.Add(Me.Guna2Panel2)
         Me.pnlContent.Controls.Add(Me.Guna2Panel1)
         Me.pnlContent.Controls.Add(Me.dgvOrderDetail)
         Me.pnlContent.Controls.Add(Me.pnlOrderDetail)
@@ -331,7 +349,7 @@ Partial Class FrmOrder
         Me.Guna2Panel1.Controls.Add(Me.lblGrandTotalTitle)
         Me.Guna2Panel1.Controls.Add(Me.Guna2HtmlLabel14)
         Me.Guna2Panel1.Controls.Add(Me.chkExpress)
-        Me.Guna2Panel1.Location = New System.Drawing.Point(14, 654)
+        Me.Guna2Panel1.Location = New System.Drawing.Point(14, 672)
         Me.Guna2Panel1.Name = "Guna2Panel1"
         Me.Guna2Panel1.Size = New System.Drawing.Size(779, 73)
         Me.Guna2Panel1.TabIndex = 30
@@ -421,13 +439,13 @@ Partial Class FrmOrder
         DataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
         Me.dgvOrderDetail.DefaultCellStyle = DataGridViewCellStyle3
         Me.dgvOrderDetail.GridColor = System.Drawing.Color.FromArgb(CType(CType(231, Byte), Integer), CType(CType(229, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.dgvOrderDetail.Location = New System.Drawing.Point(14, 495)
+        Me.dgvOrderDetail.Location = New System.Drawing.Point(14, 484)
         Me.dgvOrderDetail.Name = "dgvOrderDetail"
         Me.dgvOrderDetail.ReadOnly = True
         Me.dgvOrderDetail.RowHeadersVisible = False
         Me.dgvOrderDetail.RowHeadersWidth = 62
         Me.dgvOrderDetail.RowTemplate.Height = 28
-        Me.dgvOrderDetail.Size = New System.Drawing.Size(779, 153)
+        Me.dgvOrderDetail.Size = New System.Drawing.Size(779, 183)
         Me.dgvOrderDetail.TabIndex = 29
         Me.dgvOrderDetail.ThemeStyle.AlternatingRowsStyle.BackColor = System.Drawing.Color.White
         Me.dgvOrderDetail.ThemeStyle.HeaderStyle.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -439,23 +457,19 @@ Partial Class FrmOrder
         'pnlOrderDetail
         '
         Me.pnlOrderDetail.Controls.Add(Me.lblUnit)
-        Me.pnlOrderDetail.Controls.Add(Me.btnClearService)
-        Me.pnlOrderDetail.Controls.Add(Me.btnAddService)
         Me.pnlOrderDetail.Controls.Add(Me.nudQuantity)
         Me.pnlOrderDetail.Controls.Add(Me.txtUnitPrice)
-        Me.pnlOrderDetail.Controls.Add(Me.txtSubtotal)
         Me.pnlOrderDetail.Controls.Add(Me.txtPricingType)
         Me.pnlOrderDetail.Controls.Add(Me.cmbService)
         Me.pnlOrderDetail.Controls.Add(Me.Guna2HtmlLabel6)
         Me.pnlOrderDetail.Controls.Add(Me.Guna2HtmlLabel9)
         Me.pnlOrderDetail.Controls.Add(Me.Guna2HtmlLabel11)
         Me.pnlOrderDetail.Controls.Add(Me.Guna2HtmlLabel12)
-        Me.pnlOrderDetail.Controls.Add(Me.Guna2HtmlLabel13)
         Me.pnlOrderDetail.Font = New System.Drawing.Font("Segoe UI", 9.0!)
         Me.pnlOrderDetail.ForeColor = System.Drawing.Color.FromArgb(CType(CType(125, Byte), Integer), CType(CType(137, Byte), Integer), CType(CType(149, Byte), Integer))
         Me.pnlOrderDetail.Location = New System.Drawing.Point(14, 314)
         Me.pnlOrderDetail.Name = "pnlOrderDetail"
-        Me.pnlOrderDetail.Size = New System.Drawing.Size(780, 175)
+        Me.pnlOrderDetail.Size = New System.Drawing.Size(780, 136)
         Me.pnlOrderDetail.TabIndex = 28
         Me.pnlOrderDetail.Text = "Detail Layanan Laundry"
         '
@@ -471,14 +485,14 @@ Partial Class FrmOrder
         Me.lblUnit.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.lblUnit.Font = New System.Drawing.Font("Segoe UI", 8.0!)
         Me.lblUnit.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.lblUnit.Location = New System.Drawing.Point(600, 80)
+        Me.lblUnit.Location = New System.Drawing.Point(698, 79)
         Me.lblUnit.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.lblUnit.Name = "lblUnit"
         Me.lblUnit.PlaceholderForeColor = System.Drawing.Color.White
         Me.lblUnit.PlaceholderText = ""
         Me.lblUnit.ReadOnly = True
         Me.lblUnit.SelectedText = ""
-        Me.lblUnit.Size = New System.Drawing.Size(30, 29)
+        Me.lblUnit.Size = New System.Drawing.Size(44, 40)
         Me.lblUnit.TabIndex = 32
         '
         'nudQuantity
@@ -488,12 +502,12 @@ Partial Class FrmOrder
         Me.nudQuantity.Cursor = System.Windows.Forms.Cursors.IBeam
         Me.nudQuantity.DecimalPlaces = 2
         Me.nudQuantity.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        Me.nudQuantity.Location = New System.Drawing.Point(471, 80)
+        Me.nudQuantity.Location = New System.Drawing.Point(570, 79)
         Me.nudQuantity.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.nudQuantity.Maximum = New Decimal(New Integer() {99999, 0, 0, 0})
         Me.nudQuantity.Minimum = New Decimal(New Integer() {1, 0, 0, 131072})
         Me.nudQuantity.Name = "nudQuantity"
-        Me.nudQuantity.Size = New System.Drawing.Size(130, 30)
+        Me.nudQuantity.Size = New System.Drawing.Size(130, 40)
         Me.nudQuantity.TabIndex = 31
         Me.nudQuantity.Value = New Decimal(New Integer() {1, 0, 0, 131072})
         '
@@ -509,37 +523,15 @@ Partial Class FrmOrder
         Me.txtUnitPrice.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.txtUnitPrice.Font = New System.Drawing.Font("Segoe UI", 8.0!)
         Me.txtUnitPrice.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtUnitPrice.Location = New System.Drawing.Point(337, 80)
+        Me.txtUnitPrice.Location = New System.Drawing.Point(394, 79)
         Me.txtUnitPrice.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.txtUnitPrice.Name = "txtUnitPrice"
         Me.txtUnitPrice.PlaceholderForeColor = System.Drawing.Color.White
         Me.txtUnitPrice.PlaceholderText = ""
         Me.txtUnitPrice.ReadOnly = True
         Me.txtUnitPrice.SelectedText = ""
-        Me.txtUnitPrice.Size = New System.Drawing.Size(116, 29)
+        Me.txtUnitPrice.Size = New System.Drawing.Size(135, 40)
         Me.txtUnitPrice.TabIndex = 30
-        '
-        'txtSubtotal
-        '
-        Me.txtSubtotal.BorderColor = System.Drawing.Color.Navy
-        Me.txtSubtotal.Cursor = System.Windows.Forms.Cursors.IBeam
-        Me.txtSubtotal.DefaultText = ""
-        Me.txtSubtotal.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
-        Me.txtSubtotal.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
-        Me.txtSubtotal.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.txtSubtotal.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
-        Me.txtSubtotal.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtSubtotal.Font = New System.Drawing.Font("Segoe UI", 8.0!)
-        Me.txtSubtotal.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtSubtotal.Location = New System.Drawing.Point(647, 81)
-        Me.txtSubtotal.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
-        Me.txtSubtotal.Name = "txtSubtotal"
-        Me.txtSubtotal.PlaceholderForeColor = System.Drawing.Color.White
-        Me.txtSubtotal.PlaceholderText = ""
-        Me.txtSubtotal.ReadOnly = True
-        Me.txtSubtotal.SelectedText = ""
-        Me.txtSubtotal.Size = New System.Drawing.Size(127, 29)
-        Me.txtSubtotal.TabIndex = 29
         '
         'txtPricingType
         '
@@ -553,14 +545,14 @@ Partial Class FrmOrder
         Me.txtPricingType.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.txtPricingType.Font = New System.Drawing.Font("Segoe UI", 8.0!)
         Me.txtPricingType.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.txtPricingType.Location = New System.Drawing.Point(167, 80)
+        Me.txtPricingType.Location = New System.Drawing.Point(190, 80)
         Me.txtPricingType.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.txtPricingType.Name = "txtPricingType"
         Me.txtPricingType.PlaceholderForeColor = System.Drawing.Color.White
         Me.txtPricingType.PlaceholderText = ""
         Me.txtPricingType.ReadOnly = True
         Me.txtPricingType.SelectedText = ""
-        Me.txtPricingType.Size = New System.Drawing.Size(150, 29)
+        Me.txtPricingType.Size = New System.Drawing.Size(161, 39)
         Me.txtPricingType.TabIndex = 28
         '
         'cmbService
@@ -574,9 +566,9 @@ Partial Class FrmOrder
         Me.cmbService.Font = New System.Drawing.Font("Segoe UI", 10.0!)
         Me.cmbService.ForeColor = System.Drawing.Color.FromArgb(CType(CType(68, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(112, Byte), Integer))
         Me.cmbService.ItemHeight = 30
-        Me.cmbService.Location = New System.Drawing.Point(12, 79)
+        Me.cmbService.Location = New System.Drawing.Point(12, 81)
         Me.cmbService.Name = "cmbService"
-        Me.cmbService.Size = New System.Drawing.Size(136, 36)
+        Me.cmbService.Size = New System.Drawing.Size(148, 36)
         Me.cmbService.TabIndex = 27
         '
         'Guna2HtmlLabel6
@@ -584,7 +576,7 @@ Partial Class FrmOrder
         Me.Guna2HtmlLabel6.BackColor = System.Drawing.Color.Transparent
         Me.Guna2HtmlLabel6.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Guna2HtmlLabel6.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel6.Location = New System.Drawing.Point(492, 49)
+        Me.Guna2HtmlLabel6.Location = New System.Drawing.Point(601, 49)
         Me.Guna2HtmlLabel6.Name = "Guna2HtmlLabel6"
         Me.Guna2HtmlLabel6.Size = New System.Drawing.Size(99, 23)
         Me.Guna2HtmlLabel6.TabIndex = 24
@@ -606,7 +598,7 @@ Partial Class FrmOrder
         Me.Guna2HtmlLabel11.BackColor = System.Drawing.Color.Transparent
         Me.Guna2HtmlLabel11.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Guna2HtmlLabel11.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel11.Location = New System.Drawing.Point(349, 49)
+        Me.Guna2HtmlLabel11.Location = New System.Drawing.Point(407, 48)
         Me.Guna2HtmlLabel11.Name = "Guna2HtmlLabel11"
         Me.Guna2HtmlLabel11.Size = New System.Drawing.Size(100, 23)
         Me.Guna2HtmlLabel11.TabIndex = 7
@@ -617,22 +609,11 @@ Partial Class FrmOrder
         Me.Guna2HtmlLabel12.BackColor = System.Drawing.Color.Transparent
         Me.Guna2HtmlLabel12.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Guna2HtmlLabel12.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel12.Location = New System.Drawing.Point(176, 49)
+        Me.Guna2HtmlLabel12.Location = New System.Drawing.Point(206, 49)
         Me.Guna2HtmlLabel12.Name = "Guna2HtmlLabel12"
         Me.Guna2HtmlLabel12.Size = New System.Drawing.Size(130, 23)
         Me.Guna2HtmlLabel12.TabIndex = 4
         Me.Guna2HtmlLabel12.Text = "Jenis Perhitungan"
-        '
-        'Guna2HtmlLabel13
-        '
-        Me.Guna2HtmlLabel13.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel13.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2HtmlLabel13.ForeColor = System.Drawing.Color.Black
-        Me.Guna2HtmlLabel13.Location = New System.Drawing.Point(659, 49)
-        Me.Guna2HtmlLabel13.Name = "Guna2HtmlLabel13"
-        Me.Guna2HtmlLabel13.Size = New System.Drawing.Size(65, 23)
-        Me.Guna2HtmlLabel13.TabIndex = 5
-        Me.Guna2HtmlLabel13.Text = "Subtotal"
         '
         'Guna2CustomGradientPanel1
         '
@@ -660,8 +641,8 @@ Partial Class FrmOrder
         '
         'pnlOrderForm
         '
+        Me.pnlOrderForm.Controls.Add(Me.txtNamaCustomer)
         Me.pnlOrderForm.Controls.Add(Me.cmbOrderStatus)
-        Me.pnlOrderForm.Controls.Add(Me.cmbCustomer)
         Me.pnlOrderForm.Controls.Add(Me.cmbStaff)
         Me.pnlOrderForm.Controls.Add(Me.Guna2HtmlLabel2)
         Me.pnlOrderForm.Controls.Add(Me.dtpOrderDate)
@@ -678,6 +659,28 @@ Partial Class FrmOrder
         Me.pnlOrderForm.TabIndex = 10
         Me.pnlOrderForm.Text = "Form Data Pesanan"
         '
+        'txtNamaCustomer
+        '
+        Me.txtNamaCustomer.BorderColor = System.Drawing.Color.Navy
+        Me.txtNamaCustomer.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtNamaCustomer.DefaultText = ""
+        Me.txtNamaCustomer.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.txtNamaCustomer.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.txtNamaCustomer.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtNamaCustomer.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtNamaCustomer.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtNamaCustomer.Font = New System.Drawing.Font("Segoe UI", 8.0!)
+        Me.txtNamaCustomer.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtNamaCustomer.Location = New System.Drawing.Point(154, 131)
+        Me.txtNamaCustomer.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.txtNamaCustomer.Name = "txtNamaCustomer"
+        Me.txtNamaCustomer.PlaceholderForeColor = System.Drawing.Color.White
+        Me.txtNamaCustomer.PlaceholderText = ""
+        Me.txtNamaCustomer.ReadOnly = True
+        Me.txtNamaCustomer.SelectedText = ""
+        Me.txtNamaCustomer.Size = New System.Drawing.Size(220, 29)
+        Me.txtNamaCustomer.TabIndex = 28
+        '
         'cmbOrderStatus
         '
         Me.cmbOrderStatus.BackColor = System.Drawing.Color.Transparent
@@ -693,22 +696,6 @@ Partial Class FrmOrder
         Me.cmbOrderStatus.Name = "cmbOrderStatus"
         Me.cmbOrderStatus.Size = New System.Drawing.Size(203, 36)
         Me.cmbOrderStatus.TabIndex = 27
-        '
-        'cmbCustomer
-        '
-        Me.cmbCustomer.BackColor = System.Drawing.Color.Transparent
-        Me.cmbCustomer.BorderColor = System.Drawing.Color.Navy
-        Me.cmbCustomer.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed
-        Me.cmbCustomer.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cmbCustomer.FocusedColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.cmbCustomer.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.cmbCustomer.Font = New System.Drawing.Font("Segoe UI", 10.0!)
-        Me.cmbCustomer.ForeColor = System.Drawing.Color.FromArgb(CType(CType(68, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(112, Byte), Integer))
-        Me.cmbCustomer.ItemHeight = 30
-        Me.cmbCustomer.Location = New System.Drawing.Point(154, 131)
-        Me.cmbCustomer.Name = "cmbCustomer"
-        Me.cmbCustomer.Size = New System.Drawing.Size(220, 36)
-        Me.cmbCustomer.TabIndex = 26
         '
         'cmbStaff
         '
@@ -881,6 +868,88 @@ Partial Class FrmOrder
         Me.btnSearchCustomer.Text = "Cari"
         Me.btnSearchCustomer.TextOffset = New System.Drawing.Point(0, -2)
         '
+        'btnSaveOrder
+        '
+        Me.btnSaveOrder.BorderRadius = 8
+        Me.btnSaveOrder.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnSaveOrder.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnSaveOrder.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnSaveOrder.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnSaveOrder.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnSaveOrder.FillColor = System.Drawing.Color.Chartreuse
+        Me.btnSaveOrder.FillColor2 = System.Drawing.Color.Chartreuse
+        Me.btnSaveOrder.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnSaveOrder.ForeColor = System.Drawing.Color.Black
+        Me.btnSaveOrder.Image = CType(resources.GetObject("btnSaveOrder.Image"), System.Drawing.Image)
+        Me.btnSaveOrder.Location = New System.Drawing.Point(157, 754)
+        Me.btnSaveOrder.Name = "btnSaveOrder"
+        Me.btnSaveOrder.Size = New System.Drawing.Size(135, 45)
+        Me.btnSaveOrder.TabIndex = 17
+        Me.btnSaveOrder.Text = "Simpan"
+        Me.btnSaveOrder.TextOffset = New System.Drawing.Point(2, -2)
+        '
+        'btnResetOrder
+        '
+        Me.btnResetOrder.BorderRadius = 8
+        Me.btnResetOrder.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnResetOrder.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnResetOrder.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnResetOrder.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnResetOrder.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnResetOrder.FillColor = System.Drawing.Color.LightGray
+        Me.btnResetOrder.FillColor2 = System.Drawing.Color.LightGray
+        Me.btnResetOrder.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnResetOrder.ForeColor = System.Drawing.Color.Black
+        Me.btnResetOrder.Image = CType(resources.GetObject("btnResetOrder.Image"), System.Drawing.Image)
+        Me.btnResetOrder.Location = New System.Drawing.Point(646, 756)
+        Me.btnResetOrder.Name = "btnResetOrder"
+        Me.btnResetOrder.Size = New System.Drawing.Size(135, 45)
+        Me.btnResetOrder.TabIndex = 20
+        Me.btnResetOrder.Text = "Reset"
+        Me.btnResetOrder.TextOffset = New System.Drawing.Point(2, -2)
+        '
+        'btnUpdateOrder
+        '
+        Me.btnUpdateOrder.BorderRadius = 8
+        Me.btnUpdateOrder.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnUpdateOrder.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnUpdateOrder.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnUpdateOrder.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnUpdateOrder.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnUpdateOrder.FillColor = System.Drawing.Color.CornflowerBlue
+        Me.btnUpdateOrder.FillColor2 = System.Drawing.Color.DodgerBlue
+        Me.btnUpdateOrder.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnUpdateOrder.ForeColor = System.Drawing.Color.Black
+        Me.btnUpdateOrder.Image = CType(resources.GetObject("btnUpdateOrder.Image"), System.Drawing.Image)
+        Me.btnUpdateOrder.ImageOffset = New System.Drawing.Point(-2, 0)
+        Me.btnUpdateOrder.Location = New System.Drawing.Point(321, 755)
+        Me.btnUpdateOrder.Name = "btnUpdateOrder"
+        Me.btnUpdateOrder.Size = New System.Drawing.Size(135, 45)
+        Me.btnUpdateOrder.TabIndex = 18
+        Me.btnUpdateOrder.Text = "Edit"
+        Me.btnUpdateOrder.TextFormatNoPrefix = True
+        Me.btnUpdateOrder.TextOffset = New System.Drawing.Point(-1, -2)
+        '
+        'btnDeleteOrder
+        '
+        Me.btnDeleteOrder.BorderRadius = 8
+        Me.btnDeleteOrder.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnDeleteOrder.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnDeleteOrder.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnDeleteOrder.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnDeleteOrder.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnDeleteOrder.FillColor = System.Drawing.Color.Red
+        Me.btnDeleteOrder.FillColor2 = System.Drawing.Color.Red
+        Me.btnDeleteOrder.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnDeleteOrder.ForeColor = System.Drawing.Color.Black
+        Me.btnDeleteOrder.Image = CType(resources.GetObject("btnDeleteOrder.Image"), System.Drawing.Image)
+        Me.btnDeleteOrder.Location = New System.Drawing.Point(483, 756)
+        Me.btnDeleteOrder.Name = "btnDeleteOrder"
+        Me.btnDeleteOrder.Size = New System.Drawing.Size(135, 45)
+        Me.btnDeleteOrder.TabIndex = 19
+        Me.btnDeleteOrder.Text = "Hapus"
+        Me.btnDeleteOrder.TextOffset = New System.Drawing.Point(2, -2)
+        '
         'lblTotalService
         '
         Me.lblTotalService.BackColor = System.Drawing.Color.Transparent
@@ -903,160 +972,79 @@ Partial Class FrmOrder
         Me.lblTotalOrder.TabIndex = 37
         Me.lblTotalOrder.Text = "Total Pesanan: 0"
         '
-        'lblOrderSystemStatus
+        'TextBox1
         '
-        Me.lblOrderSystemStatus.BackColor = System.Drawing.Color.Transparent
-        Me.lblOrderSystemStatus.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblOrderSystemStatus.ForeColor = System.Drawing.Color.Black
-        Me.lblOrderSystemStatus.Location = New System.Drawing.Point(877, 825)
-        Me.lblOrderSystemStatus.Name = "lblOrderSystemStatus"
-        Me.lblOrderSystemStatus.Size = New System.Drawing.Size(87, 23)
-        Me.lblOrderSystemStatus.TabIndex = 38
-        Me.lblOrderSystemStatus.Text = "Status: Siap"
+        Me.TextBox1.Location = New System.Drawing.Point(26, 473)
+        Me.TextBox1.Name = "TextBox1"
+        Me.TextBox1.Size = New System.Drawing.Size(100, 26)
+        Me.TextBox1.TabIndex = 31
         '
-        'btnClearService
+        'Guna2Panel2
         '
-        Me.btnClearService.BorderRadius = 8
-        Me.btnClearService.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.btnClearService.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.btnClearService.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnClearService.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnClearService.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.btnClearService.FillColor = System.Drawing.Color.LightGray
-        Me.btnClearService.FillColor2 = System.Drawing.Color.LightGray
-        Me.btnClearService.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnClearService.ForeColor = System.Drawing.Color.Black
-        Me.btnClearService.Image = CType(resources.GetObject("btnClearService.Image"), System.Drawing.Image)
-        Me.btnClearService.Location = New System.Drawing.Point(155, 131)
-        Me.btnClearService.Name = "btnClearService"
-        Me.btnClearService.Size = New System.Drawing.Size(119, 35)
-        Me.btnClearService.TabIndex = 29
-        Me.btnClearService.Text = "Reset"
-        Me.btnClearService.TextOffset = New System.Drawing.Point(2, -2)
+        Me.Guna2Panel2.BackColor = System.Drawing.Color.CornflowerBlue
+        Me.Guna2Panel2.Controls.Add(Me.txtCari)
+        Me.Guna2Panel2.Controls.Add(Me.Guna2HtmlLabel13)
+        Me.Guna2Panel2.Controls.Add(Me.btnCari)
+        Me.Guna2Panel2.Location = New System.Drawing.Point(15, 451)
+        Me.Guna2Panel2.Name = "Guna2Panel2"
+        Me.Guna2Panel2.Size = New System.Drawing.Size(779, 33)
+        Me.Guna2Panel2.TabIndex = 31
         '
-        'btnAddService
+        'txtCari
         '
-        Me.btnAddService.BorderRadius = 8
-        Me.btnAddService.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.btnAddService.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.btnAddService.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnAddService.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnAddService.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.btnAddService.FillColor = System.Drawing.Color.Chartreuse
-        Me.btnAddService.FillColor2 = System.Drawing.Color.Chartreuse
-        Me.btnAddService.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnAddService.ForeColor = System.Drawing.Color.Black
-        Me.btnAddService.Image = CType(resources.GetObject("btnAddService.Image"), System.Drawing.Image)
-        Me.btnAddService.Location = New System.Drawing.Point(13, 131)
-        Me.btnAddService.Name = "btnAddService"
-        Me.btnAddService.Size = New System.Drawing.Size(123, 35)
-        Me.btnAddService.TabIndex = 29
-        Me.btnAddService.Text = "Simpan"
-        Me.btnAddService.TextOffset = New System.Drawing.Point(2, -2)
+        Me.txtCari.BorderRadius = 6
+        Me.txtCari.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtCari.DefaultText = ""
+        Me.txtCari.DisabledState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer), CType(CType(208, Byte), Integer))
+        Me.txtCari.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer), CType(CType(226, Byte), Integer))
+        Me.txtCari.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtCari.DisabledState.PlaceholderForeColor = System.Drawing.Color.FromArgb(CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer), CType(CType(138, Byte), Integer))
+        Me.txtCari.FocusedState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtCari.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.txtCari.HoverState.BorderColor = System.Drawing.Color.FromArgb(CType(CType(94, Byte), Integer), CType(CType(148, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.txtCari.Location = New System.Drawing.Point(123, 3)
+        Me.txtCari.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.txtCari.Name = "txtCari"
+        Me.txtCari.PlaceholderText = "Cari ID, nama, atau nomor telepon..."
+        Me.txtCari.SelectedText = ""
+        Me.txtCari.Size = New System.Drawing.Size(544, 26)
+        Me.txtCari.TabIndex = 23
         '
-        'btnSaveOrder
+        'Guna2HtmlLabel13
         '
-        Me.btnSaveOrder.BorderRadius = 8
-        Me.btnSaveOrder.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.btnSaveOrder.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.btnSaveOrder.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnSaveOrder.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnSaveOrder.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.btnSaveOrder.FillColor = System.Drawing.Color.Chartreuse
-        Me.btnSaveOrder.FillColor2 = System.Drawing.Color.Chartreuse
-        Me.btnSaveOrder.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnSaveOrder.ForeColor = System.Drawing.Color.Black
-        Me.btnSaveOrder.Image = CType(resources.GetObject("btnSaveOrder.Image"), System.Drawing.Image)
-        Me.btnSaveOrder.Location = New System.Drawing.Point(157, 746)
-        Me.btnSaveOrder.Name = "btnSaveOrder"
-        Me.btnSaveOrder.Size = New System.Drawing.Size(135, 45)
-        Me.btnSaveOrder.TabIndex = 17
-        Me.btnSaveOrder.Text = "Simpan"
-        Me.btnSaveOrder.TextOffset = New System.Drawing.Point(2, -2)
+        Me.Guna2HtmlLabel13.BackColor = System.Drawing.Color.Transparent
+        Me.Guna2HtmlLabel13.Font = New System.Drawing.Font("Segoe UI Semibold", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Guna2HtmlLabel13.ForeColor = System.Drawing.Color.Black
+        Me.Guna2HtmlLabel13.Location = New System.Drawing.Point(6, 4)
+        Me.Guna2HtmlLabel13.Name = "Guna2HtmlLabel13"
+        Me.Guna2HtmlLabel13.Size = New System.Drawing.Size(111, 23)
+        Me.Guna2HtmlLabel13.TabIndex = 21
+        Me.Guna2HtmlLabel13.Text = "Cari Pelanggan"
         '
-        'btnResetOrder
+        'btnCari
         '
-        Me.btnResetOrder.BorderRadius = 8
-        Me.btnResetOrder.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.btnResetOrder.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.btnResetOrder.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnResetOrder.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnResetOrder.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.btnResetOrder.FillColor = System.Drawing.Color.LightGray
-        Me.btnResetOrder.FillColor2 = System.Drawing.Color.LightGray
-        Me.btnResetOrder.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnResetOrder.ForeColor = System.Drawing.Color.Black
-        Me.btnResetOrder.Image = CType(resources.GetObject("btnResetOrder.Image"), System.Drawing.Image)
-        Me.btnResetOrder.Location = New System.Drawing.Point(646, 746)
-        Me.btnResetOrder.Name = "btnResetOrder"
-        Me.btnResetOrder.Size = New System.Drawing.Size(135, 45)
-        Me.btnResetOrder.TabIndex = 20
-        Me.btnResetOrder.Text = "Reset"
-        Me.btnResetOrder.TextOffset = New System.Drawing.Point(2, -2)
-        '
-        'btnUpdateOrder
-        '
-        Me.btnUpdateOrder.BorderRadius = 8
-        Me.btnUpdateOrder.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.btnUpdateOrder.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.btnUpdateOrder.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnUpdateOrder.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnUpdateOrder.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.btnUpdateOrder.FillColor = System.Drawing.Color.CornflowerBlue
-        Me.btnUpdateOrder.FillColor2 = System.Drawing.Color.DodgerBlue
-        Me.btnUpdateOrder.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnUpdateOrder.ForeColor = System.Drawing.Color.Black
-        Me.btnUpdateOrder.Image = CType(resources.GetObject("btnUpdateOrder.Image"), System.Drawing.Image)
-        Me.btnUpdateOrder.ImageOffset = New System.Drawing.Point(-2, 0)
-        Me.btnUpdateOrder.Location = New System.Drawing.Point(321, 746)
-        Me.btnUpdateOrder.Name = "btnUpdateOrder"
-        Me.btnUpdateOrder.Size = New System.Drawing.Size(135, 45)
-        Me.btnUpdateOrder.TabIndex = 18
-        Me.btnUpdateOrder.Text = "Edit"
-        Me.btnUpdateOrder.TextFormatNoPrefix = True
-        Me.btnUpdateOrder.TextOffset = New System.Drawing.Point(-1, -2)
-        '
-        'btnDeleteOrder
-        '
-        Me.btnDeleteOrder.BorderRadius = 8
-        Me.btnDeleteOrder.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.btnDeleteOrder.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.btnDeleteOrder.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnDeleteOrder.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.btnDeleteOrder.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.btnDeleteOrder.FillColor = System.Drawing.Color.Red
-        Me.btnDeleteOrder.FillColor2 = System.Drawing.Color.Red
-        Me.btnDeleteOrder.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnDeleteOrder.ForeColor = System.Drawing.Color.Black
-        Me.btnDeleteOrder.Image = CType(resources.GetObject("btnDeleteOrder.Image"), System.Drawing.Image)
-        Me.btnDeleteOrder.Location = New System.Drawing.Point(483, 746)
-        Me.btnDeleteOrder.Name = "btnDeleteOrder"
-        Me.btnDeleteOrder.Size = New System.Drawing.Size(135, 45)
-        Me.btnDeleteOrder.TabIndex = 19
-        Me.btnDeleteOrder.Text = "Hapus"
-        Me.btnDeleteOrder.TextOffset = New System.Drawing.Point(2, -2)
-        '
-        'Guna2ImageButton1
-        '
-        Me.Guna2ImageButton1.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2ImageButton1.CheckedState.ImageSize = New System.Drawing.Size(64, 64)
-        Me.Guna2ImageButton1.HoverState.ImageSize = New System.Drawing.Size(64, 64)
-        Me.Guna2ImageButton1.Image = CType(resources.GetObject("Guna2ImageButton1.Image"), System.Drawing.Image)
-        Me.Guna2ImageButton1.ImageOffset = New System.Drawing.Point(0, 0)
-        Me.Guna2ImageButton1.ImageRotate = 0!
-        Me.Guna2ImageButton1.ImageSize = New System.Drawing.Size(120, 120)
-        Me.Guna2ImageButton1.Location = New System.Drawing.Point(26, 8)
-        Me.Guna2ImageButton1.Name = "Guna2ImageButton1"
-        Me.Guna2ImageButton1.PressedState.ImageSize = New System.Drawing.Size(64, 64)
-        Me.Guna2ImageButton1.Size = New System.Drawing.Size(144, 111)
-        Me.Guna2ImageButton1.TabIndex = 7
+        Me.btnCari.BorderRadius = 8
+        Me.btnCari.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnCari.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnCari.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnCari.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnCari.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnCari.FillColor = System.Drawing.Color.Chartreuse
+        Me.btnCari.FillColor2 = System.Drawing.Color.Chartreuse
+        Me.btnCari.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnCari.ForeColor = System.Drawing.Color.Black
+        Me.btnCari.Location = New System.Drawing.Point(678, 3)
+        Me.btnCari.Name = "btnCari"
+        Me.btnCari.Size = New System.Drawing.Size(76, 26)
+        Me.btnCari.TabIndex = 21
+        Me.btnCari.Text = "Cari"
+        Me.btnCari.TextOffset = New System.Drawing.Point(0, -2)
         '
         'FrmOrder
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
         Me.AutoScroll = True
         Me.ClientSize = New System.Drawing.Size(1028, 859)
-        Me.Controls.Add(Me.lblOrderSystemStatus)
         Me.Controls.Add(Me.lblTotalOrder)
         Me.Controls.Add(Me.lblTotalService)
         Me.Controls.Add(Me.pnlContent)
@@ -1081,6 +1069,8 @@ Partial Class FrmOrder
         Me.pnlOrderForm.PerformLayout()
         Me.pnlSearchCustomer.ResumeLayout(False)
         Me.pnlSearchCustomer.PerformLayout()
+        Me.Guna2Panel2.ResumeLayout(False)
+        Me.Guna2Panel2.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -1089,7 +1079,7 @@ Partial Class FrmOrder
     Friend WithEvents pnlSidebarServices As Guna.UI2.WinForms.Guna2CustomGradientPanel
     Friend WithEvents Guna2Button7 As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents Guna2ImageButton1 As Guna.UI2.WinForms.Guna2ImageButton
-    Friend WithEvents Guna2TileButton1 As Guna.UI2.WinForms.Guna2TileButton
+    Friend WithEvents btnLogout As Guna.UI2.WinForms.Guna2TileButton
     Friend WithEvents Guna2Button6 As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents Guna2Button5 As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents btnMasterUser As Guna.UI2.WinForms.Guna2Button
@@ -1110,7 +1100,6 @@ Partial Class FrmOrder
     Friend WithEvents dtpOrderDate As Guna.UI2.WinForms.Guna2DateTimePicker
     Friend WithEvents cmbStaff As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents Guna2HtmlLabel2 As Guna.UI2.WinForms.Guna2HtmlLabel
-    Friend WithEvents cmbCustomer As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents cmbOrderStatus As Guna.UI2.WinForms.Guna2ComboBox
     Friend WithEvents pnlOrderDetail As Guna.UI2.WinForms.Guna2GroupBox
     Friend WithEvents cmbService As Guna.UI2.WinForms.Guna2ComboBox
@@ -1118,7 +1107,6 @@ Partial Class FrmOrder
     Friend WithEvents Guna2HtmlLabel9 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents Guna2HtmlLabel11 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents Guna2HtmlLabel12 As Guna.UI2.WinForms.Guna2HtmlLabel
-    Friend WithEvents Guna2HtmlLabel13 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents pnlSearchCustomer As Guna.UI2.WinForms.Guna2Panel
     Friend WithEvents txtSearchCustomer As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents Guna2HtmlLabel10 As Guna.UI2.WinForms.Guna2HtmlLabel
@@ -1127,11 +1115,8 @@ Partial Class FrmOrder
     Friend WithEvents btnResetOrder As Guna.UI2.WinForms.Guna2GradientButton
     Friend WithEvents btnUpdateOrder As Guna.UI2.WinForms.Guna2GradientButton
     Friend WithEvents btnDeleteOrder As Guna.UI2.WinForms.Guna2GradientButton
-    Friend WithEvents btnClearService As Guna.UI2.WinForms.Guna2GradientButton
-    Friend WithEvents btnAddService As Guna.UI2.WinForms.Guna2GradientButton
     Friend WithEvents nudQuantity As Guna.UI2.WinForms.Guna2NumericUpDown
     Friend WithEvents txtUnitPrice As Guna.UI2.WinForms.Guna2TextBox
-    Friend WithEvents txtSubtotal As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents txtPricingType As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents Guna2Panel1 As Guna.UI2.WinForms.Guna2Panel
     Friend WithEvents chkExpress As Guna.UI2.WinForms.Guna2CheckBox
@@ -1142,7 +1127,12 @@ Partial Class FrmOrder
     Friend WithEvents numTransportFee As Guna.UI2.WinForms.Guna2NumericUpDown
     Friend WithEvents lblTotalService As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents lblTotalOrder As Guna.UI2.WinForms.Guna2HtmlLabel
-    Friend WithEvents lblOrderSystemStatus As Guna.UI2.WinForms.Guna2HtmlLabel
-    Friend WithEvents lblUnit As Guna.UI2.WinForms.Guna2TextBox
     Friend WithEvents btnAntarJemput As Guna.UI2.WinForms.Guna2Button
+    Friend WithEvents lblUnit As Guna.UI2.WinForms.Guna2TextBox
+    Friend WithEvents txtNamaCustomer As Guna.UI2.WinForms.Guna2TextBox
+    Friend WithEvents TextBox1 As TextBox
+    Friend WithEvents Guna2Panel2 As Guna.UI2.WinForms.Guna2Panel
+    Friend WithEvents txtCari As Guna.UI2.WinForms.Guna2TextBox
+    Friend WithEvents Guna2HtmlLabel13 As Guna.UI2.WinForms.Guna2HtmlLabel
+    Friend WithEvents btnCari As Guna.UI2.WinForms.Guna2GradientButton
 End Class

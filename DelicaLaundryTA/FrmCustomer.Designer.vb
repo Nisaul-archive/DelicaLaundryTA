@@ -23,9 +23,9 @@ Partial Class FrmCustomer
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FrmCustomer))
-        Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle9 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle10 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle11 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle12 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.pnlHeaderServices = New Guna.UI2.WinForms.Guna2CustomGradientPanel()
         Me.lblDelicaLaundryServices = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2HtmlLabel2 = New Guna.UI2.WinForms.Guna2HtmlLabel()
@@ -33,11 +33,11 @@ Partial Class FrmCustomer
         Me.Guna2CustomGradientPanel2 = New Guna.UI2.WinForms.Guna2CustomGradientPanel()
         Me.pnlSidebarServices = New Guna.UI2.WinForms.Guna2CustomGradientPanel()
         Me.btnAntarJemput = New Guna.UI2.WinForms.Guna2Button()
-        Me.Guna2Button7 = New Guna.UI2.WinForms.Guna2Button()
+        Me.btnLaporan = New Guna.UI2.WinForms.Guna2Button()
         Me.Guna2ImageButton1 = New Guna.UI2.WinForms.Guna2ImageButton()
-        Me.Guna2TileButton1 = New Guna.UI2.WinForms.Guna2TileButton()
-        Me.Guna2Button6 = New Guna.UI2.WinForms.Guna2Button()
-        Me.Guna2Button5 = New Guna.UI2.WinForms.Guna2Button()
+        Me.btnLogout = New Guna.UI2.WinForms.Guna2TileButton()
+        Me.btnPayment = New Guna.UI2.WinForms.Guna2Button()
+        Me.btnTransaksi = New Guna.UI2.WinForms.Guna2Button()
         Me.btnMasterUser = New Guna.UI2.WinForms.Guna2Button()
         Me.btnMasterService = New Guna.UI2.WinForms.Guna2Button()
         Me.btnMasterCustomer = New Guna.UI2.WinForms.Guna2Button()
@@ -132,11 +132,11 @@ Partial Class FrmCustomer
         'pnlSidebarServices
         '
         Me.pnlSidebarServices.Controls.Add(Me.btnAntarJemput)
-        Me.pnlSidebarServices.Controls.Add(Me.Guna2Button7)
+        Me.pnlSidebarServices.Controls.Add(Me.btnLaporan)
         Me.pnlSidebarServices.Controls.Add(Me.Guna2ImageButton1)
-        Me.pnlSidebarServices.Controls.Add(Me.Guna2TileButton1)
-        Me.pnlSidebarServices.Controls.Add(Me.Guna2Button6)
-        Me.pnlSidebarServices.Controls.Add(Me.Guna2Button5)
+        Me.pnlSidebarServices.Controls.Add(Me.btnLogout)
+        Me.pnlSidebarServices.Controls.Add(Me.btnPayment)
+        Me.pnlSidebarServices.Controls.Add(Me.btnTransaksi)
         Me.pnlSidebarServices.Controls.Add(Me.btnMasterUser)
         Me.pnlSidebarServices.Controls.Add(Me.btnMasterService)
         Me.pnlSidebarServices.Controls.Add(Me.btnMasterCustomer)
@@ -168,23 +168,23 @@ Partial Class FrmCustomer
         Me.btnAntarJemput.Text = "Antar-Jemput"
         Me.btnAntarJemput.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
         '
-        'Guna2Button7
+        'btnLaporan
         '
-        Me.Guna2Button7.BackColor = System.Drawing.Color.CornflowerBlue
-        Me.Guna2Button7.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2Button7.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2Button7.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2Button7.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.Guna2Button7.FillColor = System.Drawing.Color.Transparent
-        Me.Guna2Button7.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2Button7.ForeColor = System.Drawing.Color.White
-        Me.Guna2Button7.Location = New System.Drawing.Point(1, 494)
-        Me.Guna2Button7.Name = "Guna2Button7"
-        Me.Guna2Button7.PressedColor = System.Drawing.Color.LightSkyBlue
-        Me.Guna2Button7.Size = New System.Drawing.Size(200, 45)
-        Me.Guna2Button7.TabIndex = 9
-        Me.Guna2Button7.Text = "Laporan"
-        Me.Guna2Button7.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btnLaporan.BackColor = System.Drawing.Color.CornflowerBlue
+        Me.btnLaporan.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnLaporan.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnLaporan.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnLaporan.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnLaporan.FillColor = System.Drawing.Color.Transparent
+        Me.btnLaporan.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnLaporan.ForeColor = System.Drawing.Color.White
+        Me.btnLaporan.Location = New System.Drawing.Point(1, 494)
+        Me.btnLaporan.Name = "btnLaporan"
+        Me.btnLaporan.PressedColor = System.Drawing.Color.LightSkyBlue
+        Me.btnLaporan.Size = New System.Drawing.Size(200, 45)
+        Me.btnLaporan.TabIndex = 9
+        Me.btnLaporan.Text = "Laporan"
+        Me.btnLaporan.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
         '
         'Guna2ImageButton1
         '
@@ -201,61 +201,62 @@ Partial Class FrmCustomer
         Me.Guna2ImageButton1.Size = New System.Drawing.Size(144, 111)
         Me.Guna2ImageButton1.TabIndex = 7
         '
-        'Guna2TileButton1
+        'btnLogout
         '
-        Me.Guna2TileButton1.AutoRoundedCorners = True
-        Me.Guna2TileButton1.BackColor = System.Drawing.Color.Transparent
-        Me.Guna2TileButton1.BorderColor = System.Drawing.Color.Transparent
-        Me.Guna2TileButton1.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2TileButton1.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2TileButton1.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2TileButton1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.Guna2TileButton1.FillColor = System.Drawing.Color.White
-        Me.Guna2TileButton1.Font = New System.Drawing.Font("Segoe UI", 9.0!)
-        Me.Guna2TileButton1.ForeColor = System.Drawing.Color.Black
-        Me.Guna2TileButton1.Location = New System.Drawing.Point(12, 572)
-        Me.Guna2TileButton1.Name = "Guna2TileButton1"
-        Me.Guna2TileButton1.Size = New System.Drawing.Size(180, 45)
-        Me.Guna2TileButton1.TabIndex = 6
-        Me.Guna2TileButton1.Text = "Logout"
+        Me.btnLogout.AutoRoundedCorners = True
+        Me.btnLogout.BackColor = System.Drawing.Color.Red
+        Me.btnLogout.BorderColor = System.Drawing.Color.Transparent
+        Me.btnLogout.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnLogout.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnLogout.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnLogout.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnLogout.Dock = System.Windows.Forms.DockStyle.Bottom
+        Me.btnLogout.FillColor = System.Drawing.Color.Transparent
+        Me.btnLogout.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnLogout.ForeColor = System.Drawing.Color.Black
+        Me.btnLogout.Location = New System.Drawing.Point(0, 599)
+        Me.btnLogout.Name = "btnLogout"
+        Me.btnLogout.Size = New System.Drawing.Size(200, 45)
+        Me.btnLogout.TabIndex = 6
+        Me.btnLogout.Text = "Logout"
         '
-        'Guna2Button6
+        'btnPayment
         '
-        Me.Guna2Button6.BackColor = System.Drawing.Color.CornflowerBlue
-        Me.Guna2Button6.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2Button6.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2Button6.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2Button6.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.Guna2Button6.FillColor = System.Drawing.Color.Transparent
-        Me.Guna2Button6.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2Button6.ForeColor = System.Drawing.Color.White
-        Me.Guna2Button6.Location = New System.Drawing.Point(0, 393)
-        Me.Guna2Button6.Name = "Guna2Button6"
-        Me.Guna2Button6.PressedColor = System.Drawing.Color.LightSkyBlue
-        Me.Guna2Button6.Size = New System.Drawing.Size(200, 45)
-        Me.Guna2Button6.TabIndex = 5
-        Me.Guna2Button6.Text = "Pembayaran"
-        Me.Guna2Button6.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btnPayment.BackColor = System.Drawing.Color.CornflowerBlue
+        Me.btnPayment.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnPayment.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnPayment.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnPayment.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnPayment.FillColor = System.Drawing.Color.Transparent
+        Me.btnPayment.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnPayment.ForeColor = System.Drawing.Color.White
+        Me.btnPayment.Location = New System.Drawing.Point(0, 393)
+        Me.btnPayment.Name = "btnPayment"
+        Me.btnPayment.PressedColor = System.Drawing.Color.LightSkyBlue
+        Me.btnPayment.Size = New System.Drawing.Size(200, 45)
+        Me.btnPayment.TabIndex = 5
+        Me.btnPayment.Text = "Pembayaran"
+        Me.btnPayment.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
         '
-        'Guna2Button5
+        'btnTransaksi
         '
-        Me.Guna2Button5.BackColor = System.Drawing.Color.CornflowerBlue
-        Me.Guna2Button5.BorderColor = System.Drawing.Color.Transparent
-        Me.Guna2Button5.BorderRadius = 30
-        Me.Guna2Button5.DisabledState.BorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2Button5.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
-        Me.Guna2Button5.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
-        Me.Guna2Button5.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
-        Me.Guna2Button5.FillColor = System.Drawing.Color.Transparent
-        Me.Guna2Button5.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold)
-        Me.Guna2Button5.ForeColor = System.Drawing.Color.White
-        Me.Guna2Button5.Location = New System.Drawing.Point(1, 341)
-        Me.Guna2Button5.Name = "Guna2Button5"
-        Me.Guna2Button5.PressedColor = System.Drawing.Color.LightSkyBlue
-        Me.Guna2Button5.Size = New System.Drawing.Size(200, 45)
-        Me.Guna2Button5.TabIndex = 4
-        Me.Guna2Button5.Text = "Transaksi Pesanan"
-        Me.Guna2Button5.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
+        Me.btnTransaksi.BackColor = System.Drawing.Color.CornflowerBlue
+        Me.btnTransaksi.BorderColor = System.Drawing.Color.Transparent
+        Me.btnTransaksi.BorderRadius = 30
+        Me.btnTransaksi.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.btnTransaksi.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.btnTransaksi.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.btnTransaksi.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.btnTransaksi.FillColor = System.Drawing.Color.Transparent
+        Me.btnTransaksi.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold)
+        Me.btnTransaksi.ForeColor = System.Drawing.Color.White
+        Me.btnTransaksi.Location = New System.Drawing.Point(1, 341)
+        Me.btnTransaksi.Name = "btnTransaksi"
+        Me.btnTransaksi.PressedColor = System.Drawing.Color.LightSkyBlue
+        Me.btnTransaksi.Size = New System.Drawing.Size(200, 45)
+        Me.btnTransaksi.TabIndex = 4
+        Me.btnTransaksi.Text = "Transaksi Pesanan"
+        Me.btnTransaksi.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
         '
         'btnMasterUser
         '
@@ -308,7 +309,7 @@ Partial Class FrmCustomer
         Me.btnMasterCustomer.PressedColor = System.Drawing.Color.LightSkyBlue
         Me.btnMasterCustomer.Size = New System.Drawing.Size(200, 45)
         Me.btnMasterCustomer.TabIndex = 1
-        Me.btnMasterCustomer.Text = "Pesanan Pelanggan"
+        Me.btnMasterCustomer.Text = "Master Pelanggan"
         Me.btnMasterCustomer.TextAlign = System.Windows.Forms.HorizontalAlignment.Left
         '
         'Guna2Button1
@@ -361,7 +362,7 @@ Partial Class FrmCustomer
         Me.Guna2HtmlLabel1.BackColor = System.Drawing.Color.Transparent
         Me.Guna2HtmlLabel1.Font = New System.Drawing.Font("Segoe UI", 13.0!, System.Drawing.FontStyle.Bold)
         Me.Guna2HtmlLabel1.ForeColor = System.Drawing.Color.Transparent
-        Me.Guna2HtmlLabel1.Location = New System.Drawing.Point(14, 8)
+        Me.Guna2HtmlLabel1.Location = New System.Drawing.Point(3, 0)
         Me.Guna2HtmlLabel1.Name = "Guna2HtmlLabel1"
         Me.Guna2HtmlLabel1.Size = New System.Drawing.Size(344, 38)
         Me.Guna2HtmlLabel1.TabIndex = 0
@@ -372,7 +373,7 @@ Partial Class FrmCustomer
         Me.Guna2HtmlLabel8.BackColor = System.Drawing.Color.Transparent
         Me.Guna2HtmlLabel8.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Guna2HtmlLabel8.ForeColor = System.Drawing.SystemColors.ButtonHighlight
-        Me.Guna2HtmlLabel8.Location = New System.Drawing.Point(15, 39)
+        Me.Guna2HtmlLabel8.Location = New System.Drawing.Point(15, 48)
         Me.Guna2HtmlLabel8.Name = "Guna2HtmlLabel8"
         Me.Guna2HtmlLabel8.Size = New System.Drawing.Size(170, 27)
         Me.Guna2HtmlLabel8.TabIndex = 1
@@ -684,27 +685,27 @@ Partial Class FrmCustomer
         '
         'dgvCustomer
         '
-        DataGridViewCellStyle7.BackColor = System.Drawing.Color.White
-        Me.dgvCustomer.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle7
+        DataGridViewCellStyle10.BackColor = System.Drawing.Color.White
+        Me.dgvCustomer.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle10
         Me.dgvCustomer.BackgroundColor = System.Drawing.Color.WhiteSmoke
-        DataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(CType(CType(100, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(255, Byte), Integer))
-        DataGridViewCellStyle8.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle8.ForeColor = System.Drawing.Color.White
-        DataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight
-        DataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText
-        DataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.dgvCustomer.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle8
+        DataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle11.BackColor = System.Drawing.Color.FromArgb(CType(CType(100, Byte), Integer), CType(CType(88, Byte), Integer), CType(CType(255, Byte), Integer))
+        DataGridViewCellStyle11.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle11.ForeColor = System.Drawing.Color.White
+        DataGridViewCellStyle11.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle11.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.dgvCustomer.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle11
         Me.dgvCustomer.ColumnHeadersHeight = 4
         Me.dgvCustomer.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.EnableResizing
-        DataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle9.BackColor = System.Drawing.Color.White
-        DataGridViewCellStyle9.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        DataGridViewCellStyle9.ForeColor = System.Drawing.SystemColors.ControlText
-        DataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(231, Byte), Integer), CType(CType(229, Byte), Integer), CType(CType(255, Byte), Integer))
-        DataGridViewCellStyle9.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(71, Byte), Integer), CType(CType(69, Byte), Integer), CType(CType(94, Byte), Integer))
-        DataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
-        Me.dgvCustomer.DefaultCellStyle = DataGridViewCellStyle9
+        DataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle12.BackColor = System.Drawing.Color.White
+        DataGridViewCellStyle12.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle12.ForeColor = System.Drawing.SystemColors.ControlText
+        DataGridViewCellStyle12.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(231, Byte), Integer), CType(CType(229, Byte), Integer), CType(CType(255, Byte), Integer))
+        DataGridViewCellStyle12.SelectionForeColor = System.Drawing.Color.FromArgb(CType(CType(71, Byte), Integer), CType(CType(69, Byte), Integer), CType(CType(94, Byte), Integer))
+        DataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.dgvCustomer.DefaultCellStyle = DataGridViewCellStyle12
         Me.dgvCustomer.GridColor = System.Drawing.Color.FromArgb(CType(CType(231, Byte), Integer), CType(CType(229, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.dgvCustomer.Location = New System.Drawing.Point(15, 444)
         Me.dgvCustomer.Name = "dgvCustomer"
@@ -770,14 +771,14 @@ Partial Class FrmCustomer
     Friend WithEvents Guna2CustomGradientPanel2 As Guna.UI2.WinForms.Guna2CustomGradientPanel
     Friend WithEvents pnlSidebarServices As Guna.UI2.WinForms.Guna2CustomGradientPanel
     Friend WithEvents Guna2ImageButton1 As Guna.UI2.WinForms.Guna2ImageButton
-    Friend WithEvents Guna2TileButton1 As Guna.UI2.WinForms.Guna2TileButton
-    Friend WithEvents Guna2Button6 As Guna.UI2.WinForms.Guna2Button
-    Friend WithEvents Guna2Button5 As Guna.UI2.WinForms.Guna2Button
+    Friend WithEvents btnLogout As Guna.UI2.WinForms.Guna2TileButton
+    Friend WithEvents btnPayment As Guna.UI2.WinForms.Guna2Button
+    Friend WithEvents btnTransaksi As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents btnMasterUser As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents btnMasterService As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents btnMasterCustomer As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents Guna2Button1 As Guna.UI2.WinForms.Guna2Button
-    Friend WithEvents Guna2Button7 As Guna.UI2.WinForms.Guna2Button
+    Friend WithEvents btnLaporan As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents pnlContent As Guna.UI2.WinForms.Guna2CustomGradientPanel
     Friend WithEvents Guna2HtmlLabel6 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents grpCustomerForm As Guna.UI2.WinForms.Guna2GroupBox
