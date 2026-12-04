@@ -34,56 +34,56 @@ Partial Class FrmDashboardCustomer
         Me.lblCustomerName = New System.Windows.Forms.Label()
         Me.Guna2HtmlLabel1 = New Guna.UI2.WinForms.Guna2HtmlLabel()
         Me.Guna2HtmlLabel8 = New Guna.UI2.WinForms.Guna2HtmlLabel()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.pnlWorkspace = New System.Windows.Forms.Panel()
-        Me.lblWelcome = New System.Windows.Forms.Label()
         Me.pnlPageHeading = New System.Windows.Forms.Panel()
-        Me.pnlFooter = New System.Windows.Forms.Panel()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.pnlRiwayatPesanan = New System.Windows.Forms.Panel()
-        Me.dgvRiwayatPesanan = New System.Windows.Forms.DataGridView()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.Label7 = New System.Windows.Forms.Label()
+        Me.lblTitleDashboard = New System.Windows.Forms.Label()
+        Me.pnlTotalPesanan = New System.Windows.Forms.Panel()
+        Me.lblTitleTotalPesanan = New System.Windows.Forms.Label()
+        Me.lblTotalPesananCust = New System.Windows.Forms.Label()
+        Me.pnlProses = New System.Windows.Forms.Panel()
+        Me.lblTitleProses = New System.Windows.Forms.Label()
+        Me.lblProsesCust = New System.Windows.Forms.Label()
+        Me.pnlSelesai = New System.Windows.Forms.Panel()
+        Me.lblTitleSelesai = New System.Windows.Forms.Label()
+        Me.lblSelesaiCust = New System.Windows.Forms.Label()
+        Me.pnlBelumBayar = New System.Windows.Forms.Panel()
+        Me.lblTitleBelumDibayar = New System.Windows.Forms.Label()
+        Me.lblBelumDibayarCust = New System.Windows.Forms.Label()
         Me.pnlPesananAktif = New System.Windows.Forms.Panel()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.lblNoPesanan = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.lblTitleStatus = New System.Windows.Forms.Label()
-        Me.lblTitleLayanan = New System.Windows.Forms.Label()
-        Me.lblTitleNoPesanan = New System.Windows.Forms.Label()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.lblPesananAktif = New System.Windows.Forms.Label()
-        Me.pnlBelumBayar = New System.Windows.Forms.Panel()
-        Me.lblBelumDibayarCust = New System.Windows.Forms.Label()
-        Me.lblTitleBelumDibayar = New System.Windows.Forms.Label()
-        Me.pnlSelesai = New System.Windows.Forms.Panel()
-        Me.lblSelesaiCust = New System.Windows.Forms.Label()
-        Me.lblTitleSelesai = New System.Windows.Forms.Label()
-        Me.pnlProses = New System.Windows.Forms.Panel()
-        Me.lblProsesCust = New System.Windows.Forms.Label()
-        Me.lblTitleProses = New System.Windows.Forms.Label()
-        Me.pnlTotalPesanan = New System.Windows.Forms.Panel()
-        Me.lblTotalPesananCust = New System.Windows.Forms.Label()
-        Me.lblTitleTotalPesanan = New System.Windows.Forms.Label()
-        Me.lblTitleDashboard = New System.Windows.Forms.Label()
+        Me.lblTitleNoPesanan = New System.Windows.Forms.Label()
+        Me.lblTitleLayanan = New System.Windows.Forms.Label()
+        Me.lblTitleStatus = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.Label4 = New System.Windows.Forms.Label()
+        Me.lblNoPesanan = New System.Windows.Forms.Label()
+        Me.Label5 = New System.Windows.Forms.Label()
+        Me.Label6 = New System.Windows.Forms.Label()
+        Me.pnlRiwayatPesanan = New System.Windows.Forms.Panel()
+        Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.Label7 = New System.Windows.Forms.Label()
+        Me.dgvRiwayatPesanan = New System.Windows.Forms.DataGridView()
+        Me.pnlFooter = New System.Windows.Forms.Panel()
+        Me.Label8 = New System.Windows.Forms.Label()
+        Me.pnlWorkspace = New System.Windows.Forms.Panel()
+        Me.lblWelcome = New System.Windows.Forms.Label()
+        Me.Panel1 = New System.Windows.Forms.Panel()
         Me.pnlSidebarDashboardOperasional.SuspendLayout()
         Me.pnlHeaderDashboardCustomer.SuspendLayout()
-        Me.Panel1.SuspendLayout()
-        Me.pnlWorkspace.SuspendLayout()
         Me.pnlPageHeading.SuspendLayout()
-        Me.pnlFooter.SuspendLayout()
-        Me.pnlRiwayatPesanan.SuspendLayout()
-        CType(Me.dgvRiwayatPesanan, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.Panel3.SuspendLayout()
+        Me.pnlTotalPesanan.SuspendLayout()
+        Me.pnlProses.SuspendLayout()
+        Me.pnlSelesai.SuspendLayout()
+        Me.pnlBelumBayar.SuspendLayout()
         Me.pnlPesananAktif.SuspendLayout()
         Me.Panel2.SuspendLayout()
-        Me.pnlBelumBayar.SuspendLayout()
-        Me.pnlSelesai.SuspendLayout()
-        Me.pnlProses.SuspendLayout()
-        Me.pnlTotalPesanan.SuspendLayout()
+        Me.pnlRiwayatPesanan.SuspendLayout()
+        Me.Panel3.SuspendLayout()
+        CType(Me.dgvRiwayatPesanan, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.pnlFooter.SuspendLayout()
+        Me.pnlWorkspace.SuspendLayout()
+        Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
         'pnlSidebarDashboardOperasional
@@ -266,15 +266,380 @@ Partial Class FrmDashboardCustomer
         Me.Guna2HtmlLabel8.TabIndex = 1
         Me.Guna2HtmlLabel8.Text = "Management System"
         '
-        'Panel1
+        'pnlPageHeading
         '
-        Me.Panel1.Controls.Add(Me.pnlWorkspace)
-        Me.Panel1.Controls.Add(Me.pnlPageHeading)
-        Me.Panel1.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.Panel1.Location = New System.Drawing.Point(200, 78)
-        Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(1106, 780)
-        Me.Panel1.TabIndex = 15
+        Me.pnlPageHeading.AutoScroll = True
+        Me.pnlPageHeading.BackColor = System.Drawing.SystemColors.GradientActiveCaption
+        Me.pnlPageHeading.Controls.Add(Me.pnlFooter)
+        Me.pnlPageHeading.Controls.Add(Me.pnlRiwayatPesanan)
+        Me.pnlPageHeading.Controls.Add(Me.pnlPesananAktif)
+        Me.pnlPageHeading.Controls.Add(Me.pnlBelumBayar)
+        Me.pnlPageHeading.Controls.Add(Me.pnlSelesai)
+        Me.pnlPageHeading.Controls.Add(Me.pnlProses)
+        Me.pnlPageHeading.Controls.Add(Me.pnlTotalPesanan)
+        Me.pnlPageHeading.Controls.Add(Me.lblTitleDashboard)
+        Me.pnlPageHeading.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.pnlPageHeading.Location = New System.Drawing.Point(0, 0)
+        Me.pnlPageHeading.Name = "pnlPageHeading"
+        Me.pnlPageHeading.Size = New System.Drawing.Size(1106, 780)
+        Me.pnlPageHeading.TabIndex = 2
+        '
+        'lblTitleDashboard
+        '
+        Me.lblTitleDashboard.AutoSize = True
+        Me.lblTitleDashboard.BackColor = System.Drawing.Color.Transparent
+        Me.lblTitleDashboard.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTitleDashboard.ForeColor = System.Drawing.Color.MidnightBlue
+        Me.lblTitleDashboard.Location = New System.Drawing.Point(17, 6)
+        Me.lblTitleDashboard.Name = "lblTitleDashboard"
+        Me.lblTitleDashboard.Size = New System.Drawing.Size(244, 48)
+        Me.lblTitleDashboard.TabIndex = 0
+        Me.lblTitleDashboard.Text = "DASHBOARD"
+        '
+        'pnlTotalPesanan
+        '
+        Me.pnlTotalPesanan.BackColor = System.Drawing.Color.White
+        Me.pnlTotalPesanan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.pnlTotalPesanan.Controls.Add(Me.lblTotalPesananCust)
+        Me.pnlTotalPesanan.Controls.Add(Me.lblTitleTotalPesanan)
+        Me.pnlTotalPesanan.Location = New System.Drawing.Point(33, 169)
+        Me.pnlTotalPesanan.Name = "pnlTotalPesanan"
+        Me.pnlTotalPesanan.Padding = New System.Windows.Forms.Padding(10)
+        Me.pnlTotalPesanan.Size = New System.Drawing.Size(299, 112)
+        Me.pnlTotalPesanan.TabIndex = 1
+        '
+        'lblTitleTotalPesanan
+        '
+        Me.lblTitleTotalPesanan.AutoSize = True
+        Me.lblTitleTotalPesanan.BackColor = System.Drawing.Color.Transparent
+        Me.lblTitleTotalPesanan.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTitleTotalPesanan.Location = New System.Drawing.Point(3, -1)
+        Me.lblTitleTotalPesanan.Name = "lblTitleTotalPesanan"
+        Me.lblTitleTotalPesanan.Size = New System.Drawing.Size(118, 25)
+        Me.lblTitleTotalPesanan.TabIndex = 0
+        Me.lblTitleTotalPesanan.Text = "Total Pesanan"
+        '
+        'lblTotalPesananCust
+        '
+        Me.lblTotalPesananCust.AutoSize = True
+        Me.lblTotalPesananCust.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTotalPesananCust.ForeColor = System.Drawing.Color.MidnightBlue
+        Me.lblTotalPesananCust.Location = New System.Drawing.Point(13, 34)
+        Me.lblTotalPesananCust.Name = "lblTotalPesananCust"
+        Me.lblTotalPesananCust.Size = New System.Drawing.Size(41, 48)
+        Me.lblTotalPesananCust.TabIndex = 2
+        Me.lblTotalPesananCust.Text = "0"
+        Me.lblTotalPesananCust.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'pnlProses
+        '
+        Me.pnlProses.BackColor = System.Drawing.Color.White
+        Me.pnlProses.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.pnlProses.Controls.Add(Me.lblProsesCust)
+        Me.pnlProses.Controls.Add(Me.lblTitleProses)
+        Me.pnlProses.Location = New System.Drawing.Point(454, 169)
+        Me.pnlProses.Name = "pnlProses"
+        Me.pnlProses.Padding = New System.Windows.Forms.Padding(10)
+        Me.pnlProses.Size = New System.Drawing.Size(311, 112)
+        Me.pnlProses.TabIndex = 4
+        '
+        'lblTitleProses
+        '
+        Me.lblTitleProses.AutoSize = True
+        Me.lblTitleProses.BackColor = System.Drawing.Color.Transparent
+        Me.lblTitleProses.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTitleProses.Location = New System.Drawing.Point(3, -1)
+        Me.lblTitleProses.Name = "lblTitleProses"
+        Me.lblTitleProses.Size = New System.Drawing.Size(129, 25)
+        Me.lblTitleProses.TabIndex = 1
+        Me.lblTitleProses.Text = "Sedang Proses"
+        '
+        'lblProsesCust
+        '
+        Me.lblProsesCust.AutoSize = True
+        Me.lblProsesCust.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblProsesCust.ForeColor = System.Drawing.Color.MidnightBlue
+        Me.lblProsesCust.Location = New System.Drawing.Point(13, 34)
+        Me.lblProsesCust.Name = "lblProsesCust"
+        Me.lblProsesCust.Size = New System.Drawing.Size(41, 48)
+        Me.lblProsesCust.TabIndex = 3
+        Me.lblProsesCust.Text = "0"
+        Me.lblProsesCust.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'pnlSelesai
+        '
+        Me.pnlSelesai.BackColor = System.Drawing.Color.White
+        Me.pnlSelesai.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.pnlSelesai.Controls.Add(Me.lblSelesaiCust)
+        Me.pnlSelesai.Controls.Add(Me.lblTitleSelesai)
+        Me.pnlSelesai.Location = New System.Drawing.Point(33, 299)
+        Me.pnlSelesai.Name = "pnlSelesai"
+        Me.pnlSelesai.Padding = New System.Windows.Forms.Padding(10)
+        Me.pnlSelesai.Size = New System.Drawing.Size(299, 112)
+        Me.pnlSelesai.TabIndex = 3
+        '
+        'lblTitleSelesai
+        '
+        Me.lblTitleSelesai.AutoSize = True
+        Me.lblTitleSelesai.BackColor = System.Drawing.Color.Transparent
+        Me.lblTitleSelesai.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTitleSelesai.Location = New System.Drawing.Point(3, -1)
+        Me.lblTitleSelesai.Name = "lblTitleSelesai"
+        Me.lblTitleSelesai.Size = New System.Drawing.Size(65, 25)
+        Me.lblTitleSelesai.TabIndex = 2
+        Me.lblTitleSelesai.Text = "Selesai"
+        '
+        'lblSelesaiCust
+        '
+        Me.lblSelesaiCust.AutoSize = True
+        Me.lblSelesaiCust.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblSelesaiCust.ForeColor = System.Drawing.Color.MidnightBlue
+        Me.lblSelesaiCust.Location = New System.Drawing.Point(13, 40)
+        Me.lblSelesaiCust.Name = "lblSelesaiCust"
+        Me.lblSelesaiCust.Size = New System.Drawing.Size(41, 48)
+        Me.lblSelesaiCust.TabIndex = 3
+        Me.lblSelesaiCust.Text = "0"
+        Me.lblSelesaiCust.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'pnlBelumBayar
+        '
+        Me.pnlBelumBayar.BackColor = System.Drawing.Color.White
+        Me.pnlBelumBayar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.pnlBelumBayar.Controls.Add(Me.lblBelumDibayarCust)
+        Me.pnlBelumBayar.Controls.Add(Me.lblTitleBelumDibayar)
+        Me.pnlBelumBayar.Location = New System.Drawing.Point(454, 299)
+        Me.pnlBelumBayar.Name = "pnlBelumBayar"
+        Me.pnlBelumBayar.Padding = New System.Windows.Forms.Padding(10)
+        Me.pnlBelumBayar.Size = New System.Drawing.Size(311, 112)
+        Me.pnlBelumBayar.TabIndex = 2
+        '
+        'lblTitleBelumDibayar
+        '
+        Me.lblTitleBelumDibayar.AutoSize = True
+        Me.lblTitleBelumDibayar.BackColor = System.Drawing.Color.Transparent
+        Me.lblTitleBelumDibayar.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTitleBelumDibayar.Location = New System.Drawing.Point(3, -1)
+        Me.lblTitleBelumDibayar.Name = "lblTitleBelumDibayar"
+        Me.lblTitleBelumDibayar.Size = New System.Drawing.Size(127, 25)
+        Me.lblTitleBelumDibayar.TabIndex = 3
+        Me.lblTitleBelumDibayar.Text = "Belum Dibayar"
+        '
+        'lblBelumDibayarCust
+        '
+        Me.lblBelumDibayarCust.AutoSize = True
+        Me.lblBelumDibayarCust.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblBelumDibayarCust.ForeColor = System.Drawing.Color.MidnightBlue
+        Me.lblBelumDibayarCust.Location = New System.Drawing.Point(13, 40)
+        Me.lblBelumDibayarCust.Name = "lblBelumDibayarCust"
+        Me.lblBelumDibayarCust.Size = New System.Drawing.Size(107, 48)
+        Me.lblBelumDibayarCust.TabIndex = 3
+        Me.lblBelumDibayarCust.Text = "Rp. 0"
+        Me.lblBelumDibayarCust.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'pnlPesananAktif
+        '
+        Me.pnlPesananAktif.BackColor = System.Drawing.Color.White
+        Me.pnlPesananAktif.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.pnlPesananAktif.Controls.Add(Me.Label6)
+        Me.pnlPesananAktif.Controls.Add(Me.Label5)
+        Me.pnlPesananAktif.Controls.Add(Me.lblNoPesanan)
+        Me.pnlPesananAktif.Controls.Add(Me.Label4)
+        Me.pnlPesananAktif.Controls.Add(Me.Label3)
+        Me.pnlPesananAktif.Controls.Add(Me.Label2)
+        Me.pnlPesananAktif.Controls.Add(Me.lblTitleStatus)
+        Me.pnlPesananAktif.Controls.Add(Me.lblTitleLayanan)
+        Me.pnlPesananAktif.Controls.Add(Me.lblTitleNoPesanan)
+        Me.pnlPesananAktif.Controls.Add(Me.Panel2)
+        Me.pnlPesananAktif.Location = New System.Drawing.Point(14, 440)
+        Me.pnlPesananAktif.Name = "pnlPesananAktif"
+        Me.pnlPesananAktif.Padding = New System.Windows.Forms.Padding(10)
+        Me.pnlPesananAktif.Size = New System.Drawing.Size(409, 230)
+        Me.pnlPesananAktif.TabIndex = 5
+        '
+        'Panel2
+        '
+        Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(212, Byte), Integer), CType(CType(233, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.Panel2.Controls.Add(Me.lblPesananAktif)
+        Me.Panel2.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel2.Location = New System.Drawing.Point(10, 10)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(387, 42)
+        Me.Panel2.TabIndex = 0
+        '
+        'lblPesananAktif
+        '
+        Me.lblPesananAktif.AutoSize = True
+        Me.lblPesananAktif.BackColor = System.Drawing.Color.Transparent
+        Me.lblPesananAktif.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblPesananAktif.Location = New System.Drawing.Point(3, 8)
+        Me.lblPesananAktif.Name = "lblPesananAktif"
+        Me.lblPesananAktif.Size = New System.Drawing.Size(129, 25)
+        Me.lblPesananAktif.TabIndex = 4
+        Me.lblPesananAktif.Text = "Pesanan Aktif"
+        '
+        'lblTitleNoPesanan
+        '
+        Me.lblTitleNoPesanan.AutoSize = True
+        Me.lblTitleNoPesanan.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTitleNoPesanan.Location = New System.Drawing.Point(5, 60)
+        Me.lblTitleNoPesanan.Name = "lblTitleNoPesanan"
+        Me.lblTitleNoPesanan.Size = New System.Drawing.Size(128, 28)
+        Me.lblTitleNoPesanan.TabIndex = 1
+        Me.lblTitleNoPesanan.Text = "No. Pesanan"
+        '
+        'lblTitleLayanan
+        '
+        Me.lblTitleLayanan.AutoSize = True
+        Me.lblTitleLayanan.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTitleLayanan.Location = New System.Drawing.Point(5, 117)
+        Me.lblTitleLayanan.Name = "lblTitleLayanan"
+        Me.lblTitleLayanan.Size = New System.Drawing.Size(90, 28)
+        Me.lblTitleLayanan.TabIndex = 2
+        Me.lblTitleLayanan.Text = "Layanan"
+        '
+        'lblTitleStatus
+        '
+        Me.lblTitleStatus.AutoSize = True
+        Me.lblTitleStatus.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTitleStatus.Location = New System.Drawing.Point(5, 171)
+        Me.lblTitleStatus.Name = "lblTitleStatus"
+        Me.lblTitleStatus.Size = New System.Drawing.Size(71, 28)
+        Me.lblTitleStatus.TabIndex = 3
+        Me.lblTitleStatus.Text = "Status"
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Location = New System.Drawing.Point(139, 60)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(17, 28)
+        Me.Label2.TabIndex = 4
+        Me.Label2.Text = ":"
+        '
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.Location = New System.Drawing.Point(139, 117)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(17, 28)
+        Me.Label3.TabIndex = 5
+        Me.Label3.Text = ":"
+        '
+        'Label4
+        '
+        Me.Label4.AutoSize = True
+        Me.Label4.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label4.Location = New System.Drawing.Point(139, 171)
+        Me.Label4.Name = "Label4"
+        Me.Label4.Size = New System.Drawing.Size(17, 28)
+        Me.Label4.TabIndex = 6
+        Me.Label4.Text = ":"
+        '
+        'lblNoPesanan
+        '
+        Me.lblNoPesanan.AutoSize = True
+        Me.lblNoPesanan.BackColor = System.Drawing.Color.Transparent
+        Me.lblNoPesanan.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblNoPesanan.Location = New System.Drawing.Point(161, 60)
+        Me.lblNoPesanan.Name = "lblNoPesanan"
+        Me.lblNoPesanan.Size = New System.Drawing.Size(190, 28)
+        Me.lblNoPesanan.TabIndex = 7
+        Me.lblNoPesanan.Text = "ORD-20261129-001"
+        '
+        'Label5
+        '
+        Me.Label5.AutoSize = True
+        Me.Label5.BackColor = System.Drawing.Color.Transparent
+        Me.Label5.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label5.Location = New System.Drawing.Point(161, 117)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(111, 28)
+        Me.Label5.TabIndex = 8
+        Me.Label5.Text = "Cuci Kering"
+        '
+        'Label6
+        '
+        Me.Label6.AutoSize = True
+        Me.Label6.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(212, Byte), Integer), CType(CType(59, Byte), Integer))
+        Me.Label6.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(59, Byte), Integer), CType(CType(112, Byte), Integer))
+        Me.Label6.Location = New System.Drawing.Point(161, 171)
+        Me.Label6.Name = "Label6"
+        Me.Label6.Size = New System.Drawing.Size(88, 28)
+        Me.Label6.TabIndex = 9
+        Me.Label6.Text = "Diproses"
+        '
+        'pnlRiwayatPesanan
+        '
+        Me.pnlRiwayatPesanan.BackColor = System.Drawing.Color.White
+        Me.pnlRiwayatPesanan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.pnlRiwayatPesanan.Controls.Add(Me.dgvRiwayatPesanan)
+        Me.pnlRiwayatPesanan.Controls.Add(Me.Panel3)
+        Me.pnlRiwayatPesanan.Location = New System.Drawing.Point(454, 440)
+        Me.pnlRiwayatPesanan.Name = "pnlRiwayatPesanan"
+        Me.pnlRiwayatPesanan.Padding = New System.Windows.Forms.Padding(8)
+        Me.pnlRiwayatPesanan.Size = New System.Drawing.Size(628, 230)
+        Me.pnlRiwayatPesanan.TabIndex = 6
+        '
+        'Panel3
+        '
+        Me.Panel3.BackColor = System.Drawing.Color.FromArgb(CType(CType(212, Byte), Integer), CType(CType(233, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.Panel3.Controls.Add(Me.Label7)
+        Me.Panel3.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel3.Location = New System.Drawing.Point(8, 8)
+        Me.Panel3.Name = "Panel3"
+        Me.Panel3.Size = New System.Drawing.Size(610, 42)
+        Me.Panel3.TabIndex = 0
+        '
+        'Label7
+        '
+        Me.Label7.AutoSize = True
+        Me.Label7.BackColor = System.Drawing.Color.Transparent
+        Me.Label7.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label7.Location = New System.Drawing.Point(3, 8)
+        Me.Label7.Name = "Label7"
+        Me.Label7.Size = New System.Drawing.Size(229, 25)
+        Me.Label7.TabIndex = 5
+        Me.Label7.Text = "Riwayat Pesanan Terakhir"
+        '
+        'dgvRiwayatPesanan
+        '
+        Me.dgvRiwayatPesanan.AllowUserToAddRows = False
+        Me.dgvRiwayatPesanan.AllowUserToDeleteRows = False
+        Me.dgvRiwayatPesanan.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        Me.dgvRiwayatPesanan.Location = New System.Drawing.Point(8, 56)
+        Me.dgvRiwayatPesanan.MultiSelect = False
+        Me.dgvRiwayatPesanan.Name = "dgvRiwayatPesanan"
+        Me.dgvRiwayatPesanan.ReadOnly = True
+        Me.dgvRiwayatPesanan.RowHeadersVisible = False
+        Me.dgvRiwayatPesanan.RowHeadersWidth = 62
+        Me.dgvRiwayatPesanan.RowTemplate.Height = 28
+        Me.dgvRiwayatPesanan.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
+        Me.dgvRiwayatPesanan.Size = New System.Drawing.Size(610, 164)
+        Me.dgvRiwayatPesanan.TabIndex = 1
+        '
+        'pnlFooter
+        '
+        Me.pnlFooter.BackColor = System.Drawing.Color.FromArgb(CType(CType(217, Byte), Integer), CType(CType(236, Byte), Integer), CType(CType(255, Byte), Integer))
+        Me.pnlFooter.Controls.Add(Me.Label8)
+        Me.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom
+        Me.pnlFooter.Location = New System.Drawing.Point(0, 724)
+        Me.pnlFooter.Name = "pnlFooter"
+        Me.pnlFooter.Padding = New System.Windows.Forms.Padding(10, 5, 10, 5)
+        Me.pnlFooter.Size = New System.Drawing.Size(1106, 56)
+        Me.pnlFooter.TabIndex = 7
+        '
+        'Label8
+        '
+        Me.Label8.AutoSize = True
+        Me.Label8.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label8.Location = New System.Drawing.Point(10, 13)
+        Me.Label8.Name = "Label8"
+        Me.Label8.Size = New System.Drawing.Size(260, 28)
+        Me.Label8.TabIndex = 10
+        Me.Label8.Text = "Sabtu, 29 November 2026"
         '
         'pnlWorkspace
         '
@@ -299,380 +664,15 @@ Partial Class FrmDashboardCustomer
         Me.lblWelcome.TabIndex = 3
         Me.lblWelcome.Text = "Selamat Datang, Andi Pratama!"
         '
-        'pnlPageHeading
+        'Panel1
         '
-        Me.pnlPageHeading.AutoScroll = True
-        Me.pnlPageHeading.BackColor = System.Drawing.SystemColors.GradientActiveCaption
-        Me.pnlPageHeading.Controls.Add(Me.pnlFooter)
-        Me.pnlPageHeading.Controls.Add(Me.pnlRiwayatPesanan)
-        Me.pnlPageHeading.Controls.Add(Me.pnlPesananAktif)
-        Me.pnlPageHeading.Controls.Add(Me.pnlBelumBayar)
-        Me.pnlPageHeading.Controls.Add(Me.pnlSelesai)
-        Me.pnlPageHeading.Controls.Add(Me.pnlProses)
-        Me.pnlPageHeading.Controls.Add(Me.pnlTotalPesanan)
-        Me.pnlPageHeading.Controls.Add(Me.lblTitleDashboard)
-        Me.pnlPageHeading.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.pnlPageHeading.Location = New System.Drawing.Point(0, 0)
-        Me.pnlPageHeading.Name = "pnlPageHeading"
-        Me.pnlPageHeading.Size = New System.Drawing.Size(1106, 780)
-        Me.pnlPageHeading.TabIndex = 2
-        '
-        'pnlFooter
-        '
-        Me.pnlFooter.BackColor = System.Drawing.Color.FromArgb(CType(CType(217, Byte), Integer), CType(CType(236, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.pnlFooter.Controls.Add(Me.Label8)
-        Me.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom
-        Me.pnlFooter.Location = New System.Drawing.Point(0, 724)
-        Me.pnlFooter.Name = "pnlFooter"
-        Me.pnlFooter.Padding = New System.Windows.Forms.Padding(10, 5, 10, 5)
-        Me.pnlFooter.Size = New System.Drawing.Size(1106, 56)
-        Me.pnlFooter.TabIndex = 7
-        '
-        'Label8
-        '
-        Me.Label8.AutoSize = True
-        Me.Label8.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label8.Location = New System.Drawing.Point(10, 13)
-        Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(260, 28)
-        Me.Label8.TabIndex = 10
-        Me.Label8.Text = "Sabtu, 29 November 2026"
-        '
-        'pnlRiwayatPesanan
-        '
-        Me.pnlRiwayatPesanan.BackColor = System.Drawing.Color.White
-        Me.pnlRiwayatPesanan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.pnlRiwayatPesanan.Controls.Add(Me.dgvRiwayatPesanan)
-        Me.pnlRiwayatPesanan.Controls.Add(Me.Panel3)
-        Me.pnlRiwayatPesanan.Location = New System.Drawing.Point(454, 440)
-        Me.pnlRiwayatPesanan.Name = "pnlRiwayatPesanan"
-        Me.pnlRiwayatPesanan.Padding = New System.Windows.Forms.Padding(8)
-        Me.pnlRiwayatPesanan.Size = New System.Drawing.Size(628, 230)
-        Me.pnlRiwayatPesanan.TabIndex = 6
-        '
-        'dgvRiwayatPesanan
-        '
-        Me.dgvRiwayatPesanan.AllowUserToAddRows = False
-        Me.dgvRiwayatPesanan.AllowUserToDeleteRows = False
-        Me.dgvRiwayatPesanan.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.dgvRiwayatPesanan.Location = New System.Drawing.Point(8, 56)
-        Me.dgvRiwayatPesanan.MultiSelect = False
-        Me.dgvRiwayatPesanan.Name = "dgvRiwayatPesanan"
-        Me.dgvRiwayatPesanan.ReadOnly = True
-        Me.dgvRiwayatPesanan.RowHeadersVisible = False
-        Me.dgvRiwayatPesanan.RowHeadersWidth = 62
-        Me.dgvRiwayatPesanan.RowTemplate.Height = 28
-        Me.dgvRiwayatPesanan.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.dgvRiwayatPesanan.Size = New System.Drawing.Size(610, 164)
-        Me.dgvRiwayatPesanan.TabIndex = 1
-        '
-        'Panel3
-        '
-        Me.Panel3.BackColor = System.Drawing.Color.FromArgb(CType(CType(212, Byte), Integer), CType(CType(233, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.Panel3.Controls.Add(Me.Label7)
-        Me.Panel3.Dock = System.Windows.Forms.DockStyle.Top
-        Me.Panel3.Location = New System.Drawing.Point(8, 8)
-        Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(610, 42)
-        Me.Panel3.TabIndex = 0
-        '
-        'Label7
-        '
-        Me.Label7.AutoSize = True
-        Me.Label7.BackColor = System.Drawing.Color.Transparent
-        Me.Label7.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label7.Location = New System.Drawing.Point(3, 8)
-        Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(229, 25)
-        Me.Label7.TabIndex = 5
-        Me.Label7.Text = "Riwayat Pesanan Terakhir"
-        '
-        'pnlPesananAktif
-        '
-        Me.pnlPesananAktif.BackColor = System.Drawing.Color.White
-        Me.pnlPesananAktif.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.pnlPesananAktif.Controls.Add(Me.Label6)
-        Me.pnlPesananAktif.Controls.Add(Me.Label5)
-        Me.pnlPesananAktif.Controls.Add(Me.lblNoPesanan)
-        Me.pnlPesananAktif.Controls.Add(Me.Label4)
-        Me.pnlPesananAktif.Controls.Add(Me.Label3)
-        Me.pnlPesananAktif.Controls.Add(Me.Label2)
-        Me.pnlPesananAktif.Controls.Add(Me.lblTitleStatus)
-        Me.pnlPesananAktif.Controls.Add(Me.lblTitleLayanan)
-        Me.pnlPesananAktif.Controls.Add(Me.lblTitleNoPesanan)
-        Me.pnlPesananAktif.Controls.Add(Me.Panel2)
-        Me.pnlPesananAktif.Location = New System.Drawing.Point(14, 440)
-        Me.pnlPesananAktif.Name = "pnlPesananAktif"
-        Me.pnlPesananAktif.Padding = New System.Windows.Forms.Padding(10)
-        Me.pnlPesananAktif.Size = New System.Drawing.Size(409, 230)
-        Me.pnlPesananAktif.TabIndex = 5
-        '
-        'Label6
-        '
-        Me.Label6.AutoSize = True
-        Me.Label6.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(212, Byte), Integer), CType(CType(59, Byte), Integer))
-        Me.Label6.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label6.ForeColor = System.Drawing.Color.FromArgb(CType(CType(23, Byte), Integer), CType(CType(59, Byte), Integer), CType(CType(112, Byte), Integer))
-        Me.Label6.Location = New System.Drawing.Point(161, 171)
-        Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(88, 28)
-        Me.Label6.TabIndex = 9
-        Me.Label6.Text = "Diproses"
-        '
-        'Label5
-        '
-        Me.Label5.AutoSize = True
-        Me.Label5.BackColor = System.Drawing.Color.Transparent
-        Me.Label5.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.Location = New System.Drawing.Point(161, 117)
-        Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(111, 28)
-        Me.Label5.TabIndex = 8
-        Me.Label5.Text = "Cuci Kering"
-        '
-        'lblNoPesanan
-        '
-        Me.lblNoPesanan.AutoSize = True
-        Me.lblNoPesanan.BackColor = System.Drawing.Color.Transparent
-        Me.lblNoPesanan.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblNoPesanan.Location = New System.Drawing.Point(161, 60)
-        Me.lblNoPesanan.Name = "lblNoPesanan"
-        Me.lblNoPesanan.Size = New System.Drawing.Size(190, 28)
-        Me.lblNoPesanan.TabIndex = 7
-        Me.lblNoPesanan.Text = "ORD-20261129-001"
-        '
-        'Label4
-        '
-        Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.Location = New System.Drawing.Point(139, 171)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(17, 28)
-        Me.Label4.TabIndex = 6
-        Me.Label4.Text = ":"
-        '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(139, 117)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(17, 28)
-        Me.Label3.TabIndex = 5
-        Me.Label3.Text = ":"
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(139, 60)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(17, 28)
-        Me.Label2.TabIndex = 4
-        Me.Label2.Text = ":"
-        '
-        'lblTitleStatus
-        '
-        Me.lblTitleStatus.AutoSize = True
-        Me.lblTitleStatus.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTitleStatus.Location = New System.Drawing.Point(5, 171)
-        Me.lblTitleStatus.Name = "lblTitleStatus"
-        Me.lblTitleStatus.Size = New System.Drawing.Size(71, 28)
-        Me.lblTitleStatus.TabIndex = 3
-        Me.lblTitleStatus.Text = "Status"
-        '
-        'lblTitleLayanan
-        '
-        Me.lblTitleLayanan.AutoSize = True
-        Me.lblTitleLayanan.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTitleLayanan.Location = New System.Drawing.Point(5, 117)
-        Me.lblTitleLayanan.Name = "lblTitleLayanan"
-        Me.lblTitleLayanan.Size = New System.Drawing.Size(90, 28)
-        Me.lblTitleLayanan.TabIndex = 2
-        Me.lblTitleLayanan.Text = "Layanan"
-        '
-        'lblTitleNoPesanan
-        '
-        Me.lblTitleNoPesanan.AutoSize = True
-        Me.lblTitleNoPesanan.Font = New System.Drawing.Font("Segoe UI", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTitleNoPesanan.Location = New System.Drawing.Point(5, 60)
-        Me.lblTitleNoPesanan.Name = "lblTitleNoPesanan"
-        Me.lblTitleNoPesanan.Size = New System.Drawing.Size(128, 28)
-        Me.lblTitleNoPesanan.TabIndex = 1
-        Me.lblTitleNoPesanan.Text = "No. Pesanan"
-        '
-        'Panel2
-        '
-        Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(212, Byte), Integer), CType(CType(233, Byte), Integer), CType(CType(255, Byte), Integer))
-        Me.Panel2.Controls.Add(Me.lblPesananAktif)
-        Me.Panel2.Dock = System.Windows.Forms.DockStyle.Top
-        Me.Panel2.Location = New System.Drawing.Point(10, 10)
-        Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(387, 42)
-        Me.Panel2.TabIndex = 0
-        '
-        'lblPesananAktif
-        '
-        Me.lblPesananAktif.AutoSize = True
-        Me.lblPesananAktif.BackColor = System.Drawing.Color.Transparent
-        Me.lblPesananAktif.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblPesananAktif.Location = New System.Drawing.Point(3, 8)
-        Me.lblPesananAktif.Name = "lblPesananAktif"
-        Me.lblPesananAktif.Size = New System.Drawing.Size(129, 25)
-        Me.lblPesananAktif.TabIndex = 4
-        Me.lblPesananAktif.Text = "Pesanan Aktif"
-        '
-        'pnlBelumBayar
-        '
-        Me.pnlBelumBayar.BackColor = System.Drawing.Color.White
-        Me.pnlBelumBayar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.pnlBelumBayar.Controls.Add(Me.lblBelumDibayarCust)
-        Me.pnlBelumBayar.Controls.Add(Me.lblTitleBelumDibayar)
-        Me.pnlBelumBayar.Location = New System.Drawing.Point(454, 299)
-        Me.pnlBelumBayar.Name = "pnlBelumBayar"
-        Me.pnlBelumBayar.Padding = New System.Windows.Forms.Padding(10)
-        Me.pnlBelumBayar.Size = New System.Drawing.Size(311, 112)
-        Me.pnlBelumBayar.TabIndex = 2
-        '
-        'lblBelumDibayarCust
-        '
-        Me.lblBelumDibayarCust.AutoSize = True
-        Me.lblBelumDibayarCust.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblBelumDibayarCust.ForeColor = System.Drawing.Color.MidnightBlue
-        Me.lblBelumDibayarCust.Location = New System.Drawing.Point(13, 40)
-        Me.lblBelumDibayarCust.Name = "lblBelumDibayarCust"
-        Me.lblBelumDibayarCust.Size = New System.Drawing.Size(107, 48)
-        Me.lblBelumDibayarCust.TabIndex = 3
-        Me.lblBelumDibayarCust.Text = "Rp. 0"
-        Me.lblBelumDibayarCust.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'lblTitleBelumDibayar
-        '
-        Me.lblTitleBelumDibayar.AutoSize = True
-        Me.lblTitleBelumDibayar.BackColor = System.Drawing.Color.Transparent
-        Me.lblTitleBelumDibayar.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTitleBelumDibayar.Location = New System.Drawing.Point(3, -1)
-        Me.lblTitleBelumDibayar.Name = "lblTitleBelumDibayar"
-        Me.lblTitleBelumDibayar.Size = New System.Drawing.Size(127, 25)
-        Me.lblTitleBelumDibayar.TabIndex = 3
-        Me.lblTitleBelumDibayar.Text = "Belum Dibayar"
-        '
-        'pnlSelesai
-        '
-        Me.pnlSelesai.BackColor = System.Drawing.Color.White
-        Me.pnlSelesai.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.pnlSelesai.Controls.Add(Me.lblSelesaiCust)
-        Me.pnlSelesai.Controls.Add(Me.lblTitleSelesai)
-        Me.pnlSelesai.Location = New System.Drawing.Point(33, 299)
-        Me.pnlSelesai.Name = "pnlSelesai"
-        Me.pnlSelesai.Padding = New System.Windows.Forms.Padding(10)
-        Me.pnlSelesai.Size = New System.Drawing.Size(299, 112)
-        Me.pnlSelesai.TabIndex = 3
-        '
-        'lblSelesaiCust
-        '
-        Me.lblSelesaiCust.AutoSize = True
-        Me.lblSelesaiCust.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSelesaiCust.ForeColor = System.Drawing.Color.MidnightBlue
-        Me.lblSelesaiCust.Location = New System.Drawing.Point(13, 40)
-        Me.lblSelesaiCust.Name = "lblSelesaiCust"
-        Me.lblSelesaiCust.Size = New System.Drawing.Size(41, 48)
-        Me.lblSelesaiCust.TabIndex = 3
-        Me.lblSelesaiCust.Text = "0"
-        Me.lblSelesaiCust.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'lblTitleSelesai
-        '
-        Me.lblTitleSelesai.AutoSize = True
-        Me.lblTitleSelesai.BackColor = System.Drawing.Color.Transparent
-        Me.lblTitleSelesai.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTitleSelesai.Location = New System.Drawing.Point(3, -1)
-        Me.lblTitleSelesai.Name = "lblTitleSelesai"
-        Me.lblTitleSelesai.Size = New System.Drawing.Size(65, 25)
-        Me.lblTitleSelesai.TabIndex = 2
-        Me.lblTitleSelesai.Text = "Selesai"
-        '
-        'pnlProses
-        '
-        Me.pnlProses.BackColor = System.Drawing.Color.White
-        Me.pnlProses.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.pnlProses.Controls.Add(Me.lblProsesCust)
-        Me.pnlProses.Controls.Add(Me.lblTitleProses)
-        Me.pnlProses.Location = New System.Drawing.Point(454, 169)
-        Me.pnlProses.Name = "pnlProses"
-        Me.pnlProses.Padding = New System.Windows.Forms.Padding(10)
-        Me.pnlProses.Size = New System.Drawing.Size(311, 112)
-        Me.pnlProses.TabIndex = 4
-        '
-        'lblProsesCust
-        '
-        Me.lblProsesCust.AutoSize = True
-        Me.lblProsesCust.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblProsesCust.ForeColor = System.Drawing.Color.MidnightBlue
-        Me.lblProsesCust.Location = New System.Drawing.Point(13, 34)
-        Me.lblProsesCust.Name = "lblProsesCust"
-        Me.lblProsesCust.Size = New System.Drawing.Size(41, 48)
-        Me.lblProsesCust.TabIndex = 3
-        Me.lblProsesCust.Text = "0"
-        Me.lblProsesCust.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'lblTitleProses
-        '
-        Me.lblTitleProses.AutoSize = True
-        Me.lblTitleProses.BackColor = System.Drawing.Color.Transparent
-        Me.lblTitleProses.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTitleProses.Location = New System.Drawing.Point(3, -1)
-        Me.lblTitleProses.Name = "lblTitleProses"
-        Me.lblTitleProses.Size = New System.Drawing.Size(129, 25)
-        Me.lblTitleProses.TabIndex = 1
-        Me.lblTitleProses.Text = "Sedang Proses"
-        '
-        'pnlTotalPesanan
-        '
-        Me.pnlTotalPesanan.BackColor = System.Drawing.Color.White
-        Me.pnlTotalPesanan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.pnlTotalPesanan.Controls.Add(Me.lblTotalPesananCust)
-        Me.pnlTotalPesanan.Controls.Add(Me.lblTitleTotalPesanan)
-        Me.pnlTotalPesanan.Location = New System.Drawing.Point(33, 169)
-        Me.pnlTotalPesanan.Name = "pnlTotalPesanan"
-        Me.pnlTotalPesanan.Padding = New System.Windows.Forms.Padding(10)
-        Me.pnlTotalPesanan.Size = New System.Drawing.Size(299, 112)
-        Me.pnlTotalPesanan.TabIndex = 1
-        '
-        'lblTotalPesananCust
-        '
-        Me.lblTotalPesananCust.AutoSize = True
-        Me.lblTotalPesananCust.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTotalPesananCust.ForeColor = System.Drawing.Color.MidnightBlue
-        Me.lblTotalPesananCust.Location = New System.Drawing.Point(13, 34)
-        Me.lblTotalPesananCust.Name = "lblTotalPesananCust"
-        Me.lblTotalPesananCust.Size = New System.Drawing.Size(41, 48)
-        Me.lblTotalPesananCust.TabIndex = 2
-        Me.lblTotalPesananCust.Text = "0"
-        Me.lblTotalPesananCust.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'lblTitleTotalPesanan
-        '
-        Me.lblTitleTotalPesanan.AutoSize = True
-        Me.lblTitleTotalPesanan.BackColor = System.Drawing.Color.Transparent
-        Me.lblTitleTotalPesanan.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTitleTotalPesanan.Location = New System.Drawing.Point(3, -1)
-        Me.lblTitleTotalPesanan.Name = "lblTitleTotalPesanan"
-        Me.lblTitleTotalPesanan.Size = New System.Drawing.Size(118, 25)
-        Me.lblTitleTotalPesanan.TabIndex = 0
-        Me.lblTitleTotalPesanan.Text = "Total Pesanan"
-        '
-        'lblTitleDashboard
-        '
-        Me.lblTitleDashboard.AutoSize = True
-        Me.lblTitleDashboard.BackColor = System.Drawing.Color.Transparent
-        Me.lblTitleDashboard.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTitleDashboard.ForeColor = System.Drawing.Color.MidnightBlue
-        Me.lblTitleDashboard.Location = New System.Drawing.Point(17, 6)
-        Me.lblTitleDashboard.Name = "lblTitleDashboard"
-        Me.lblTitleDashboard.Size = New System.Drawing.Size(244, 48)
-        Me.lblTitleDashboard.TabIndex = 0
-        Me.lblTitleDashboard.Text = "DASHBOARD"
+        Me.Panel1.Controls.Add(Me.pnlWorkspace)
+        Me.Panel1.Controls.Add(Me.pnlPageHeading)
+        Me.Panel1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.Panel1.Location = New System.Drawing.Point(200, 78)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(1106, 780)
+        Me.Panel1.TabIndex = 15
         '
         'FrmDashboardCustomer
         '
@@ -690,29 +690,29 @@ Partial Class FrmDashboardCustomer
         Me.pnlSidebarDashboardOperasional.ResumeLayout(False)
         Me.pnlHeaderDashboardCustomer.ResumeLayout(False)
         Me.pnlHeaderDashboardCustomer.PerformLayout()
-        Me.Panel1.ResumeLayout(False)
-        Me.pnlWorkspace.ResumeLayout(False)
-        Me.pnlWorkspace.PerformLayout()
         Me.pnlPageHeading.ResumeLayout(False)
         Me.pnlPageHeading.PerformLayout()
-        Me.pnlFooter.ResumeLayout(False)
-        Me.pnlFooter.PerformLayout()
-        Me.pnlRiwayatPesanan.ResumeLayout(False)
-        CType(Me.dgvRiwayatPesanan, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.Panel3.ResumeLayout(False)
-        Me.Panel3.PerformLayout()
+        Me.pnlTotalPesanan.ResumeLayout(False)
+        Me.pnlTotalPesanan.PerformLayout()
+        Me.pnlProses.ResumeLayout(False)
+        Me.pnlProses.PerformLayout()
+        Me.pnlSelesai.ResumeLayout(False)
+        Me.pnlSelesai.PerformLayout()
+        Me.pnlBelumBayar.ResumeLayout(False)
+        Me.pnlBelumBayar.PerformLayout()
         Me.pnlPesananAktif.ResumeLayout(False)
         Me.pnlPesananAktif.PerformLayout()
         Me.Panel2.ResumeLayout(False)
         Me.Panel2.PerformLayout()
-        Me.pnlBelumBayar.ResumeLayout(False)
-        Me.pnlBelumBayar.PerformLayout()
-        Me.pnlSelesai.ResumeLayout(False)
-        Me.pnlSelesai.PerformLayout()
-        Me.pnlProses.ResumeLayout(False)
-        Me.pnlProses.PerformLayout()
-        Me.pnlTotalPesanan.ResumeLayout(False)
-        Me.pnlTotalPesanan.PerformLayout()
+        Me.pnlRiwayatPesanan.ResumeLayout(False)
+        Me.Panel3.ResumeLayout(False)
+        Me.Panel3.PerformLayout()
+        CType(Me.dgvRiwayatPesanan, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.pnlFooter.ResumeLayout(False)
+        Me.pnlFooter.PerformLayout()
+        Me.pnlWorkspace.ResumeLayout(False)
+        Me.pnlWorkspace.PerformLayout()
+        Me.Panel1.ResumeLayout(False)
         Me.ResumeLayout(False)
 
     End Sub
@@ -725,11 +725,6 @@ Partial Class FrmDashboardCustomer
     Friend WithEvents pnlHeaderDashboardCustomer As Guna.UI2.WinForms.Guna2CustomGradientPanel
     Friend WithEvents Guna2HtmlLabel1 As Guna.UI2.WinForms.Guna2HtmlLabel
     Friend WithEvents Guna2HtmlLabel8 As Guna.UI2.WinForms.Guna2HtmlLabel
-    Friend WithEvents Panel1 As Panel
-    Friend WithEvents pnlPageHeading As Panel
-    Friend WithEvents lblTitleDashboard As Label
-    Friend WithEvents pnlWorkspace As Panel
-    Friend WithEvents lblWelcome As Label
 
     Private Sub pnlWorkspace_Paint(sender As Object, e As PaintEventArgs) Handles pnlWorkspace.Paint
 
@@ -737,41 +732,45 @@ Partial Class FrmDashboardCustomer
 
     Friend WithEvents lblCustomerName As Label
     Friend WithEvents Label1 As Label
-    Friend WithEvents pnlBelumBayar As Panel
-    Friend WithEvents pnlSelesai As Panel
-    Friend WithEvents pnlProses As Panel
-    Friend WithEvents pnlTotalPesanan As Panel
-    Friend WithEvents lblTitleSelesai As Label
-    Friend WithEvents lblTitleProses As Label
-    Friend WithEvents lblTitleTotalPesanan As Label
-    Friend WithEvents lblTitleBelumDibayar As Label
-    Friend WithEvents lblTotalPesananCust As Label
-    Friend WithEvents lblBelumDibayarCust As Label
-    Friend WithEvents lblSelesaiCust As Label
-    Friend WithEvents lblProsesCust As Label
-    Friend WithEvents pnlPesananAktif As Panel
-    Friend WithEvents Panel2 As Panel
-    Friend WithEvents lblPesananAktif As Label
-    Friend WithEvents lblTitleNoPesanan As Label
-    Friend WithEvents Label3 As Label
-    Friend WithEvents Label2 As Label
-    Friend WithEvents lblTitleStatus As Label
-    Friend WithEvents lblTitleLayanan As Label
-    Friend WithEvents lblNoPesanan As Label
-    Friend WithEvents Label4 As Label
-    Friend WithEvents Label6 As Label
-    Friend WithEvents Label5 As Label
-    Friend WithEvents pnlRiwayatPesanan As Panel
-    Friend WithEvents dgvRiwayatPesanan As DataGridView
-    Friend WithEvents Panel3 As Panel
-    Friend WithEvents Label7 As Label
-    Friend WithEvents pnlFooter As Panel
-    Friend WithEvents Label8 As Label
 
     Private Sub Label9_Click(sender As Object, e As EventArgs)
 
     End Sub
 
     Friend WithEvents btnLogout As Guna.UI2.WinForms.Guna2TileButton
-
+    Friend WithEvents pnlPageHeading As Panel
+    Friend WithEvents pnlFooter As Panel
+    Friend WithEvents Label8 As Label
+    Friend WithEvents pnlRiwayatPesanan As Panel
+    Friend WithEvents dgvRiwayatPesanan As DataGridView
+    Friend WithEvents Panel3 As Panel
+    Friend WithEvents Label7 As Label
+    Friend WithEvents pnlPesananAktif As Panel
+    Friend WithEvents Label6 As Label
+    Friend WithEvents Label5 As Label
+    Friend WithEvents lblNoPesanan As Label
+    Friend WithEvents Label4 As Label
+    Friend WithEvents Label3 As Label
+    Friend WithEvents Label2 As Label
+    Friend WithEvents lblTitleStatus As Label
+    Friend WithEvents lblTitleLayanan As Label
+    Friend WithEvents lblTitleNoPesanan As Label
+    Friend WithEvents Panel2 As Panel
+    Friend WithEvents lblPesananAktif As Label
+    Friend WithEvents pnlBelumBayar As Panel
+    Friend WithEvents lblBelumDibayarCust As Label
+    Friend WithEvents lblTitleBelumDibayar As Label
+    Friend WithEvents pnlSelesai As Panel
+    Friend WithEvents lblSelesaiCust As Label
+    Friend WithEvents lblTitleSelesai As Label
+    Friend WithEvents pnlProses As Panel
+    Friend WithEvents lblProsesCust As Label
+    Friend WithEvents lblTitleProses As Label
+    Friend WithEvents pnlTotalPesanan As Panel
+    Friend WithEvents lblTotalPesananCust As Label
+    Friend WithEvents lblTitleTotalPesanan As Label
+    Friend WithEvents lblTitleDashboard As Label
+    Friend WithEvents pnlWorkspace As Panel
+    Friend WithEvents lblWelcome As Label
+    Friend WithEvents Panel1 As Panel
 End Class
